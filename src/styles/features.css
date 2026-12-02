@@ -1,0 +1,141 @@
+/*
+ * TUJUAN: Gaya timer, pilihan aktivitas, daftar tugas, prioritas, pesan, serta grafik ringkas.
+ * TERHUBUNG KE: Markup fitur focus, planner, consultations, progress, dan dashboard; warna mengambil token base.css.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+.timer {
+  font-size: clamp(3.2rem, 11vw, 5.4rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -2px;
+  background: linear-gradient(90deg, var(--p), var(--t));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ring {
+  margin: 0 auto;
+  width: min(280px, 78vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--p) var(--deg, 0deg), var(--pl) 0);
+}
+.ring > div {
+  width: 86%;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.opt {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.opt label {
+  margin: 0;
+  cursor: pointer;
+}
+.opt input {
+  display: none;
+}
+.opt span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--bd);
+  font-weight: 600;
+  font-size: 0.84rem;
+  transition: 0.2s;
+}
+.opt input:checked + span {
+  background: var(--p);
+  color: #fff;
+  border-color: var(--p);
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: #fff;
+  margin-bottom: 8px;
+}
+.item.done .tt {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.item input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--t);
+}
+.item .tt {
+  flex: 1;
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th {
+  background: var(--pl);
+  color: var(--p);
+  text-align: left;
+  padding: 10px 12px;
+}
+th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--bd);
+}
+.sched td,
+.sched th {
+  padding: 6px;
+}
+.sched select {
+  padding: 6px;
+  font-size: 0.78rem;
+  border-radius: 10px;
+}
+.hb {
+  margin-bottom: 12px;
+}
+.hb .l {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+.msg {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.msg.sel {
+  border-color: var(--p);
+  background: var(--pl);
+}

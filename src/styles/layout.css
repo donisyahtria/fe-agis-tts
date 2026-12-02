@@ -1,0 +1,128 @@
+/*
+ * TUJUAN: Kerangka setelah login: sidebar, menu, konten utama, header halaman, dan tabbar.
+ * TERHUBUNG KE: Markup dari components/navigation.js:appShell/pageHeader; responsive.css mengganti sidebar menjadi tabbar di layar kecil.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+.side {
+  background: #fff;
+  border-right: 1px solid var(--bd);
+  padding: 20px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.side .logo {
+  margin: 0 6px 14px;
+}
+.nv {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--mu);
+  border: 0;
+  background: none;
+  text-align: left;
+  width: 100%;
+  transition: 0.2s;
+  font-size: 0.92rem;
+}
+.nv:hover {
+  background: var(--pl);
+  color: var(--p);
+}
+.nv.on {
+  background: linear-gradient(90deg, var(--p), var(--p2));
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(91, 60, 230, 0.28);
+}
+.nv .b {
+  margin-left: auto;
+  background: var(--o);
+  color: #fff;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+}
+.main {
+  padding: 28px 32px 50px;
+  max-width: 1040px;
+  width: 100%;
+}
+.ph {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.ph h1 {
+  font-size: 1.68rem;
+  font-weight: 800;
+}
+.hello {
+  background: linear-gradient(125deg, var(--p), #3b82f6, var(--t));
+  color: #fff;
+  border-radius: 26px;
+  padding: 28px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hello:after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.hello h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.prog {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 14px 0 6px;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border-radius: 99px;
+  transition: 0.5s;
+}
+.bar2 {
+  height: 14px;
+  background: var(--pl);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.bar2 i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--p), var(--t));
+}
+.tabbar {
+  display: none;
+}

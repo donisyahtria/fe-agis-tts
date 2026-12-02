@@ -1,0 +1,14 @@
+/*
+ * TUJUAN: Pintu masuk semua stylesheet, diimpor main.js. Urutan import menentukan urutan cascade.
+ * TERHUBUNG KE: base: dasar → landing/auth/layout: halaman → features/feedback/guides: bagian khusus → responsive: penyesuaian akhir.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+@import './base.css';
+@import './landing.css';
+@import './auth.css';
+@import './layout.css';
+@import './features.css';
+@import './feedback.css';
+@import './guides.css';
+@import './responsive.css';

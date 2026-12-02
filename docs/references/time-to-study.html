@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time to Study — Media Digital BK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#5B3CE6;--p2:#7C61F2;--pl:#ECE7FF;
+  --t:#0D9488;--tl:#CCFBF1;
+  --o:#F97316;--ol:#FFEDD5;
+  --y:#EAB308;--yl:#FEF9C3;
+  --pk:#EC4899;--pkl:#FCE7F3;
+  --bg:#F6F4FF;--card:#FFFFFF;--tx:#1E1642;--mu:#645E82;--bd:#E2DCF8;
+  --r:22px;--sh:0 12px 32px rgba(91,60,230,.10)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(650px 420px at 92% -5%,#DDD3FF 0,transparent 70%),
+  radial-gradient(520px 420px at -5% 38%,#CCFBF1 0,transparent 70%),
+  radial-gradient(520px 420px at 100% 100%,#FFEDD5 0,transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{line-height:1.25}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{border:0;cursor:pointer;border-radius:14px;padding:11px 18px;font-weight:700;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 6px 18px rgba(91,60,230,.28);transition:.2s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.t{background:linear-gradient(135deg,#0D9488,#14B8A6);box-shadow:0 6px 18px rgba(13,148,136,.28)}
+.btn.o{background:linear-gradient(135deg,#F97316,#FB923C);box-shadow:0 6px 18px rgba(249,115,22,.3)}
+.btn.g{background:var(--pl);color:var(--p);box-shadow:none}
+.btn.d{background:#FEE2E2;color:#DC2626;box-shadow:none}
+.btn.sm{padding:8px 13px;font-size:.83rem;border-radius:11px}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;background:var(--pl);color:var(--p);font-weight:700;font-size:.76rem}
+.chip.t{background:var(--tl);color:#0F766E}.chip.o{background:var(--ol);color:#C2410C}.chip.y{background:var(--yl);color:#A16207}.chip.pk{background:var(--pkl);color:#BE185D}
+label{display:block;font-weight:700;font-size:.86rem;margin:13px 0 6px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],input[type=url],select,textarea{width:100%;padding:11px 14px;border:2px solid var(--bd);border-radius:14px;background:#fff;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--p2);box-shadow:0 0 0 4px var(--pl)}
+textarea{min-height:100px;resize:vertical}
+.muted{color:var(--mu)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+/* Topbar & Landing */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);background:rgba(246,244,255,.85);border-bottom:1px solid var(--bd)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;cursor:pointer}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--t));display:grid;place-items:center;color:#fff;font-style:normal;font-size:1.15rem;box-shadow:0 4px 12px rgba(91,60,230,.25)}
+.lang-sw{display:inline-flex;background:var(--pl);padding:3px;border-radius:11px;border:1px solid var(--bd)}
+.lang-sw button{border:0;background:none;padding:5px 10px;border-radius:8px;font-weight:800;font-size:.75rem;cursor:pointer;color:var(--p)}
+.lang-sw button.on{background:var(--p);color:#fff}
+
+.hero{padding:52px 0 28px;display:grid;grid-template-columns:1.12fr .88fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,var(--p),var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:16px 0 24px;font-size:1.05rem;color:var(--mu);max-width:540px}
+.mock{background:#fff;border-radius:28px;padding:20px;box-shadow:var(--sh);border:1px solid var(--bd);transform:rotate(1.5deg)}
+.mock .bar{display:flex;gap:6px;margin-bottom:14px}.mock .bar b{width:10px;height:10px;border-radius:50%;background:var(--o)}.mock .bar b:nth-child(2){background:var(--y)}.mock .bar b:nth-child(3){background:var(--t)}
+.mock .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:18px;padding:16px;text-align:center;font-weight:700}
+.tile div{font-size:1.75rem;margin-bottom:4px}
+section.s{padding:42px 0}
+section.s h2{font-size:clamp(1.45rem,3vw,2.05rem);font-weight:800;margin-bottom:8px}
+.fcard{transition:.25s;display:flex;flex-direction:column}.fcard:hover{transform:translateY(-4px)}
+.fcard .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.45rem;margin-bottom:12px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.flow .tile{flex:1;min-width:130px}.flow .ar{font-weight:800;color:var(--p)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mu);font-size:.85rem}
+
+/* Auth */
+.auth{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:30px 16px}
+.auth .card{width:100%;max-width:450px}
+.auth h2{font-size:1.55rem;font-weight:800}
+.note{font-size:.8rem;color:var(--mu);margin-top:12px;background:var(--bg);padding:10px 12px;border-radius:12px;border:1px solid var(--bd)}
+.err{color:#DC2626;font-weight:600;font-size:.85rem;margin-top:10px;min-height:18px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:14px 0}
+.ck input{margin-top:4px;width:18px;height:18px;accent-color:var(--p)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--pl);border-radius:14px;padding:4px;margin:16px 0 6px}
+.seg button{border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--p);cursor:pointer;transition:.2s}
+.seg button.on{background:#fff;box-shadow:0 4px 10px rgba(91,60,230,.18)}
+.pwf{position:relative}.pwf input{padding-right:46px}.pwf .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:1.1rem}
+
+/* App Shell */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--bd);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.side .logo{margin:0 6px 14px}
+.nv{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:14px;cursor:pointer;font-weight:600;color:var(--mu);border:0;background:none;text-align:left;width:100%;transition:.2s;font-size:.92rem}
+.nv:hover{background:var(--pl);color:var(--p)}
+.nv.on{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff;box-shadow:0 6px 14px rgba(91,60,230,.28)}
+.nv .b{margin-left:auto;background:var(--o);color:#fff;border-radius:99px;font-size:.7rem;padding:2px 8px}
+.main{padding:28px 32px 50px;max-width:1040px;width:100%}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap}
+.ph h1{font-size:1.68rem;font-weight:800}
+.hello{background:linear-gradient(125deg,var(--p),#3B82F6,var(--t));color:#fff;border-radius:26px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
+.hello:after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hello h2{font-size:1.6rem;font-weight:800}
+.prog{height:12px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px;transition:.5s}
+.bar2{height:14px;background:var(--pl);border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--t))}
+.tabbar{display:none}
+
+/* Timer & Interactive */
+.timer{font-size:clamp(3.2rem,11vw,5.4rem);font-weight:800;text-align:center;letter-spacing:-2px;background:linear-gradient(90deg,var(--p),var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ring{margin:0 auto;width:min(280px,78vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--p) var(--deg,0deg),var(--pl) 0)}
+.ring>div{width:86%;aspect-ratio:1;background:#fff;border-radius:50%;display:grid;place-items:center;align-content:center}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt label{margin:0;cursor:pointer}
+.opt input{display:none}
+.opt span{display:inline-block;padding:8px 14px;border-radius:12px;border:2px solid var(--bd);font-weight:600;font-size:.84rem;transition:.2s}
+.opt input:checked+span{background:var(--p);color:#fff;border-color:var(--p)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:#fff;margin-bottom:8px}
+.item.done .tt{text-decoration:line-through;opacity:.55}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--t)}
+.item .tt{flex:1;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{background:var(--pl);color:var(--p);text-align:left;padding:10px 12px}th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:10px 12px;border-bottom:1px solid var(--bd)}
+.sched td,.sched th{padding:6px}
+.sched select{padding:6px;font-size:.78rem;border-radius:10px}
+.hb{margin-bottom:12px}.hb .l{display:flex;justify-content:space-between;font-weight:600;font-size:.88rem;margin-bottom:4px}
+.msg{padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--bd);margin-bottom:10px;cursor:pointer}
+.msg.sel{border-color:var(--p);background:var(--pl)}
+
+/* Modal & Toast */
+.modal{position:fixed;inset:0;background:rgba(30,22,66,.55);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:100;padding:16px;overflow-y:auto}
+.modal .card{max-width:560px;width:100%;max-height:90vh;overflow-y:auto}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:12px 20px;border-radius:14px;z-index:200;font-weight:600;animation:up .3s;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+@keyframes up{from{opacity:0;translate:0 14px}}
+.fade{animation:up .35s}
+
+/* Attachments in Guide Modal */
+.att-card{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plus-circle{width:42px;height:42px;border-radius:50%;border:2px dashed var(--p);background:var(--pl);color:var(--p);font-size:1.4rem;font-weight:800;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.plus-circle:hover{background:var(--p);color:#fff;transform:scale(1.06)}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:28px}.mock{transform:none}
+ .g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
+ .app{grid-template-columns:1fr}.side{display:none}
+ .main{padding:18px 16px 105px}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);z-index:50;overflow-x:auto;padding:6px 4px;gap:2px}
+ .tabbar button{flex:1;min-width:64px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;font-weight:700;color:var(--mu);padding:6px 4px;border-radius:12px;cursor:pointer}
+ .tabbar button span{font-size:1.2rem}.tabbar button.on{background:var(--pl);color:var(--p)}
+ .top .hide-m{display:none}
+}
+@media(max-width:520px){.g3,.g4{grid-template-columns:1fr}.ph h1{font-size:1.38rem}.sched{font-size:.7rem}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- DICTIONARY (ID & EN) ---------- */
+let LANG=load('tts_lang','id');
+const T={
+  id:{
+    appSub:'Media Digital BK • Strategi Belajar Efektif SMA',
+    heroTitle:'Belajar lebih <span>teratur</span>, lebih <span>fokus</span>, lebih paham.',
+    heroDesc:'Time to Study membantu peserta didik SMA memulai belajar, menyusun jadwal, menentukan prioritas, dan mengelola gangguan HP — didampingi guru BK.',
+    btnStudentRole:'🎒 Masuk / Daftar Siswa',
+    btnGuruRole:'👩‍🏫 Masuk / Daftar Guru BK',
+    privacyBanner:'🔒 Daftar sekali dengan email, lalu masuk kapan saja. Hanya refleksi yang kamu bagikan yang bisa dilihat guru BK.',
+    featTitle:'Fitur Time to Study',
+    featSub:'Dirancang dari kebutuhan peserta didik: sederhana, fleksibel, dan mandiri.',
+    flowTitle:'Alur Penggunaan',
+    guideSectionTitle:'Topik Strategi Belajar Efektif',
+    guideSectionSub:'Pilih topik untuk membaca panduan ringkas, video, atau dokumen pendukung.',
+    exploreBtn:'Jelajahi Panduan',
+    ethicsTitle:'🤝 Alat bantu, bukan pengganti guru BK',
+    ethicsDesc:'Time to Study tidak memberi diagnosis atau label seperti "malas". Hasilnya berupa panduan umum dan bahan refleksi. Jika butuh bantuan lebih lanjut, hubungi guru BK.',
+    tabMasuk:'Masuk', tabDaftar:'Daftar',
+    studentBadge:'Peserta Didik', guruBadge:'Guru BK',
+    studentLoginTitle:'Masuk sebagai Siswa 🎒', studentRegTitle:'Daftar Akun Siswa 🎒',
+    studentLoginSub:'Selamat datang kembali! Masuk dengan email dan kata sandimu.',
+    studentRegSub:'Buat akun sekali untuk menyimpan jadwal, pengingat, dan progres belajarmu.',
+    guruLoginTitle:'Masuk sebagai Guru BK 👩‍🏫', guruRegTitle:'Daftar Akun Guru BK 👩‍🏫',
+    guruLoginSub:'Masuk untuk melihat kotak masuk, jadwal konseling, dan ringkasan kelas.',
+    guruRegSub:'Buat akun untuk mengelola kelas dan mendampingi peserta didik.',
+    navBeranda:'Beranda', navPanduan:'Panduan Belajar', navKenali:'Kenali Kebiasaan',
+    navRencana:'Perencana & Alarm', navFokus:'Mode Fokus', navRangkum:'Rangkum & Ulang',
+    navCapaian:'Pencapaian Mingguan', navRefleksi:'Refleksi Mingguan', navHubungi:'Hubungi Guru BK',
+    navPrivasi:'Privasi Saya', navKeluar:'Keluar',
+    gDasbor:'Dasbor', gKelas:'Kelola Kelas', gMasuk:'Kotak Masuk', gJadwal:'Jadwal BK Daring',
+    gRefl:'Refleksi Dibagikan', gTL:'Tindak Lanjut', gKonten:'Kelola Tips', gRekap:'Rekap Kebutuhan', gAkun:'Pengaturan Akun',
+    notifEnable:'🔔 Aktifkan Notifikasi & Alarm HP',
+    notifActive:'✅ Notifikasi & Suara Alarm Aktif',
+    testAlarm:'🔊 Tes Suara Alarm',
+    weeklyTitle:'Pencapaian Mingguan (Siklus 7 Hari)',
+    weeklySub:'Evaluasi otomatis pelaksanaan jadwal & tugas selama 1 minggu terakhir.',
+    weeklyHighTitle:'🌟 Luar Biasa! Pertahankan dan tingkatkan lagi!',
+    weeklyHighMsg:'Kamu berhasil menjalankan sebagian besar rencana dan jadwal belajarmu minggu ini dengan konsisten. Pertahankan dan tingkatkan lagi, lalu luangkan waktu mengisi refleksi mingguan!',
+    weeklyHighCta:'🪞 Isi Refleksi Mingguan',
+    weeklyLowTitle:'💪 Tetap Semangat! Langkah kecil tetap berarti',
+    weeklyLowMsg:'Hasil pencapaian minggu ini belum maksimal, dan itu wajar saat sedang membangun kebiasaan baru. Yuk atur ulang jadwalmu agar lebih ringan, realistis, dan bisa dijalankan lebih maksimal!',
+    weeklyLowCta:'📅 Atur Ulang Jadwal',
+    adminLockLabel:'Mode Pengelola Konten (Khusus Pemilik Web)',
+    addAttachmentBtn:'Tambah Lampiran (File / Video / Link)'
+  },
+  en:{
+    appSub:'Digital Guidance & Counseling • Effective Study Strategies for High School',
+    heroTitle:'Study more <span>consistently</span>, stay <span>focused</span>, understand better.',
+    heroDesc:'Time to Study helps high school students start studying, organize schedules, set priorities, and manage smartphone distractions — supported by school counselors.',
+    btnStudentRole:'🎒 Student Login / Register',
+    btnGuruRole:'👩‍🏫 Counselor Login / Register',
+    privacyBanner:'🔒 Register once with your email and sign in anytime. Only reflections you choose to share are visible to your school counselor.',
+    featTitle:'Time to Study Features',
+    featSub:'Designed around student needs: simple, flexible, and self-directed.',
+    flowTitle:'User Flow',
+    guideSectionTitle:'Effective Study Strategy Topics',
+    guideSectionSub:'Select a topic to explore concise guides, videos, or supporting documents.',
+    exploreBtn:'Explore Guide',
+    ethicsTitle:'🤝 A supportive tool, not a replacement for counselors',
+    ethicsDesc:'Time to Study never diagnoses or labels students as "lazy". It provides general guidance and self-reflection tools. Reach out to your school counselor whenever you need personal support.',
+    tabMasuk:'Sign In', tabDaftar:'Register',
+    studentBadge:'Student', guruBadge:'School Counselor',
+    studentLoginTitle:'Sign In as Student 🎒', studentRegTitle:'Create Student Account 🎒',
+    studentLoginSub:'Welcome back! Sign in with your email and password.',
+    studentRegSub:'Create an account once to save your schedule, reminders, and weekly progress.',
+    guruLoginTitle:'Sign In as Counselor 👩‍🏫', guruRegTitle:'Create Counselor Account 👩‍🏫',
+    guruLoginSub:'Sign in to view consultation inbox, online counseling schedules, and class summaries.',
+    guruRegSub:'Create an account to manage classes and support students.',
+    navBeranda:'Home', navPanduan:'Study Guides', navKenali:'Study Habits',
+    navRencana:'Planner & Alarms', navFokus:'Focus Mode', navRangkum:'Summarize & Review',
+    navCapaian:'Weekly Achievement', navRefleksi:'Weekly Reflection', navHubungi:'Contact Counselor',
+    navPrivasi:'My Privacy', navKeluar:'Sign Out',
+    gDasbor:'Dashboard', gKelas:'Manage Classes', gMasuk:'Consultation Inbox', gJadwal:'Online Counseling',
+    gRefl:'Shared Reflections', gTL:'Follow-Up Notes', gKonten:'Manage Tips', gRekap:'Needs Recap', gAkun:'Account Settings',
+    notifEnable:'🔔 Enable Mobile Notifications & Sound',
+    notifActive:'✅ Notifications & Sound Alarm Active',
+    testAlarm:'🔊 Test Alarm Sound',
+    weeklyTitle:'Weekly Achievement (7-Day Cycle)',
+    weeklySub:'Automatic summary of your scheduled study blocks and tasks over the past 7 days.',
+    weeklyHighTitle:'🌟 Awesome Work! Keep it up and level up!',
+    weeklyHighMsg:'You completed most of your study plans and tasks consistently this week. Keep it up and improve even further — now take a moment to fill out your weekly reflection!',
+    weeklyHighCta:'🪞 Fill Weekly Reflection',
+    weeklyLowTitle:'💪 Keep Going! Every small step counts',
+    weeklyLowMsg:'Your achievement this week was not at its peak yet, and that is completely okay while building new habits. Let’s reschedule your study blocks so they feel lighter and more achievable!',
+    weeklyLowCta:'📅 Reschedule Study Plan',
+    adminLockLabel:'Content Creator Mode (Owner Only)',
+    addAttachmentBtn:'Add Attachment (File / Video / Link)'
+  }
+};
+const t=k=>T[LANG][k]||T.id[k]||k;
+function setLang(l){LANG=l;save('tts_lang',l);render();}
+
+/* ---------- SOUND ALARM & NOTIFICATION ENGINE ---------- */
+let NOTIF_ON=load('tts_notif_on',false);
+function playAlarmSound(type='bell'){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const notes=type==='break'?[523.25,659.25,783.99]:[587.33,880,587.33,1046.5];
+    notes.forEach((freq,idx)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,ctx.currentTime+idx*0.22);
+      gain.gain.setValueAtTime(0.001,ctx.currentTime+idx*0.22);
+      gain.gain.exponentialRampToValueAtTime(0.28,ctx.currentTime+idx*0.22+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+idx*0.22+0.20);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(ctx.currentTime+idx*0.22);
+      osc.stop(ctx.currentTime+idx*0.22+0.21);
+    });
+  }catch(e){}
+}
+async function enableNotifications(){
+  playAlarmSound('bell');
+  if('Notification' in window){
+    const perm=await Notification.requestPermission();
+    if(perm==='granted'){
+      NOTIF_ON=true;save('tts_notif_on',true);
+      new Notification('Time to Study ⏱',{body:LANG==='id'?'Notifikasi & alarm suara aktif di perangkatmu!':'Notifications & sound alarms are now active!'});
+      toast(LANG==='id'?'Notifikasi & suara alarm aktif! 🔔':'Notifications & sound alarm enabled! 🔔');
+      render();
+      return;
+    }
+  }
+  NOTIF_ON=true;save('tts_notif_on',true);
+  toast(LANG==='id'?'Alarm suara dalam aplikasi diaktifkan! 🔊':'In-app sound alarm enabled! 🔊');
+  render();
+}
+function triggerSystemAlert(title,body,soundType='bell'){
+  playAlarmSound(soundType);
+  if('Notification' in window && Notification.permission==='granted'){
+    try{new Notification(title,{body});}catch(e){}
+  }
+  modal(`<div style="text-align:center"><div style="font-size:2.6rem">⏰🔔</div><h3 style="margin-top:8px">${esc(title)}</h3><p class="muted" style="margin:10px 0 18px">${esc(body)}</p><button class="btn t" onclick="closeM()">OK, Mengerti</button></div>`);
+}
+
+/* ---------- DATABASE & SEED DATA ---------- */
+let DB=load('tts_db3',null)||{
+  adminUnlocked:false,
+  classes:[
+    {n:'X-1',siswa:28,open:true},
+    {n:'XI-2',siswa:30,open:true},
+    {n:'XII-1',siswa:26,open:false}
+  ],
+  inbox:[
+    {id:1,from:'Sinta (XI-2)',topic:'Membagi waktu',text:'Bu, saya bingung membagi waktu belajar dan organisasi. Mohon saran.',status:'Baru',reply:''},
+    {id:2,from:'Raka (X-1)',topic:'Sulit fokus',text:'HP selalu bikin saya terganggu saat belajar.',status:'Diproses',reply:''},
+    {id:3,from:'Dina (XII-1)',topic:'Mengulang materi',text:'Bagaimana cara mengulang materi supaya lebih ingat?',status:'Selesai',reply:'Coba rangkum dengan kata sendiri lalu uji diri esok hari.'}
+  ],
+  shared:[
+    {id:1,from:'Anonim (X-1)',text:'Minggu ini saya mulai belajar 10 menit setiap hari. Masih sulit jauhkan HP.'},
+    {id:2,from:'Anonim (XI-2)',text:'Jadwal belajar saya berantakan saat banyak tugas.'}
+  ],
+  follow:[
+    {id:1,text:'Bimbingan klasikal: cara memulai belajar (X-1)',done:false},
+    {id:2,text:'Pantau tema gangguan HP (XI-2)',done:true}
+  ],
+  content:[
+    {id:1,t:'Tips: mulai dari 10 menit',b:'Bagi tugas besar menjadi langkah kecil agar mudah dimulai.',pub:true},
+    {id:2,t:'Tips: jauhkan HP saat belajar',b:'Taruh HP di luar jangkauan atau aktifkan mode jangan ganggu.',pub:true},
+    {id:3,t:'Pertanyaan refleksi pekanan',b:'Apa satu kebiasaan belajar yang berhasil minggu ini?',pub:true}
+  ],
+  gurus:[{name:'Bu Guru BK',email:'guru@timetostudy.id',pass:'guru123',school:'SMA Negeri Lampung'}],
+  users:[{name:'Asyura',email:'siswa@timetostudy.id',pass:'siswa123',cls:'X-1'}],
+  guideAttachments:{
+    0:[{id:101,type:'video',title:'Video Pengantar: Cara Kerja Time to Study',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'}],
+    2:[{id:102,type:'file',title:'Lembar Langkah Kecil 10 Menit.pdf',url:'#',note:'Panduan memecah tugas besar menjadi langkah ringan.'}]
+  },
+  guruReminders:[
+    {id:201,student:'Sinta (XI-2)',topic:'Konseling Daring: Manajemen Waktu',day:'Kamis',date:'2026-11-19',time:'15:30',fired:false}
+  ],
+  students:{}
+};
+const persist=()=>save('tts_db3',DB);
+let S=load('tts_session3',null);
+let V=S?(S.role==='guru'?'g-dasbor':'beranda'):'home';
+
+const GUIDES=[
+  {
+    id:'Mengenal Time to Study',en:'Getting to Know Time to Study',
+    dId:'Pengertian, tujuan, manfaat, dan cara menggunakan media.',
+    dEn:'Definition, goals, benefits, and how to use this digital tool.',
+    ic:'🌟',
+    bodyId:'Time to Study adalah media pendukung layanan BK untuk membantu kamu membangun kebiasaan belajar teratur. Gunakan secara mandiri untuk merencanakan waktu, melatih fokus, dan hubungi guru BK kapan pun butuh pendampingan.',
+    bodyEn:'Time to Study is a guidance and counseling support tool designed to help you build consistent study habits. Use it independently to plan your time, train focus, and contact your school counselor whenever needed.'
+  },
+  {
+    id:'Kenali Kebiasaan Belajarmu',en:'Recognize Your Study Habits',
+    dId:'Mengenali kebiasaan belajar, waktu belajar, dan gangguan yang sering dialami.',
+    dEn:'Identify your study patterns, optimal study hours, and common distractions.',
+    ic:'🔍',
+    bodyId:'Perhatikan kapan energimu paling optimal untuk belajar dan hal apa yang paling sering memecah konsentrasi. Kenali pola ini secara jujur tanpa menyalahkan diri sendiri.',
+    bodyEn:'Observe when your energy is highest for studying and what most often breaks your focus. Recognize these patterns honestly without self-judgment.'
+  },
+  {
+    id:'Mulai Belajar dengan Terarah',en:'Start Studying with Direction',
+    dId:'Menentukan tujuan belajar dan membagi tugas besar menjadi langkah kecil.',
+    dEn:'Set clear study goals and break big assignments into small, actionable steps.',
+    ic:'🚀',
+    bodyId:'Saat merasa bingung memulai, pecah tugas besar menjadi target sangat kecil—misalnya cukup 10 menit pertama membaca satu subbab. Langkah kecil membuat otak lebih mudah bergerak.',
+    bodyEn:'When feeling stuck on where to begin, break large tasks into tiny targets—such as spending just 10 minutes reviewing one section. Small steps lower mental resistance.'
+  },
+  {
+    id:'Atur Waktu Belajarmu',en:'Manage Your Study Time',
+    dId:'Memahami pentingnya jadwal dan membagi waktu belajar dengan kegiatan lain.',
+    dEn:'Understand the value of scheduling and balancing study with personal activities.',
+    ic:'⏰',
+    bodyId:'Buat blok waktu yang seimbang antara belajar, mengerjakan tugas, dan beristirahat. Anggap jadwal sebagai kompas fleksibel yang bisa disesuaikan, bukan aturan kaku.',
+    bodyEn:'Create balanced time blocks for studying, completing assignments, and resting. Treat your schedule as a flexible compass rather than a rigid rulebook.'
+  },
+  {
+    id:'Tentukan Prioritas',en:'Set Your Priorities',
+    dId:'Membedakan kegiatan yang penting, mendesak, dan dapat ditunda.',
+    dEn:'Distinguish between urgent, important, and deferrable activities.',
+    ic:'🎯',
+    bodyId:'Gunakan matriks prioritas: kerjakan segera tugas yang penting & mendesak, jadwalkan tugas penting yang belum mendesak, dan tunda aktivitas yang kurang mendesak.',
+    bodyEn:'Use a priority matrix: tackle urgent & important tasks first, schedule important non-urgent tasks, and postpone low-priority distractions.'
+  },
+  {
+    id:'Hindari Distraksi',en:'Minimize Distractions',
+    dId:'Mengelola HP, media sosial, dan gangguan lingkungan.',
+    dEn:'Manage smartphones, social media, and environmental interruptions.',
+    ic:'📵',
+    bodyId:'Letakkan HP di luar jangkauan tangan saat sesi fokus berlangsung, matikan notifikasi media sosial sementara, dan pilih sudut belajar yang rapi serta nyaman.',
+    bodyEn:'Place your phone out of reach during focus sessions, silence social media notifications temporarily, and choose a tidy, comfortable study spot.'
+  },
+  {
+    id:'Buat Jadwal dan Checklist',en:'Create Schedules & Checklists',
+    dId:'Menyusun jadwal pribadi dan mencatat kegiatan yang sudah dilakukan.',
+    dEn:'Build a personal timetable and check off completed study activities.',
+    ic:'✅',
+    bodyId:'Menuliskan rencana dan mencentang setiap kegiatan yang selesai memberikan rasa pencapaian nyata serta memudahkan evaluasi di akhir pekan.',
+    bodyEn:'Writing down your plan and checking off completed items builds tangible momentum and makes weekend reviews effortless.'
+  },
+  {
+    id:'Refleksi dan Evaluasi Diri',en:'Self-Reflection & Evaluation',
+    dId:'Menilai strategi yang berhasil, mengenali hambatan, merencanakan perbaikan.',
+    dEn:'Review what worked, identify obstacles, and plan small improvements.',
+    ic:'🪞',
+    bodyId:'Setiap akhir minggu, tinjau kembali strategi apa yang berjalan baik, hambatan apa yang muncul, dan satu perbaikan kecil untuk minggu berikutnya.',
+    bodyEn:'At the end of each week, review which strategies worked well, what obstacles showed up, and one small adjustment for next week.'
+  },
+  {
+    id:'Kapan Perlu Bantuan BK?',en:'When to Seek Counselor Support?',
+    dId:'Mengenali situasi ketika perlu berkonsultasi dengan guru BK.',
+    dEn:'Recognize situations when consulting your school counselor is helpful.',
+    ic:'💬',
+    bodyId:'Jika kesulitan mengatur waktu atau rasa kewalahan terus berlanjut meski sudah mencoba berbagai strategi mandiri, segera jadwalkan obrolan dengan guru BK.',
+    bodyEn:'If time management struggles or academic overwhelm persist despite trying self-directed strategies, schedule a session with your school counselor.'
+  }
+];
+
+function me(){
+  if(!S||S.role!=='siswa')return null;
+  const k=S.email;
+  DB.students[k]=DB.students[k]||{
+    goal:'',
+    plan:{},
+    tasks:[
+      {id:1,t:'Kerjakan PR Matematika',imp:1,urg:1,done:false,day:'Rabu',date:'2026-11-18',time:'19:00',remind:true,fired:false},
+      {id:2,t:'Baca ulang catatan Biologi',imp:1,urg:0,done:true,day:'Selasa',date:'2026-11-17',time:'16:30',remind:false,fired:true},
+      {id:3,t:'Rangkum Bab Sejarah',imp:0,urg:1,done:false,day:'Kamis',date:'2026-11-19',time:'20:00',remind:true,fired:false}
+    ],
+    bkReminders:[
+      {id:301,topic:'Konseling Daring: Atur Waktu Belajar',day:'Kamis',date:'2026-11-19',time:'15:30',fired:false}
+    ],
+    notes:[],
+    refl:null,
+    habit:null,
+    focus:25,
+    weekScoreOverride:null,
+    outbox:[]
+  };
+  return DB.students[k];
+}
+
+/* ---------- BACKGROUND ALARM CHECKER (EVERY 15 SECONDS) ---------- */
+setInterval(()=>{
+  const now=new Date();
+  const curDate=now.toISOString().slice(0,10);
+  const curTime=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(S&&S.role==='siswa'){
+    const m=me();
+    (m.tasks||[]).forEach(tk=>{
+      if(tk.remind&&!tk.done&&!tk.fired&&tk.date===curDate&&tk.time===curTime){
+        tk.fired=true;persist();
+        triggerSystemAlert(
+          LANG==='id'?'⏰ Waktunya Belajar / Mengerjakan Tugas!':'⏰ Time to Study / Complete Task!',
+          `${tk.t} (${tk.day}, ${tk.date} • ${tk.time})`,
+          'bell'
+        );
+      }
+    });
+    (m.bkReminders||[]).forEach(rm=>{
+      if(!rm.fired&&rm.date===curDate&&rm.time===curTime){
+        rm.fired=true;persist();
+        triggerSystemAlert(
+          LANG==='id'?'📅 Pengingat Jadwal BK Daring':'📅 Online Counseling Reminder',
+          `${rm.topic} (${rm.day}, ${rm.date} • ${rm.time})`,
+          'bell'
+        );
+      }
+    });
+  }
+  if(S&&S.role==='guru'){
+    (DB.guruReminders||[]).forEach(rm=>{
+      if(!rm.fired&&rm.date===curDate&&rm.time===curTime){
+        rm.fired=true;persist();
+        triggerSystemAlert(
+          LANG==='id'?'📅 Pengingat Jadwal Konseling Daring':'📅 Online Counseling Schedule Alert',
+          `${rm.student} — ${rm.topic} (${rm.day}, ${rm.date} • ${rm.time})`,
+          'bell'
+        );
+      }
+    });
+  }
+},15000);
+
+function toast(m){const el=document.createElement('div');el.className='toast';el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2500)}
+function go(v){V=v;clearInterval(TM.i);TM.run=false;render();scrollTo({top:0,behavior:'smooth'})}
+function logout(){AT.s=AT.g='masuk';S=null;save('tts_session3',null);V='home';render()}
+const cnt=c=>c.siswa+DB.users.filter(u=>u.cls===c.n).length;
+
+function langToggle(){
+  return `<div class="lang-sw" title="Ganti Bahasa / Switch Language">
+    <button class="${LANG==='id'?'on':''}" onclick="setLang('id')">ID</button>
+    <button class="${LANG==='en'?'on':''}" onclick="setLang('en')">EN</button>
+  </div>`;
+}
+
+/* ---------- LANDING PAGE ---------- */
+function topbar(){
+  return `<div class="top"><div class="wrap">
+    <div class="logo" onclick="go('home')"><i>⏱</i>Time to Study</div>
+    <div class="row">
+      ${langToggle()}
+      <button class="btn g sm hide-m" onclick="document.getElementById('fitur')?.scrollIntoView({behavior:'smooth'})">${LANG==='id'?'Fitur':'Features'}</button>
+      <button class="btn t sm" onclick="go('login-siswa')">${LANG==='id'?'Siswa':'Student'}</button>
+      <button class="btn sm" onclick="go('login-guru')">${LANG==='id'?'Guru BK':'Counselor'}</button>
+    </div>
+  </div></div>`;
+}
+
+function pHome(){
+  const feats=LANG==='id'?[
+    ['📅','Perencana & Alarm HP','Jadwal fleksibel, pengingat tanggal/jam, & alarm suara.','var(--pl)'],
+    ['🎯','Panduan Prioritas','Urutkan tugas berdasarkan penting & mendesak.','var(--ol)'],
+    ['⏱','Mode Fokus','Timer belajar–istirahat dengan notifikasi suara otomatis.','var(--tl)'],
+    ['🏆','Pencapaian Mingguan','Evaluasi 7 hari dengan motivasi & penyesuaian jadwal.','var(--yl)'],
+    ['🪞','Refleksi & Evaluasi','Kenali kebiasaan dan tentukan perbaikan pekanan.','var(--pkl)'],
+    ['💬','BK Daring & Pengingat','Konsultasi & pengingat jadwal konseling daring.','var(--tl)']
+  ]:[
+    ['📅','Planner & Mobile Alarms','Flexible schedules, date/time reminders, & sound alarms.','var(--pl)'],
+    ['🎯','Priority Guide','Rank tasks by importance and urgency.','var(--ol)'],
+    ['⏱','Focus Mode','Study–break timer with automatic sound notifications.','var(--tl)'],
+    ['🏆','Weekly Achievement','7-day progress tracking with tailored motivation.','var(--yl)'],
+    ['🪞','Self-Reflection','Recognize study habits and plan weekly improvements.','var(--pkl)'],
+    ['💬','Online Counseling','Consultation & reminders for scheduled online sessions.','var(--tl)']
+  ];
+  return topbar()+`<div class="wrap fade">
+  <div class="hero">
+    <div>
+      <span class="chip">${t('appSub')}</span>
+      <h1 style="margin-top:14px">${t('heroTitle')}</h1>
+      <p>${t('heroDesc')}</p>
+      <div class="row">
+        <button class="btn t" onclick="go('login-siswa')">${t('btnStudentRole')}</button>
+        <button class="btn" onclick="go('login-guru')">${t('btnGuruRole')}</button>
+      </div>
+      <div class="note" style="max-width:540px">${t('privacyBanner')}</div>
+    </div>
+    <div class="mock">
+      <div class="bar"><b></b><b></b><b></b></div>
+      <div class="tiles">
+        <div class="tile" style="background:var(--pl)"><div>🏠</div>${t('navBeranda')}</div>
+        <div class="tile" style="background:var(--ol)"><div>⏰</div>${t('navRencana')}</div>
+        <div class="tile" style="background:var(--tl)"><div>⏱</div>${t('navFokus')}</div>
+        <div class="tile" style="background:var(--yl)"><div>🏆</div>${t('navCapaian')}</div>
+      </div>
+      <div style="text-align:center;margin-top:16px;font-weight:800;font-size:2rem">25:00</div>
+      <div class="bar2"><i style="width:68%"></i></div>
+    </div>
+  </div>
+
+  <section class="s" id="fitur">
+    <h2>${t('featTitle')}</h2>
+    <p class="muted">${t('featSub')}</p>
+    <div class="grid g3" style="margin-top:20px">
+      ${feats.map(f=>`<div class="card fcard"><div class="ic" style="background:${f[3]}">${f[0]}</div><h3>${f[1]}</h3><p class="muted" style="margin-top:6px">${f[2]}</p></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>${t('flowTitle')}</h2>
+    <div class="flow">
+      <div class="tile" style="background:var(--pl)"><div>🏠</div>${LANG==='id'?'Beranda & Tujuan':'Home & Goals'}</div><span class="ar">→</span>
+      <div class="tile" style="background:var(--ol)"><div>📖</div>${LANG==='id'?'Topik Strategi Belajar':'Study Strategy Guides'}</div><span class="ar">→</span>
+      <div class="tile" style="background:var(--yl)"><div>⏰</div>${LANG==='id'?'Jadwal & Pengingat':'Schedule & Alarms'}</div><span class="ar">→</span>
+      <div class="tile" style="background:var(--tl)"><div>🏆</div>${LANG==='id'?'Capaian & Refleksi':'Achievement & Reflection'}</div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>${t('guideSectionTitle')}</h2>
+    <p class="muted">${t('guideSectionSub')}</p>
+    <div class="grid g3" style="margin-top:18px">
+      ${GUIDES.map((g,i)=>`<div class="card fcard">
+        <div style="font-size:1.85rem">${g.ic}</div>
+        <span class="chip y" style="margin:8px 0;align-self:flex-start">${LANG==='id'?'Panduan':'Guide'} ${i+1}</span>
+        <h3 style="font-size:1.05rem">${LANG==='id'?g.id:g.en}</h3>
+        <p class="muted" style="font-size:.88rem;margin-top:4px;flex:1">${LANG==='id'?g.dId:g.dEn}</p>
+        <button class="btn g sm" style="margin-top:14px;align-self:flex-start" onclick="openGuide(${i})">${t('exploreBtn')} →</button>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="card" style="background:linear-gradient(120deg,var(--yl),var(--ol))">
+      <h3>${t('ethicsTitle')}</h3>
+      <p style="margin-top:6px">${t('ethicsDesc')}</p>
+    </div>
+  </section>
+  </div>
+  <footer>Time to Study • Media Digital BK • UIN Raden Intan Lampung</footer>`;
+}
+
+/* ---------- GUIDE MODAL WITH UNLIMITED OWNER-ONLY (+) ATTACHMENTS ---------- */
+function openGuide(i){
+  const g=GUIDES[i];
+  const atts=DB.guideAttachments[i]||[];
+  const isOwner=DB.adminUnlocked;
+  modal(`
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="chip y">${LANG==='id'?'Panduan':'Guide'} ${i+1}</span>
+      <button class="btn g sm" onclick="toggleAdminLock(${i})">${isOwner?'🔓 Mode Pemilik Aktif':'🔒 Kelola Lampiran (Pemilik)'}</button>
+    </div>
+    <div style="font-size:2.2rem;margin-top:10px">${g.ic}</div>
+    <h3 style="margin-top:4px">${LANG==='id'?g.id:g.en}</h3>
+    <p style="margin:10px 0 16px">${LANG==='id'?g.bodyId:g.bodyEn}</p>
+
+    <div style="border-top:1px solid var(--bd);padding-top:14px">
+      <div class="row" style="justify-content:space-between">
+        <h4>📎 ${LANG==='id'?'Lampiran Pendukung (File / Video)':'Supporting Attachments (Files / Videos)'}</h4>
+        ${isOwner?`<button class="plus-circle" title="${t('addAttachmentBtn')}" onclick="showAddAttForm(${i})">+</button>`:''}
+      </div>
+      <p class="muted" style="font-size:.78rem;margin-top:4px">
+        ${isOwner
+          ?(LANG==='id'?'Klik tanda + untuk menambah file, video, atau tautan tanpa batas.':'Click + to add unlimited files, videos, or links.')
+          :(LANG==='id'?'Konten lampiran dikelola khusus oleh pengembang media.':'Attachments are curated exclusively by the media creator.')}
+      </p>
+
+      <div id="att-form-${i}" style="display:none;margin-top:12px;padding:14px;background:var(--bg);border-radius:16px;border:1px solid var(--bd)">
+        <label style="margin-top:0">${LANG==='id'?'Jenis Lampiran':'Attachment Type'}</label>
+        <select id="att-type-${i}">
+          <option value="video">🎬 Video / YouTube Link</option>
+          <option value="file">📄 File / Dokumen (PDF / DOCX / PPT)</option>
+          <option value="note">📝 Catatan / Ringkasan Tambahan</option>
+        </select>
+        <label>${LANG==='id'?'Judul Lampiran':'Attachment Title'}</label>
+        <input type="text" id="att-title-${i}" placeholder="${LANG==='id'?'mis. Video Teknik Pomodoro 5 Menit':'e.g. 5-Minute Pomodoro Video'}">
+        <label>${LANG==='id'?'Tautan URL / Nama File':'URL Link / File Name'}</label>
+        <input type="text" id="att-url-${i}" placeholder="https://... atau pilih file di bawah">
+        <input type="file" id="att-file-${i}" style="margin-top:8px;font-size:.82rem" onchange="if(this.files[0])$('#att-title-${i}').value=$('#att-title-${i}').value||this.files[0].name">
+        <label>${LANG==='id'?'Keterangan Singkat (Opsional)':'Short Note (Optional)'}</label>
+        <input type="text" id="att-note-${i}" placeholder="${LANG==='id'?'Catatan singkat untuk peserta didik...':'Brief note for students...'}">
+        <div class="row" style="margin-top:12px">
+          <button class="btn sm" onclick="saveAttachment(${i})">${LANG==='id'?'Simpan Lampiran':'Save Attachment'}</button>
+          <button class="btn g sm" onclick="$('#att-form-${i}').style.display='none'">${LANG==='id'?'Batal':'Cancel'}</button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        ${atts.length?atts.map(a=>`
+          <div class="att-card">
+            <div>
+              <span class="chip ${a.type==='video'?'o':a.type==='file'?'t':''}">${a.type==='video'?'🎬 Video':a.type==='file'?'📄 File':'📝 Catatan'}</span>
+              <div style="font-weight:700;margin-top:4px">${esc(a.title)}</div>
+              ${a.note?`<div class="muted" style="font-size:.8rem">${esc(a.note)}</div>`:''}
+              ${a.url&&a.url!=='#'?`<a href="${esc(a.url)}" target="_blank" style="font-size:.8rem;color:var(--p);font-weight:700">🔗 ${LANG==='id'?'Buka Tautan':'Open Link'}</a>`:''}
+            </div>
+            ${isOwner?`<button class="btn d sm" onclick="delAttachment(${i},${a.id})">✕</button>`:''}
+          </div>
+        `).join(''):`<p class="muted" style="font-size:.85rem;margin-top:8px">${LANG==='id'?'Belum ada lampiran tambahan pada topik ini.':'No additional attachments for this topic yet.'}</p>`}
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:18px;justify-content:flex-end">
+      <button class="btn" onclick="closeM()">${LANG==='id'?'Tutup':'Close'}</button>
+    </div>
+  `);
+}
+
+function toggleAdminLock(guideIdx){
+  if(DB.adminUnlocked){
+    DB.adminUnlocked=false;persist();closeM();openGuide(guideIdx);
+    toast(LANG==='id'?'Mode pemilik dikunci 🔒':'Owner mode locked 🔒');
+    return;
+  }
+  const pin=prompt(LANG==='id'?'Masukkan PIN Pemilik Web (Default: 123456):':'Enter Web Owner PIN (Default: 123456):');
+  if(pin==='123456'){
+    DB.adminUnlocked=true;persist();closeM();openGuide(guideIdx);
+    toast(LANG==='id'?'Akses pemilik terbuka! Klik tanda + untuk menambah isi tanpa batas.':'Owner access unlocked! Click + to add unlimited items.');
+  }else if(pin!==null){
+    toast(LANG==='id'?'PIN salah. Hanya pemilik web yang dapat mengisi bagian ini.':'Incorrect PIN. Only the web owner can edit this section.');
+  }
+}
+function showAddAttForm(i){$('#att-form-'+i).style.display='block';}
+function saveAttachment(i){
+  const type=$('#att-type-'+i).value;
+  const title=$('#att-title-'+i).value.trim();
+  const url=$('#att-url-'+i).value.trim()||'#';
+  const note=$('#att-note-'+i).value.trim();
+  if(!title)return toast(LANG==='id'?'Isi judul lampiran terlebih dahulu':'Please enter an attachment title');
+  DB.guideAttachments[i]=DB.guideAttachments[i]||[];
+  DB.guideAttachments[i].push({id:Date.now(),type,title,url,note});
+  persist();closeM();openGuide(i);
+  toast(LANG==='id'?'Lampiran berhasil ditambahkan! ✨':'Attachment added! ✨');
+}
+function delAttachment(i,id){
+  DB.guideAttachments[i]=(DB.guideAttachments[i]||[]).filter(a=>a.id!==id);
+  persist();closeM();openGuide(i);
+}
+
+/* ---------- AUTH (DAFTAR / MASUK TANPA KODE KELAS) ---------- */
+const AT={s:'masuk',g:'masuk'};
+function setTab(r,x){AT[r]=x;render();}
+function seg(r){
+  return `<div class="seg">
+    <button class="${AT[r]==='masuk'?'on':''}" onclick="setTab('${r}','masuk')">${t('tabMasuk')}</button>
+    <button class="${AT[r]==='daftar'?'on':''}" onclick="setTab('${r}','daftar')">${t('tabDaftar')}</button>
+  </div>`;
+}
+function pwf(id,ph){return `<div class="pwf"><input type="password" id="${id}" placeholder="${ph}"><button type="button" class="eye" onclick="const i=document.getElementById('${id}');i.type=i.type==='password'?'text':'password'">👁</button></div>`}
+const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+function pLoginSiswa(){
+  const d=AT.s==='daftar';
+  const open=DB.classes.filter(c=>c.open);
+  return topbar()+`<div class="auth fade"><div class="card">
+    <span class="chip t">${t('studentBadge')}</span>
+    <h2 style="margin-top:10px">${d?t('studentRegTitle'):t('studentLoginTitle')}</h2>
+    <p class="muted">${d?t('studentRegSub'):t('studentLoginSub')}</p>
+    ${seg('s')}
+    ${d?`
+      <label>${LANG==='id'?'Nama panggilan':'Nickname'}</label><input type="text" id="nm" placeholder="${LANG==='id'?'nama panggilanmu':'your nickname'}">
+      <label>${LANG==='id'?'Kelas':'Class'}</label><select id="kl">${open.map(c=>`<option>${esc(c.n)}</option>`).join('')}</select>
+      <label>Email</label><input type="email" id="em" placeholder="email@contoh.com">
+      <label>${LANG==='id'?'Kata sandi':'Password'}</label>${pwf('pw',LANG==='id'?'minimal 6 karakter':'at least 6 characters')}
+      <label>${LANG==='id'?'Ulangi kata sandi':'Confirm password'}</label>${pwf('pw2',LANG==='id'?'ulangi kata sandi':'repeat password')}
+      <label class="ck"><input type="checkbox" id="ag"> <span>${LANG==='id'?'Saya paham tujuan penggunaan media dan data yang disimpan.':'I understand the purpose of this media and the data stored.'}</span></label>
+    `:`
+      <label>Email</label><input type="email" id="em" placeholder="email@contoh.com">
+      <label>${LANG==='id'?'Kata sandi':'Password'}</label>${pwf('pw',LANG==='id'?'kata sandi':'password')}
+      <div style="text-align:right;margin-top:8px"><button class="btn g sm" onclick="lupa()">${LANG==='id'?'Lupa kata sandi?':'Forgot password?'}</button></div>
+    `}
+    <div class="err" id="er"></div>
+    <button class="btn t" style="width:100%" onclick="${d?'daftarS()':'loginS()'}">${d?(LANG==='id'?'Daftar & Mulai Belajar':'Register & Start Studying'):t('tabMasuk')}</button>
+    <div class="note">Demo: <b>siswa@timetostudy.id</b> / <b>siswa123</b></div>
+    <button class="btn g sm" style="margin-top:14px" onclick="go('login-guru')">${LANG==='id'?'Masuk / Daftar sebagai Guru BK →':'Sign In / Register as Counselor →'}</button>
+  </div></div>`;
+}
+
+function daftarS(){
+  const n=$('#nm').value.trim(),k=$('#kl').value,e=$('#em').value.trim().toLowerCase(),p=$('#pw').value,p2=$('#pw2').value,er=m=>$('#er').textContent=m;
+  if(n.length<2)return er(LANG==='id'?'Isi nama panggilan.':'Please enter a nickname.');
+  if(!k)return er(LANG==='id'?'Pilih kelas yang tersedia.':'Please select an open class.');
+  if(!okMail(e))return er(LANG==='id'?'Format email belum benar.':'Invalid email format.');
+  if(DB.users.some(u=>u.email===e))return er(LANG==='id'?'Email sudah terdaftar. Silakan masuk.':'Email already registered. Please sign in.');
+  if(p.length<6)return er(LANG==='id'?'Kata sandi minimal 6 karakter.':'Password must be at least 6 characters.');
+  if(p!==p2)return er(LANG==='id'?'Konfirmasi kata sandi tidak sama.':'Passwords do not match.');
+  if(!$('#ag').checked)return er(LANG==='id'?'Centang persetujuan terlebih dahulu.':'Please check the agreement box.');
+  DB.users.push({name:n,email:e,pass:p,cls:k});
+  S={role:'siswa',name:n,email:e,cls:k};save('tts_session3',S);me();persist();go('beranda');
+  toast((LANG==='id'?'Akun dibuat. Selamat datang, ':'Account created. Welcome, ')+n+'! 🎉');
+}
+function loginS(){
+  const e=$('#em').value.trim().toLowerCase(),p=$('#pw').value;
+  const u=DB.users.find(x=>x.email===e&&x.pass===p);
+  if(!u)return $('#er').textContent=LANG==='id'?'Email atau kata sandi salah. Belum punya akun? Pilih tab Daftar.':'Invalid email or password. Need an account? Select Register.';
+  S={role:'siswa',name:u.name,email:u.email,cls:u.cls};save('tts_session3',S);me();persist();go('beranda');
+  toast((LANG==='id'?'Selamat datang, ':'Welcome back, ')+u.name+'! 🎉');
+}
+
+function pLoginGuru(){
+  const d=AT.g==='daftar';
+  return topbar()+`<div class="auth fade"><div class="card">
+    <span class="chip">${t('guruBadge')}</span>
+    <h2 style="margin-top:10px">${d?t('guruRegTitle'):t('guruLoginTitle')}</h2>
+    <p class="muted">${d?t('guruRegSub'):t('guruLoginSub')}</p>
+    ${seg('g')}
+    ${d?`
+      <label>${LANG==='id'?'Nama lengkap & gelar':'Full name & title'}</label><input type="text" id="nm" placeholder="${LANG==='id'?'mis. Mega Aria Monica, M.Pd':'e.g. Sarah Johnson, M.Ed'}">
+      <label>${LANG==='id'?'Asal sekolah':'School name'}</label><input type="text" id="sk" placeholder="SMA Negeri 1">
+      <label>Email</label><input type="email" id="em" placeholder="email@sekolah.id">
+      <label>${LANG==='id'?'Kata sandi':'Password'}</label>${pwf('pw',LANG==='id'?'minimal 6 karakter':'at least 6 characters')}
+      <label>${LANG==='id'?'Ulangi kata sandi':'Confirm password'}</label>${pwf('pw2',LANG==='id'?'ulangi kata sandi':'repeat password')}
+    `:`
+      <label>Email</label><input type="email" id="em" placeholder="email@sekolah.id">
+      <label>${LANG==='id'?'Kata sandi':'Password'}</label>${pwf('pw',LANG==='id'?'kata sandi':'password')}
+      <div style="text-align:right;margin-top:8px"><button class="btn g sm" onclick="lupa()">${LANG==='id'?'Lupa kata sandi?':'Forgot password?'}</button></div>
+    `}
+    <div class="err" id="er"></div>
+    <button class="btn" style="width:100%" onclick="${d?'daftarG()':'loginG()'}">${d?t('tabDaftar'):t('tabMasuk')}</button>
+    <div class="note">Demo: <b>guru@timetostudy.id</b> / <b>guru123</b></div>
+    <button class="btn g sm" style="margin-top:14px" onclick="go('login-siswa')">${LANG==='id'?'Masuk / Daftar sebagai Siswa →':'Sign In / Register as Student →'}</button>
+  </div></div>`;
+}
+function daftarG(){
+  const n=$('#nm').value.trim(),sk=$('#sk').value.trim(),e=$('#em').value.trim().toLowerCase(),p=$('#pw').value,p2=$('#pw2').value,er=m=>$('#er').textContent=m;
+  if(n.length<3)return er(LANG==='id'?'Isi nama lengkap.':'Please enter your full name.');
+  if(!sk)return er(LANG==='id'?'Isi asal sekolah.':'Please enter your school name.');
+  if(!okMail(e))return er(LANG==='id'?'Format email belum benar.':'Invalid email format.');
+  if(DB.gurus.some(g=>g.email===e))return er(LANG==='id'?'Email sudah terdaftar.':'Email already registered.');
+  if(p.length<6)return er(LANG==='id'?'Kata sandi minimal 6 karakter.':'Password must be at least 6 characters.');
+  if(p!==p2)return er(LANG==='id'?'Konfirmasi kata sandi tidak sama.':'Passwords do not match.');
+  DB.gurus.push({name:n,email:e,pass:p,school:sk});
+  S={role:'guru',name:n,email:e};save('tts_session3',S);persist();go('g-dasbor');
+  toast((LANG==='id'?'Akun dibuat. Selamat datang, ':'Account created. Welcome, ')+n+' 👋');
+}
+function loginG(){
+  const e=$('#em').value.trim().toLowerCase(),p=$('#pw').value;
+  const g=DB.gurus.find(x=>x.email===e&&x.pass===p);
+  if(!g)return $('#er').textContent=LANG==='id'?'Email atau kata sandi salah. Belum punya akun? Pilih tab Daftar.':'Invalid email or password.';
+  S={role:'guru',name:g.name,email:g.email};save('tts_session3',S);go('g-dasbor');
+  toast((LANG==='id'?'Selamat datang, ':'Welcome back, ')+g.name+' 👋');
+}
+function lupa(){modal(`<h3>${LANG==='id'?'Atur ulang kata sandi':'Reset password'}</h3><p class="muted" style="margin-top:6px">${LANG==='id'?'Masukkan email terdaftar untuk menerima tautan pemulihan.':'Enter your registered email to receive a reset link.'}</p><input type="email" id="rm" placeholder="email@contoh.com" style="margin-top:12px"><div class="row" style="margin-top:14px"><button class="btn" onclick="closeM();toast('Tautan reset dikirim ✉️')">${LANG==='id'?'Kirim':'Send'}</button><button class="btn g" onclick="closeM()">${LANG==='id'?'Batal':'Cancel'}</button></div>`)}
+function modal(h){const m=document.createElement('div');m.className='modal';m.id='md';m.onclick=e=>{if(e.target===m)closeM()};m.innerHTML=`<div class="card fade">${h}</div>`;document.body.appendChild(m)}
+function closeM(){$('#md')?.remove()}
+
+/* ---------- APP SHELL ---------- */
+function getNavS(){
+  return [
+    ['beranda','🏠',t('navBeranda')],
+    ['panduan','📖',t('navPanduan')],
+    ['kenali','🔍',t('navKenali')],
+    ['rencana','⏰',t('navRencana')],
+    ['fokus','⏱',t('navFokus')],
+    ['capaian','🏆',t('navCapaian')],
+    ['rangkum','📝',t('navRangkum')],
+    ['refleksi','🪞',t('navRefleksi')],
+    ['hubungi','💬',t('navHubungi')],
+    ['privasi','🔒',t('navPrivasi')]
+  ];
+}
+function getNavG(){
+  return [
+    ['g-dasbor','📊',t('gDasbor')],
+    ['g-kelas','🏫',t('gKelas')],
+    ['g-masuk','📥',t('gMasuk')],
+    ['g-jadwal','📅',t('gJadwal')],
+    ['g-refl','🪞',t('gRefl')],
+    ['g-tl','📌',t('gTL')],
+    ['g-konten','✏️',t('gKonten')],
+    ['g-rekap','📈',t('gRekap')],
+    ['g-akun','⚙️',t('gAkun')]
+  ];
+}
+
+function shell(body){
+  const nav=S.role==='guru'?getNavG():getNavS();
+  const newMsg=DB.inbox.filter(m=>m.status==='Baru').length;
+  return `<div class="app">
+    <aside class="side">
+      <div class="row" style="justify-content:space-between;margin:0 6px 12px">
+        <div class="logo" style="margin:0" onclick="go('${nav[0][0]}')"><i>⏱</i>Time to Study</div>
+      </div>
+      <div class="row" style="justify-content:space-between;margin:0 6px 12px">
+        <span class="chip ${S.role==='guru'?'':'t'}">${S.role==='guru'?t('guruBadge'):(LANG==='id'?'Kelas ':'Class ')+esc(S.cls)}</span>
+        ${langToggle()}
+      </div>
+      ${nav.map(n=>`<button class="nv ${V===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}${n[0]==='g-masuk'&&newMsg?`<span class="b">${newMsg}</span>`:''}</button>`).join('')}
+      <div style="flex:1"></div>
+      <button class="nv" onclick="logout()"><span>🚪</span>${t('navKeluar')}</button>
+    </aside>
+    <main class="main fade">${body}</main>
+  </div>
+  <nav class="tabbar">
+    ${nav.map(n=>`<button class="${V===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2].split(' ')[0]}</button>`).join('')}
+    <button onclick="logout()"><span>🚪</span>${t('navKeluar').split(' ')[0]}</button>
+  </nav>`;
+}
+const head=(ti,su,x='')=>`<div class="ph"><div><h1>${ti}</h1><p class="muted">${su}</p></div>${x}</div>`;
+
+/* ---------- WEEKLY SCORE HELPER ---------- */
+function calcWeeklyPct(m){
+  if(m.weekScoreOverride!==null && m.weekScoreOverride!==undefined) return m.weekScoreOverride;
+  const tot=m.tasks.length;
+  const dn=m.tasks.filter(x=>x.done).length;
+  return tot?Math.round((dn/tot)*100):0;
+}
+
+/* ---------- STUDENT PAGES ---------- */
+function pBeranda(){
+  const m=me();
+  const tot=m.tasks.length,dn=m.tasks.filter(x=>x.done).length,pc=calcWeeklyPct(m);
+  const msgs=m.outbox.filter(o=>o.reply).length;
+  const activeAlarms=m.tasks.filter(x=>x.remind&&!x.done).length+(m.bkReminders||[]).length;
+  return shell(`
+    <div class="hello">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <p style="opacity:.9">${LANG==='id'?'Halo 👋':'Hello 👋'}</p>
+          <h2>${LANG==='id'?'Hai, ':'Hi, '}${esc(S.name)}!</h2>
+          <p>${LANG==='id'?`Rencana pekan ini <b>${dn} dari ${tot}</b> selesai (${pc}%).`:`This week's plan: <b>${dn} of ${tot}</b> completed (${pc}%).`}</p>
+        </div>
+        <button class="btn sm" style="background:rgba(255,255,255,.22);box-shadow:none" onclick="enableNotifications()">
+          ${NOTIF_ON?t('notifActive'):t('notifEnable')}
+        </button>
+      </div>
+      <div class="prog"><i style="width:${pc}%"></i></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn o" onclick="go('fokus')">▶ ${t('navFokus')}</button>
+        <button class="btn sm" style="background:#fff;color:var(--p)" onclick="go('capaian')">🏆 ${t('navCapaian')}</button>
+      </div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card"><span class="chip o">⏰ ${LANG==='id'?'Pengingat Aktif':'Active Alarms'}</span><h3 style="margin:10px 0 6px">${activeAlarms} ${LANG==='id'?'jadwal':'scheduled'}</h3><button class="btn g sm" onclick="go('rencana')">${LANG==='id'?'Atur alarm':'Set alarm'}</button></div>
+      <div class="card"><span class="chip y">🏆 ${LANG==='id'?'Capaian 1 Minggu':'7-Day Score'}</span><h3 style="margin:10px 0 6px">${pc}%</h3><button class="btn g sm" onclick="go('capaian')">${LANG==='id'?'Lihat evaluasi':'View summary'}</button></div>
+      <div class="card"><span class="chip t">💬 ${t('guruBadge')}</span><h3 style="margin:10px 0 6px">${msgs} ${LANG==='id'?'balasan':'replies'}</h3><button class="btn g sm" onclick="go('hubungi')">${LANG==='id'?'Buka':'Open'}</button></div>
+      <div class="card"><span class="chip">⏱ ${LANG==='id'?'Menit Fokus':'Focus Minutes'}</span><h3 style="margin:10px 0 6px">${m.focus} ${LANG==='id'?'menit':'mins'}</h3><button class="btn g sm" onclick="go('fokus')">${LANG==='id'?'Mulai':'Start'}</button></div>
+    </div>
+
+    <h3 style="margin:26px 0 12px">💡 ${LANG==='id'?'Tips dari Guru BK':'Counselor Tips'}</h3>
+    <div class="grid g3">
+      ${DB.content.filter(c=>c.pub).map(c=>`<div class="card"><h3 style="font-size:1rem">${esc(c.t)}</h3><p class="muted" style="margin-top:6px;font-size:.9rem">${esc(c.b)}</p></div>`).join('')}
+    </div>
+  `);
+}
+
+function pPanduan(){
+  return shell(
+    head(t('guideSectionTitle'),t('guideSectionSub'))+
+    `<div class="grid g2">
+      ${GUIDES.map((g,i)=>{
+        const count=(DB.guideAttachments[i]||[]).length;
+        return `<div class="card fcard">
+          <div class="row" style="justify-content:space-between">
+            <div style="font-size:2rem">${g.ic}</div>
+            <span class="chip y">${LANG==='id'?'Panduan':'Guide'} ${i+1}</span>
+          </div>
+          <h3 style="margin-top:8px">${LANG==='id'?g.id:g.en}</h3>
+          <p class="muted" style="margin-top:6px;flex:1">${LANG==='id'?g.dId:g.dEn}</p>
+          <div class="row" style="justify-content:space-between;margin-top:14px">
+            <button class="btn g sm" onclick="openGuide(${i})">${t('exploreBtn')} →</button>
+            ${count?`<span class="chip t">📎 ${count} ${LANG==='id'?'lampiran':'items'}</span>`:''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`
+  );
+}
+
+const HAB_ID=['Saya membuat jadwal belajar agar lebih teratur.','Saya tahu langkah pertama saat akan mulai belajar.','Saya mampu membagi waktu belajar, tugas, dan istirahat.','Saya menjauhkan HP ketika belajar.','Saya belajar di tempat yang nyaman.','Saya mengevaluasi hasil belajar untuk tahu materi yang belum paham.'];
+const HAB_EN=['I create a study schedule to stay organized.','I know the first small step to take when starting to study.','I can balance time between studying, homework, and rest.','I keep my smartphone away while studying.','I study in a comfortable environment.','I review my study results to identify topics I need to improve.'];
+
+function pKenali(){
+  const m=me();const h=m.habit;const Q=LANG==='id'?HAB_ID:HAB_EN;
+  const OPTS=LANG==='id'?['Tidak pernah','Kadang','Sering','Selalu']:['Never','Sometimes','Often','Always'];
+  return shell(
+    head(t('navKenali'),LANG==='id'?'Jawab jujur. Ini bahan refleksi, bukan penilaian atau label.':'Answer honestly. This is for self-reflection, not grading or labeling.')+
+    `<div class="card">${Q.map((q,i)=>`<div style="margin-bottom:16px"><b>${i+1}. ${q}</b><div class="opt" style="margin-top:8px">${OPTS.map((o,j)=>`<label><input type="radio" name="h${i}" value="${j+1}" ${h&&h[i]==j+1?'checked':''}><span>${o}</span></label>`).join('')}</div></div>`).join('')}
+    <button class="btn" onclick="saveHabit()">${LANG==='id'?'Lihat Hasil Refleksi':'View Reflection Result'}</button></div>${h?habitRes(h):''}`
+  );
+}
+function habitRes(h){
+  const Q=LANG==='id'?HAB_ID:HAB_EN;
+  const good=Q.filter((q,i)=>h[i]>=3),imp=Q.filter((q,i)=>h[i]<3);
+  return `<div class="grid g2" style="margin-top:18px">
+    <div class="card" style="background:var(--tl)"><h3>🌱 ${LANG==='id'?'Yang sudah baik':'What is already going well'}</h3><ul style="margin:8px 0 0 18px">${good.map(g=>`<li>${g}</li>`).join('')||`<li>${LANG==='id'?'Kamu sudah mau mencoba mengenali kebiasaan — itu awal yang bagus!':'Recognizing your habits is already a great first step!'}</li>`}</ul></div>
+    <div class="card" style="background:var(--yl)"><h3>🔧 ${LANG==='id'?'Bisa dicoba perbaiki pelan-pelan':'Areas to improve step by step'}</h3><ul style="margin:8px 0 0 18px">${imp.map(g=>`<li>${g}</li>`).join('')||`<li>${LANG==='id'?'Pertahankan kebiasaanmu!':'Keep up your great habits!'}</li>`}</ul><button class="btn o sm" style="margin-top:12px" onclick="go('rencana')">${LANG==='id'?'Buat Rencana & Alarm':'Create Plan & Alarm'}</button></div>
+  </div>`;
+}
+function saveHabit(){const m=me();const a=[];for(let i=0;i<6;i++){const v=document.querySelector(`input[name=h${i}]:checked`);if(!v)return toast(LANG==='id'?'Jawab semua pertanyaan dulu ya':'Please answer all questions');a.push(+v.value)}m.habit=a;persist();render();toast(LANG==='id'?'Hasil refleksi siap ✨':'Reflection ready ✨')}
+
+/* ---------- PLANNER + MOBILE ALARM & NOTIFICATIONS ---------- */
+const DAYS=['Sen','Sel','Rab','Kam','Jum'],SL=['Sore','Malam'],TY=['—','Belajar','Tugas','Istirahat'];
+function pRencana(){
+  const m=me();
+  const ord=[...m.tasks].sort((a,b)=>(b.imp*2+b.urg)-(a.imp*2+a.urg));
+  const lab=tk=>tk.imp&&tk.urg?[LANG==='id'?'Kerjakan sekarang':'Do now','o']:tk.imp?[LANG==='id'?'Jadwalkan':'Schedule','t']:tk.urg?[LANG==='id'?'Selesaikan cepat':'Do soon','y']:[LANG==='id'?'Bisa ditunda':'Defer',''];
+  return shell(
+    head(
+      t('navRencana'),
+      LANG==='id'?'Susun jadwal belajar & aktifkan notifikasi alarm suara agar terhubung ke HP saat waktunya belajar/tugas.':'Plan study blocks and enable sound alarms connected to your phone notifications.',
+      `<div class="row">
+        <button class="btn t sm" onclick="enableNotifications()">${NOTIF_ON?t('notifActive'):t('notifEnable')}</button>
+        <button class="btn g sm" onclick="playAlarmSound('bell');toast('🔊 Alarm berbunyi!')">${t('testAlarm')}</button>
+      </div>`
+    )+
+    `<div class="card">
+      <h3>🎯 ${LANG==='id'?'Tujuan pekan ini':'This week’s goal'}</h3>
+      <input type="text" id="goal" value="${esc(m.goal)}" placeholder="${LANG==='id'?'mis. belajar 30 menit setiap hari':'e.g. study 30 minutes every day'}" style="margin-top:10px" onchange="me().goal=this.value;persist();toast('Tujuan tersimpan')">
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>⏰ ${LANG==='id'?'Tambah Tugas & Pengingat Alarm HP':'Add Task & Mobile Alarm Reminder'}</h3>
+      <p class="muted" style="font-size:.85rem">${LANG==='id'?'Atur hari, tanggal, dan jam. Saat waktunya tiba, alarm suara & notifikasi akan muncul otomatis.':'Set day, date, and time. A sound alarm & notification will trigger automatically when it is time.'}</p>
+      <div class="grid g2" style="margin-top:10px">
+        <div>
+          <label style="margin-top:0">${LANG==='id'?'Nama Kegiatan / Tugas':'Task / Study Activity'}</label>
+          <input type="text" id="nt" placeholder="${LANG==='id'?'mis. Latihan Soal Fisika Bab 3':'e.g. Physics Chapter 3 Practice'}">
+        </div>
+        <div class="grid g3" style="gap:8px">
+          <div>
+            <label style="margin-top:0">${LANG==='id'?'Hari':'Day'}</label>
+            <select id="nday">${['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'].map(d=>`<option>${d}</option>`).join('')}</select>
+          </div>
+          <div>
+            <label style="margin-top:0">${LANG==='id'?'Tanggal':'Date'}</label>
+            <input type="date" id="ndate" value="${new Date().toISOString().slice(0,10)}">
+          </div>
+          <div>
+            <label style="margin-top:0">${LANG==='id'?'Jam':'Time'}</label>
+            <input type="time" id="ntime" value="19:00">
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="row" style="margin:0"><input type="checkbox" id="ni" checked> ${LANG==='id'?'Penting':'Important'}</label>
+        <label class="row" style="margin:0"><input type="checkbox" id="nu"> ${LANG==='id'?'Mendesak':'Urgent'}</label>
+        <label class="row" style="margin:0"><input type="checkbox" id="nrem" checked> 🔔 ${LANG==='id'?'Aktifkan Alarm & Notifikasi HP':'Enable Mobile Alarm & Notification'}</label>
+        <button class="btn sm" onclick="addTask()">+ ${LANG==='id'?'Simpan & Pasang Pengingat':'Save & Set Reminder'}</button>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>📋 ${LANG==='id'?'Daftar Prioritas & Pengingat':'Priority & Reminder List'}</h3>
+        <div style="margin-top:12px">
+          ${ord.map(tk=>`
+            <div class="item" style="align-items:flex-start">
+              <div class="tt">
+                <div>${esc(tk.t)}</div>
+                <div class="muted" style="font-size:.78rem;margin-top:2px">
+                  🗓 ${esc(tk.day||'')} ${esc(tk.date||'')} • ⏰ ${esc(tk.time||'')}
+                  ${tk.remind?`<span class="chip t" style="margin-left:4px">🔔 Alarm ON</span>`:''}
+                </div>
+              </div>
+              <span class="chip ${lab(tk)[1]}">${lab(tk)[0]}</span>
+              <button class="btn d sm" onclick="delTask(${tk.id})">✕</button>
+            </div>
+          `).join('')||`<p class="muted">${LANG==='id'?'Belum ada tugas.':'No tasks yet.'}</p>`}
+        </div>
+      </div>
+      <div class="card">
+        <h3>✅ ${LANG==='id'?'Checklist Belajar Minggu Ini':'Weekly Study Checklist'}</h3>
+        <div style="margin-top:12px">
+          ${m.tasks.map(tk=>`<div class="item ${tk.done?'done':''}"><input type="checkbox" ${tk.done?'checked':''} onchange="togTask(${tk.id})"><span class="tt">${esc(tk.t)}</span></div>`).join('')}
+        </div>
+        <p class="muted" style="font-size:.85rem">${m.tasks.filter(x=>x.done).length} ${LANG==='id'?'dari':'of'} ${m.tasks.length} ${LANG==='id'?'selesai':'completed'}</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;overflow:auto">
+      <h3>🗓 ${LANG==='id'?'Jadwal Blok Waktu Mingguan':'Weekly Time-Block Schedule'}</h3>
+      <table class="sched" style="margin-top:10px">
+        <tr><th></th>${DAYS.map(d=>`<th>${d}</th>`).join('')}</tr>
+        ${SL.map(s=>`<tr><td><b>${s}</b></td>${DAYS.map(d=>`<td><select onchange="setPlan('${d}${s}',this.value)">${TY.map(ty=>`<option ${m.plan[d+s]===ty?'selected':''}>${ty}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}
+      </table>
+    </div>`
+  );
+}
+function setPlan(k,v){me().plan[k]=v;persist()}
+function addTask(){
+  const tx=$('#nt').value.trim();if(!tx)return toast(LANG==='id'?'Tulis nama kegiatan dulu':'Please enter an activity');
+  const m=me();
+  m.tasks.push({
+    id:Date.now(),t:tx,
+    imp:$('#ni').checked?1:0,
+    urg:$('#nu').checked?1:0,
+    day:$('#nday').value,
+    date:$('#ndate').value,
+    time:$('#ntime').value,
+    remind:$('#nrem').checked,
+    fired:false,
+    done:false
+  });
+  persist();render();
+  toast(LANG==='id'?'Jadwal & alarm pengingat disimpan! 🔔':'Schedule & alarm saved! 🔔');
+}
+function delTask(id){const m=me();m.tasks=m.tasks.filter(x=>x.id!==id);persist();render()}
+function togTask(id){const tk=me().tasks.find(x=>x.id===id);tk.done=!tk.done;persist();render();if(tk.done)toast('Mantap! 🎉')}
+
+/* ---------- FOCUS MODE WITH SOUND NOTIFICATIONS ---------- */
+const TM={mode:'fokus',left:1500,run:false,i:null};
+const DIST=['HP','Media sosial','Game','TV','Obrolan grup'],CEK=['Meja rapi','Cahaya cukup','Air minum siap','Tenang / nyaman'];
+function pFokus(){
+  const m=me();const tot=TM.mode==='fokus'?1500:300;
+  return shell(
+    head(t('navFokus'),LANG==='id'?'Belajar 25 menit, istirahat 5 menit dengan alarm suara otomatis saat waktu belajar/istirahat selesai.':'Study 25 minutes, rest 5 minutes with automatic sound alarms when study or break ends.')+
+    `<div class="grid g2">
+      <div class="card" style="text-align:center">
+        <div class="opt" style="justify-content:center;margin-bottom:16px">
+          <label><input type="radio" name="md" ${TM.mode==='fokus'?'checked':''} onclick="setMode('fokus')"><span>${LANG==='id'?'Belajar 25′':'Study 25′'}</span></label>
+          <label><input type="radio" name="md" ${TM.mode==='rehat'?'checked':''} onclick="setMode('rehat')"><span>${LANG==='id'?'Istirahat 5′':'Break 5′'}</span></label>
+        </div>
+        <div class="ring" id="ring" style="--deg:${(1-TM.left/tot)*360}deg">
+          <div>
+            <div class="timer" id="tm">${fmt(TM.left)}</div>
+            <span class="chip ${TM.mode==='fokus'?'':'t'}">${TM.mode==='fokus'?(LANG==='id'?'Waktunya belajar':'Time to study'):(LANG==='id'?'Waktunya istirahat':'Time to rest')}</span>
+          </div>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:18px">
+          <button class="btn" id="tg" onclick="togTimer()">${TM.run?(LANG==='id'?'⏸ Jeda':'⏸ Pause'):(LANG==='id'?'▶ Mulai':'▶ Start')}</button>
+          <button class="btn g" onclick="resetTimer()">↺ ${LANG==='id'?'Ulang':'Reset'}</button>
+        </div>
+        <p class="muted" style="margin-top:12px">${LANG==='id'?'Total fokusmu:':'Total focus:'} <b id="fm">${m.focus}</b> ${LANG==='id'?'menit':'mins'}</p>
+      </div>
+      <div>
+        <div class="card"><h3>📵 ${LANG==='id'?'Gangguan yang dijauhkan':'Distractions kept away'}</h3><div class="opt" style="margin-top:10px">${DIST.map(d=>`<label><input type="checkbox"><span>${d}</span></label>`).join('')}</div></div>
+        <div class="card" style="margin-top:18px"><h3>🪑 ${LANG==='id'?'Cek tempat belajar nyaman?':'Comfortable study space check'}</h3><div style="margin-top:10px">${CEK.map(c=>`<label class="ck" style="margin:6px 0"><input type="checkbox"><span>${c}</span></label>`).join('')}</div></div>
+      </div>
+    </div>`
+  );
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function setMode(x){clearInterval(TM.i);TM.run=false;TM.mode=x;TM.left=x==='fokus'?1500:300;render()}
+function resetTimer(){setMode(TM.mode)}
+function togTimer(){
+  if(TM.run){clearInterval(TM.i);TM.run=false;$('#tg').textContent=LANG==='id'?'▶ Mulai':'▶ Start';return}
+  playAlarmSound('bell');
+  TM.run=true;$('#tg').textContent=LANG==='id'?'⏸ Jeda':'⏸ Pause';
+  TM.i=setInterval(()=>{
+    TM.left--;const tot=TM.mode==='fokus'?1500:300;const e=$('#tm');
+    if(!e){clearInterval(TM.i);return}
+    e.textContent=fmt(TM.left);
+    $('#ring').style.setProperty('--deg',(1-TM.left/tot)*360+'deg');
+    if(TM.left<=0){
+      clearInterval(TM.i);TM.run=false;
+      if(TM.mode==='fokus'){
+        const m=me();m.focus+=25;persist();
+        triggerSystemAlert(
+          LANG==='id'?'🎉 Waktu Belajar Selesai! Saatnya Istirahat 5 Menit':'🎉 Study Session Complete! Take a 5-Minute Break',
+          LANG==='id'?'Hebat! 25 menit fokus berhasil diselesaikan.':'Great job! You completed 25 minutes of focused study.',
+          'break'
+        );
+      }else{
+        triggerSystemAlert(
+          LANG==='id'?'⏰ Waktu Istirahat Selesai!':'⏰ Break Time is Over!',
+          LANG==='id'?'Siap melanjutkan sesi belajar berikutnya?':'Ready to start your next study session?',
+          'bell'
+        );
+      }
+      setMode(TM.mode==='fokus'?'rehat':'fokus');
+    }
+  },1000);
+}
+
+/* ---------- WEEKLY ACHIEVEMENT (7-DAY EVALUATION & ADAPTIVE MOTIVATION) ---------- */
+function pCapaian(){
+  const m=me();
+  const pct=calcWeeklyPct(m);
+  const isMaximal=pct>=75;
+  const dn=m.tasks.filter(x=>x.done).length,tot=m.tasks.length;
+  return shell(
+    head(t('weeklyTitle'),t('weeklySub'))+
+    `<div class="grid g3">
+      <div class="card" style="background:var(--pl)"><span class="muted">${LANG==='id'?'Keterlaksanaan Jadwal':'Schedule Completion'}</span><h2 style="font-size:2.1rem;margin-top:4px">${pct}%</h2></div>
+      <div class="card" style="background:var(--tl)"><span class="muted">${LANG==='id'?'Tugas Selesai Minggu Ini':'Tasks Completed'}</span><h2 style="font-size:2.1rem;margin-top:4px">${dn} / ${tot}</h2></div>
+      <div class="card" style="background:var(--yl)"><span class="muted">${LANG==='id'?'Total Waktu Fokus':'Total Focus Time'}</span><h2 style="font-size:2.1rem;margin-top:4px">${m.focus} mnt</h2></div>
+    </div>
+
+    <div class="card" style="margin-top:20px;border-width:2px;border-color:${isMaximal?'var(--t)':'var(--o)'};background:${isMaximal?'linear-gradient(135deg,#ECFDF5,#CCFBF1)':'linear-gradient(135deg,#FFF7ED,#FFEDD5)'}">
+      <span class="chip ${isMaximal?'t':'o'}">${isMaximal?(LANG==='id'?'Evaluasi 1 Minggu: Maksimal':'7-Day Result: Optimal'):(LANG==='id'?'Evaluasi 1 Minggu: Perlu Penyesuaian':'7-Day Result: Needs Adjustment')}</span>
+      <h2 style="margin-top:12px">${isMaximal?t('weeklyHighTitle'):t('weeklyLowTitle')}</h2>
+      <p style="margin:10px 0 18px;font-size:1.02rem">${isMaximal?t('weeklyHighMsg'):t('weeklyLowMsg')}</p>
+      <div class="row">
+        ${isMaximal
+          ?`<button class="btn t" onclick="go('refleksi')">${t('weeklyHighCta')}</button><button class="btn g" onclick="go('rencana')">${LANG==='id'?'Lihat Jadwal Pekan Depan':'View Next Week Plan'}</button>`
+          :`<button class="btn o" onclick="go('rencana')">${t('weeklyLowCta')}</button><button class="btn g" onclick="go('panduan')">${LANG==='id'?'Baca Tips Mulai Belajar':'Read Study Start Tips'}</button>`
+        }
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h4>🧪 ${LANG==='id'?'Simulasi Pratinjau Hasil 1 Minggu (Untuk Uji Prototipe)':'Simulate 7-Day Result Preview (Prototype Testing)'}</h4>
+      <p class="muted" style="font-size:.84rem;margin:4px 0 12px">${LANG==='id'?'Gunakan tombol berikut untuk melihat tampilan pesan motivasi saat hasil minggu siswa kurang maksimal vs maksimal.':'Use these buttons to preview the motivational feedback for low vs optimal weekly completion.'}</p>
+      <div class="row">
+        <button class="btn sm o" onclick="me().weekScoreOverride=45;persist();render()">${LANG==='id'?'Simulasi Kurang Maksimal (45%)':'Simulate Low Score (45%)'}</button>
+        <button class="btn sm t" onclick="me().weekScoreOverride=90;persist();render()">${LANG==='id'?'Simulasi Maksimal (90%)':'Simulate Optimal Score (90%)'}</button>
+        <button class="btn sm g" onclick="me().weekScoreOverride=null;persist();render()">${LANG==='id'?'Hitung Otomatis dari Checklist':'Auto-Calculate from Checklist'}</button>
+      </div>
+    </div>`
+  );
+}
+
+/* ---------- RANGKUM, REFLEKSI, HUBUNGI BK (+ REMINDER), PRIVASI ---------- */
+function pRangkum(){
+  const m=me();
+  return shell(
+    head(t('navRangkum'),LANG==='id'?'Menulis dengan kata sendiri membantu mengingat lebih kuat.':'Writing in your own words strengthens memory retention.')+
+    `<div class="card">
+      <label style="margin-top:0">${LANG==='id'?'Mata pelajaran / topik':'Subject / topic'}</label><input type="text" id="rt" placeholder="mis. Biologi - Sel">
+      <label>${LANG==='id'?'Rangkumanmu':'Your summary'}</label><textarea id="rb" placeholder="${LANG==='id'?'Tulis inti bahasan dengan kata-katamu…':'Write the core ideas in your own words…'}"></textarea>
+      <label class="ck"><input type="checkbox" id="rs"><span>${LANG==='id'?'Bagikan ke guru BK':'Share with school counselor'}</span></label>
+      <button class="btn" onclick="addNote()">${LANG==='id'?'Simpan Rangkuman':'Save Summary'}</button>
+    </div>
+    <h3 style="margin:24px 0 12px">${LANG==='id'?'Catatanku':'My Notes'}</h3>
+    ${m.notes.map(n=>`<div class="item" style="align-items:flex-start"><div class="tt"><b>${esc(n.t)}</b><p class="muted" style="font-weight:400;margin-top:4px">${esc(n.b)}</p></div>${n.share?'<span class="chip t">Dibagikan</span>':'<span class="chip">Pribadi</span>'}<button class="btn d sm" onclick="delNote(${n.id})">Hapus</button></div>`).join('')||`<p class="muted">${LANG==='id'?'Belum ada catatan.':'No notes yet.'}</p>`}`
+  );
+}
+function addNote(){const tx=$('#rt').value.trim(),b=$('#rb').value.trim();if(!tx||!b)return toast('Isi topik dan rangkuman');const m=me();const n={id:Date.now(),t:tx,b,share:$('#rs').checked};m.notes.unshift(n);if(n.share)DB.shared.unshift({id:n.id,from:'Anonim ('+S.cls+')',text:tx+': '+b});persist();render();toast('Tersimpan 📝')}
+function delNote(id){const m=me();m.notes=m.notes.filter(n=>n.id!==id);DB.shared=DB.shared.filter(s=>s.id!==id);persist();render()}
+
+const RQ_ID=['Strategi belajar apa yang berhasil minggu ini?','Hambatan apa yang paling sering muncul?','Satu perbaikan kecil apa yang akan kamu coba pekan depan?'];
+const RQ_EN=['Which study strategy worked well this week?','What obstacle appeared most frequently?','What one small improvement will you try next week?'];
+function pRefleksi(){
+  const m=me();const r=m.refl||{a:['','',''],share:false};const RQ=LANG==='id'?RQ_ID:RQ_EN;
+  return shell(
+    head(t('navRefleksi'),LANG==='id'?'Evaluasi diri singkat untuk menentukan perbaikan pekan depan.':'Short self-evaluation to plan improvements for next week.')+
+    `<div class="card">${RQ.map((q,i)=>`<label style="${i?'':'margin-top:0'}">${i+1}. ${q}</label><textarea id="r${i}">${esc(r.a[i])}</textarea>`).join('')}
+    <label class="ck"><input type="checkbox" id="rsh" ${r.share?'checked':''}><span>${LANG==='id'?'Bagikan refleksi ini ke guru BK (tanpa nama lengkap)':'Share this reflection with school counselor (anonymously)'}</span></label>
+    <button class="btn" onclick="saveRefl()">${LANG==='id'?'Simpan Refleksi':'Save Reflection'}</button></div>`
+  );
+}
+function saveRefl(){const m=me();const a=[0,1,2].map(i=>$('#r'+i).value.trim());if(a.every(x=>!x))return toast('Isi minimal satu jawaban');const sh=$('#rsh').checked;m.refl={a,share:sh};if(sh){DB.shared=DB.shared.filter(s=>s.id!=='r'+S.name);DB.shared.unshift({id:'r'+S.name,from:'Anonim ('+S.cls+')',text:a.filter(Boolean).join(' • ')})}persist();render();toast('Refleksi tersimpan 🪞')}
+
+function pHubungi(){
+  const m=me();
+  return shell(
+    head(t('navHubungi'),LANG==='id'?'Kirim pesan konsultasi dan atur pengingat jadwal BK daringmu sendiri.':'Send consultation messages and set personal reminders for your online counseling sessions.')+
+    `<div class="grid g2">
+      <div class="card">
+        <h3>✉️ ${LANG==='id'?'Kirim Pesan ke Guru BK':'Message School Counselor'}</h3>
+        <label>${LANG==='id'?'Topik':'Topic'}</label>
+        <select id="tp">${['Membagi waktu','Sulit fokus / HP','Memulai belajar','Mengulang materi','Jadwal BK Daring','Lainnya'].map(o=>`<option>${o}</option>`).join('')}</select>
+        <label>${LANG==='id'?'Pesanmu':'Your message'}</label>
+        <textarea id="pm" placeholder="${LANG==='id'?'Tulis pesan atau ajukan jadwal konseling daring…':'Write your message or request an online counseling time…'}"></textarea>
+        <label class="ck"><input type="checkbox" id="bs"><span>${LANG==='id'?'Bagikan refleksi mingguan saya':'Attach my weekly reflection'}</span></label>
+        <button class="btn t" onclick="sendMsg()">${LANG==='id'?'Kirim Pesan':'Send Message'}</button>
+        <p class="note">${LANG==='id'?'Guru hanya melihat pesan dan refleksi yang kamu kirim.':'Your counselor only sees messages and reflections you choose to send.'}</p>
+      </div>
+
+      <div>
+        <div class="card" style="background:var(--pl)">
+          <div class="row" style="justify-content:space-between">
+            <h3>📅 ${LANG==='id'?'Pengingat Jadwal BK Daring':'Online Counseling Reminders'}</h3>
+            <button class="btn sm" onclick="enableNotifications()">🔔</button>
+          </div>
+          <p class="muted" style="font-size:.82rem;margin-top:4px">${LANG==='id'?'Catat janji konseling daring agar kamu mendapat pengingat tepat waktu.':'Log your agreed online counseling appointment for timely reminders.'}</p>
+          <input type="text" id="sbk-top" placeholder="${LANG==='id'?'Topik / Link Konseling Daring':'Online Session Topic / Link'}" style="margin-top:10px">
+          <div class="grid g3" style="gap:8px;margin-top:8px">
+            <select id="sbk-day">${['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'].map(d=>`<option>${d}</option>`).join('')}</select>
+            <input type="date" id="sbk-date" value="${new Date().toISOString().slice(0,10)}">
+            <input type="time" id="sbk-time" value="15:30">
+          </div>
+          <button class="btn sm" style="margin-top:10px" onclick="addStudentBkRem()">+ ${LANG==='id'?'Tambah Pengingat BK':'Add Counseling Reminder'}</button>
+          <div style="margin-top:12px">
+            ${(m.bkReminders||[]).map(r=>`
+              <div class="item">
+                <div class="tt">
+                  <div>${esc(r.topic)}</div>
+                  <div class="muted" style="font-size:.78rem">🗓 ${esc(r.day)}, ${esc(r.date)} • ⏰ ${esc(r.time)}</div>
+                </div>
+                <button class="btn d sm" onclick="delStudentBkRem(${r.id})">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <h3 style="margin:18px 0 10px">${LANG==='id'?'Riwayat Pesanku':'My Messages'}</h3>
+        ${m.outbox.map(o=>`<div class="msg"><span class="chip">${esc(o.topic)}</span><p style="margin-top:6px">${esc(o.text)}</p>${o.reply?`<p style="margin-top:8px;padding:10px;background:var(--tl);border-radius:12px">💬 <b>${LANG==='id'?'Balasan guru:':'Counselor reply:'}</b> ${esc(o.reply)}</p>`:`<p class="muted" style="font-size:.8rem;margin-top:6px">${LANG==='id'?'Menunggu balasan…':'Awaiting reply…'}</p>`}</div>`).join('')||`<p class="muted">${LANG==='id'?'Belum ada pesan.':'No messages yet.'}</p>`}
+      </div>
+    </div>`
+  );
+}
+function addStudentBkRem(){
+  const top=$('#sbk-top').value.trim();if(!top)return toast('Isi topik konseling daring');
+  const m=me();m.bkReminders=m.bkReminders||[];
+  m.bkReminders.push({id:Date.now(),topic:top,day:$('#sbk-day').value,date:$('#sbk-date').value,time:$('#sbk-time').value,fired:false});
+  persist();render();toast('Pengingat BK Daring disimpan! 🔔');
+}
+function delStudentBkRem(id){const m=me();m.bkReminders=m.bkReminders.filter(x=>x.id!==id);persist();render()}
+function sendMsg(){const tx=$('#pm').value.trim();if(!tx)return toast('Tulis pesan dulu');const m=me();const id=Date.now(),tp=$('#tp').value;m.outbox.unshift({id,topic:tp,text:tx,reply:''});DB.inbox.unshift({id,from:S.name+' ('+S.cls+')',topic:tp,text:tx,status:'Baru',reply:'',k:S.email});if($('#bs').checked&&m.refl)DB.shared.unshift({id:'m'+id,from:S.name+' ('+S.cls+')',text:m.refl.a.filter(Boolean).join(' • ')});persist();render();toast('Pesan terkirim 💌')}
+
+function pPrivasi(){
+  const m=me();
+  return shell(
+    head(t('navPrivasi'),LANG==='id'?'Kamu mengendalikan sepenuhnya datamu.':'You have full control over your personal data.')+
+    `<div class="card"><h3>🔒 ${LANG==='id'?'Data yang tersimpan':'Stored data'}</h3><p class="muted" style="margin-top:6px">${LANG==='id'?'Nama panggilan, kelas, email, jadwal pengingat, catatan, dan refleksi tersimpan secara lokal. Guru BK hanya melihat yang kamu bagikan dan ringkasan kelompok tanpa nama.':'Your nickname, class, email, reminders, notes, and reflections are stored locally. Your counselor only sees items you explicitly share.'}</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="tile" style="background:var(--pl)">${m.notes.length}<br><small>${LANG==='id'?'Catatan':'Notes'}</small></div>
+      <div class="tile" style="background:var(--tl)">${m.notes.filter(n=>n.share).length}<br><small>${LANG==='id'?'Dibagikan':'Shared'}</small></div>
+      <div class="tile" style="background:var(--ol)">${m.outbox.length}<br><small>${LANG==='id'?'Pesan':'Messages'}</small></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn d" onclick="if(confirm('Hapus semua data saya?')){delete DB.students[S.email];persist();toast('Data dihapus');me();render()}">🗑 ${LANG==='id'?'Hapus semua data saya':'Delete all my data'}</button>
+      <button class="btn g" onclick="logout()">${t('navKeluar')}</button>
+    </div></div>`
+  );
+}
+
+/* ---------- GURU BK PAGES ---------- */
+function pGDasbor(){
+  const aktif=DB.classes.reduce((a,c)=>a+cnt(c),0);
+  const baru=DB.inbox.filter(i=>i.status==='Baru').length;
+  const th=[['Memulai belajar',70],['Membagi waktu',80],['Gangguan HP',73],['Mengulang materi',50]];
+  return shell(
+    head(
+      LANG==='id'?'Dasbor Guru BK':'Counselor Dashboard',
+      LANG==='id'?'Ringkasan agregat per kelas — tanpa nama siswa, tanpa peringkat, tanpa label.':'Aggregate class summary — anonymous, unranked, and label-free.',
+      `<button class="btn t sm" onclick="enableNotifications()">${NOTIF_ON?t('notifActive'):t('notifEnable')}</button>`
+    )+
+    `<div class="grid g4">
+      <div class="card" style="background:var(--pl)"><span class="muted">${LANG==='id'?'Siswa aktif':'Active students'}</span><h2 style="font-size:2rem">${aktif}</h2></div>
+      <div class="card" style="background:var(--ol)"><span class="muted">${LANG==='id'?'Konsultasi baru':'New inquiries'}</span><h2 style="font-size:2rem">${baru}</h2></div>
+      <div class="card" style="background:var(--tl)"><span class="muted">${LANG==='id'?'Jadwal BK Daring':'Online sessions'}</span><h2 style="font-size:2rem">${(DB.guruReminders||[]).length}</h2></div>
+      <div class="card" style="background:var(--yl)"><span class="muted">${LANG==='id'?'Refleksi dibagikan':'Shared reflections'}</span><h2 style="font-size:2rem">${DB.shared.length}</h2></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>${LANG==='id'?'Tema hambatan (ringkasan kelompok)':'Common challenges (group summary)'}</h3>
+      <div style="margin-top:14px">${th.map(x=>`<div class="hb"><div class="l"><span>${x[0]}</span><span>${x[1]}%</span></div><div class="bar2"><i style="width:${x[1]}%"></i></div></div>`).join('')}</div>
+      <p class="note">${LANG==='id'?'Tanpa nama siswa, tanpa peringkat, tanpa label.':'No student names, no rankings, no negative labels.'}</p>
+    </div>`
+  );
+}
+
+function pGKelas(){
+  return shell(
+    head(t('gKelas'),LANG==='id'?'Atur kelas dan buka atau tutup pendaftaran siswa.':'Manage classes and open or close student registration.',`<button class="btn" onclick="newClass()">+ ${LANG==='id'?'Buat kelas baru':'New class'}</button>`)+
+    `<div class="card" style="overflow:auto"><table><tr><th>${LANG==='id'?'Kelas':'Class'}</th><th>${LANG==='id'?'Siswa terdaftar':'Enrolled'}</th><th>Status</th><th></th></tr>${DB.classes.map((c,i)=>`<tr><td><b>${esc(c.n)}</b></td><td>${cnt(c)}</td><td><span class="chip ${c.open?'t':'o'}">${c.open?(LANG==='id'?'Dibuka':'Open'):(LANG==='id'?'Ditutup':'Closed')}</span></td><td><button class="btn g sm" onclick="DB.classes[${i}].open=!DB.classes[${i}].open;persist();render()">${c.open?(LANG==='id'?'Tutup':'Close'):(LANG==='id'?'Buka':'Open')}</button></td></tr>`).join('')}</table></div>`
+  );
+}
+function newClass(){modal(`<h3>${LANG==='id'?'Kelas baru':'New class'}</h3><label>${LANG==='id'?'Nama kelas':'Class name'}</label><input type="text" id="cn" placeholder="mis. X-3"><div class="row" style="margin-top:14px"><button class="btn" onclick="addClass()">${LANG==='id'?'Buat':'Create'}</button><button class="btn g" onclick="closeM()">${LANG==='id'?'Batal':'Cancel'}</button></div>`)}
+function addClass(){const n=$('#cn').value.trim();if(!n)return;if(DB.classes.some(c=>c.n.toLowerCase()===n.toLowerCase()))return toast('Kelas sudah ada');DB.classes.push({n,siswa:0,open:true});persist();closeM();render();toast('Kelas dibuat ✅')}
+
+let SEL=null;
+function pGMasuk(){
+  const sel=DB.inbox.find(i=>i.id===SEL)||DB.inbox[0];
+  const cc={Baru:'o',Diproses:'y',Selesai:'t'};
+  return shell(
+    head(t('gMasuk'),LANG==='id'?'Permintaan konsultasi dari peserta didik.':'Consultation messages from students.')+
+    `<div class="grid g2">
+      <div>${DB.inbox.map(i=>`<div class="msg ${sel&&sel.id===i.id?'sel':''}" onclick="SEL=${i.id};render()"><div class="row" style="justify-content:space-between"><b>${esc(i.from)}</b><span class="chip ${cc[i.status]}">${i.status}</span></div><p class="muted" style="font-size:.85rem">${esc(i.topic)}</p></div>`).join('')}</div>
+      <div class="card">${sel?`<h3>${LANG==='id'?'Detail pesan':'Message details'}</h3><p style="margin:10px 0;padding:12px;background:var(--bg);border-radius:12px">${esc(sel.text)}</p><label>${LANG==='id'?'Tulis balasan':'Write reply'}</label><textarea id="rp">${esc(sel.reply)}</textarea><div class="row" style="margin-top:12px"><button class="btn" onclick="reply(${sel.id})">${LANG==='id'?'Kirim balasan':'Send reply'}</button><button class="btn g" onclick="setSt(${sel.id},'Diproses')">${LANG==='id'?'Tandai Diproses':'Mark In-Progress'}</button></div>`:'<p class="muted">Tidak ada pesan.</p>'}</div>
+    </div>`
+  );
+}
+function setSt(id,s){DB.inbox.find(i=>i.id===id).status=s;persist();render()}
+function reply(id){const i=DB.inbox.find(x=>x.id===id);const r=$('#rp').value.trim();if(!r)return toast('Tulis balasan dulu');i.reply=r;i.status='Selesai';Object.values(DB.students).forEach(st=>{const o=st.outbox.find(x=>x.id===id);if(o)o.reply=r});persist();render();toast('Balasan terkirim ✅')}
+
+/* ---------- GURU BK ONLINE COUNSELING REMINDER SCHEDULE ---------- */
+function pGJadwal(){
+  return shell(
+    head(
+      LANG==='id'?'Pengingat Jadwal BK Daring':'Online Counseling Schedule & Reminders',
+      LANG==='id'?'Atur hari, tanggal, dan jam janji konseling daring agar sistem membunyikan pengingat otomatis.':'Set day, date, and time for agreed online counseling sessions with automatic sound alarms.',
+      `<div class="row">
+        <button class="btn t sm" onclick="enableNotifications()">${NOTIF_ON?t('notifActive'):t('notifEnable')}</button>
+        <button class="btn g sm" onclick="playAlarmSound('bell');toast('🔊 Alarm Guru BK berbunyi!')">${t('testAlarm')}</button>
+      </div>`
+    )+
+    `<div class="grid g2">
+      <div class="card">
+        <h3>➕ ${LANG==='id'?'Tambah Pengingat BK Daring':'Add Online Counseling Reminder'}</h3>
+        <label>${LANG==='id'?'Nama / Inisial Peserta Didik & Kelas':'Student Name / Initials & Class'}</label>
+        <input type="text" id="gbk-st" placeholder="mis. Sinta (XI-2)">
+        <label>${LANG==='id'?'Topik / Tautan Pertemuan Daring':'Session Topic / Meeting Link'}</label>
+        <input type="text" id="gbk-top" placeholder="mis. Konseling Manajemen Waktu (Google Meet)">
+        <div class="grid g3" style="gap:8px;margin-top:10px">
+          <div>
+            <label style="margin-top:0">${LANG==='id'?'Hari':'Day'}</label>
+            <select id="gbk-day">${['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'].map(d=>`<option>${d}</option>`).join('')}</select>
+          </div>
+          <div>
+            <label style="margin-top:0">${LANG==='id'?'Tanggal':'Date'}</label>
+            <input type="date" id="gbk-date" value="${new Date().toISOString().slice(0,10)}">
+          </div>
+          <div>
+            <label style="margin-top:0">${LANG==='id'?'Jam':'Time'}</label>
+            <input type="time" id="gbk-time" value="15:30">
+          </div>
+        </div>
+        <button class="btn" style="margin-top:14px" onclick="addGuruBkRem()">🔔 ${LANG==='id'?'Simpan Pengingat Jadwal':'Save Schedule Reminder'}</button>
+      </div>
+
+      <div class="card">
+        <h3>📅 ${LANG==='id'?'Daftar Jadwal BK Daring Mendatang':'Upcoming Online Counseling Sessions'}</h3>
+        <div style="margin-top:12px">
+          ${(DB.guruReminders||[]).map(r=>`
+            <div class="item">
+              <div class="tt">
+                <span class="chip t">${esc(r.student)}</span>
+                <div style="margin-top:4px">${esc(r.topic)}</div>
+                <div class="muted" style="font-size:.8rem">🗓 ${esc(r.day)}, ${esc(r.date)} • ⏰ ${esc(r.time)}</div>
+              </div>
+              <button class="btn d sm" onclick="delGuruBkRem(${r.id})">✕</button>
+            </div>
+          `).join('')||`<p class="muted">${LANG==='id'?'Belum ada jadwal BK daring tersimpan.':'No online counseling reminders yet.'}</p>`}
+        </div>
+      </div>
+    </div>`
+  );
+}
+function addGuruBkRem(){
+  const st=$('#gbk-st').value.trim(),top=$('#gbk-top').value.trim();
+  if(!st||!top)return toast('Lengkapi nama siswa dan topik');
+  DB.guruReminders=DB.guruReminders||[];
+  DB.guruReminders.push({id:Date.now(),student:st,topic:top,day:$('#gbk-day').value,date:$('#gbk-date').value,time:$('#gbk-time').value,fired:false});
+  persist();render();toast('Pengingat jadwal BK daring disimpan! 🔔');
+}
+function delGuruBkRem(id){DB.guruReminders=DB.guruReminders.filter(x=>x.id!==id);persist();render()}
+
+function pGRefl(){return shell(head(t('gRefl'),LANG==='id'?'Hanya refleksi yang dibagikan siswa secara sukarela.':'Only reflections voluntarily shared by students.')+DB.shared.map(s=>`<div class="card" style="margin-bottom:12px"><span class="chip t">${esc(s.from)}</span><p style="margin-top:8px">${esc(s.text)}</p><button class="btn g sm" style="margin-top:10px" onclick="DB.follow.push({id:Date.now(),text:'Tindak lanjut: ${esc(s.text).slice(0,40).replace(/'/g,'')}…',done:false});persist();toast('Ditambah ke Tindak Lanjut 📌')">+ ${LANG==='id'?'Tindak lanjut':'Add follow-up'}</button></div>`).join('')||'<p class="muted">Belum ada.</p>')}
+function pGTL(){return shell(head(t('gTL'),LANG==='id'?'Rencana pendampingan lanjutan layanan BK.':'Follow-up counseling action plans.')+`<div class="card"><div class="row"><input type="text" id="tl" placeholder="${LANG==='id'?'Tambah tindak lanjut…':'Add follow-up note…'}" style="flex:1"><button class="btn" onclick="const v=$('#tl').value.trim();if(v){DB.follow.push({id:Date.now(),text:v,done:false});persist();render()}">${LANG==='id'?'Tambah':'Add'}</button></div><div style="margin-top:14px">${DB.follow.map(f=>`<div class="item ${f.done?'done':''}"><input type="checkbox" ${f.done?'checked':''} onchange="DB.follow.find(x=>x.id===${f.id}).done=this.checked;persist();render()"><span class="tt">${esc(f.text)}</span><button class="btn d sm" onclick="DB.follow=DB.follow.filter(x=>x.id!==${f.id});persist();render()">✕</button></div>`).join('')}</div></div>`)}
+
+let CE=null;
+function pGKonten(){
+  const e=DB.content.find(c=>c.id===CE);
+  return shell(
+    head(t('gKonten'),LANG==='id'?'Tips motivasi singkat yang tampil di beranda siswa.':'Short motivational tips displayed on student home screen.',`<button class="btn" onclick="CE=0;render()">+ ${LANG==='id'?'Tips baru':'New tip'}</button>`)+
+    `<div class="grid g2">
+      <div class="card"><h3>${LANG==='id'?'Daftar tips':'Tips list'}</h3><div style="margin-top:12px">${DB.content.map(c=>`<div class="item" onclick="CE=${c.id};render()" style="cursor:pointer"><span class="tt">${esc(c.t)}</span><span class="chip ${c.pub?'t':''}">${c.pub?'Terbit':'Draf'}</span></div>`).join('')}</div></div>
+      <div class="card"><h3>${LANG==='id'?'Editor tips':'Tip editor'}</h3>${CE!==null?`<label>${LANG==='id'?'Judul':'Title'}</label><input type="text" id="ct" value="${esc(e?e.t:'')}"><label>${LANG==='id'?'Isi tips':'Tip content'}</label><textarea id="cb">${esc(e?e.b:'')}</textarea><div class="row" style="margin-top:12px"><button class="btn g" onclick="saveC(false)">${LANG==='id'?'Simpan draf':'Save draft'}</button><button class="btn" onclick="saveC(true)">${LANG==='id'?'Terbitkan':'Publish'}</button>${e?`<button class="btn d" onclick="DB.content=DB.content.filter(c=>c.id!==${e.id});CE=null;persist();render()">Hapus</button>`:''}</div>`:'<p class="muted" style="margin-top:8px">Pilih tips atau buat baru.</p>'}</div>
+    </div>`
+  );
+}
+function saveC(p){const tx=$('#ct').value.trim(),b=$('#cb').value.trim();if(!tx)return toast('Isi judul');const e=DB.content.find(c=>c.id===CE);if(e){e.t=tx;e.b=b;e.pub=p}else DB.content.push({id:Date.now(),t:tx,b,pub:p});CE=null;persist();render();toast(p?'Diterbitkan 🚀':'Draf tersimpan')}
+
+function pGRekap(){
+  const R=[['Sering belajar hanya saat ujian',73.3],['Bingung saat memulai belajar',86.7],['Sulit membagi waktu',80],['Mudah terganggu HP/medsos',73.3],['Tempat belajar kurang nyaman',60],['Tertarik media digital BK',86.7]];
+  return shell(
+    head(t('gRekap'),LANG==='id'?'Hasil angket kebutuhan awal peserta didik SMA (n = 15).':'Initial needs assessment survey results (n = 15).')+
+    `<div class="card">${R.map(r=>`<div class="hb"><div class="l"><span>${r[0]}</span><span>${r[1]}%</span></div><div class="bar2"><i style="width:${r[1]}%"></i></div></div>`).join('')}<p class="note">Sumber: data angket penyusun (25–26 Oktober 2026) — Proposal Media Digital Time to Study.</p></div>`
+  );
+}
+function pGAkun(){
+  const g=DB.gurus.find(x=>x.email===S.email)||{name:S.name,email:S.email,school:''};
+  return shell(
+    head(t('gAkun'),LANG==='id'?'Kelola profil guru BK.':'Manage counselor profile.')+
+    `<div class="card" style="max-width:520px"><label style="margin-top:0">${LANG==='id'?'Nama':'Name'}</label><input type="text" id="an" value="${esc(g.name)}"><label>${LANG==='id'?'Asal sekolah':'School'}</label><input type="text" id="as" value="${esc(g.school||'')}"><label>Email</label><input type="email" value="${esc(g.email)}" disabled><label>${LANG==='id'?'Kata sandi baru (opsional)':'New password (optional)'}</label><input type="password" id="ap"><button class="btn" style="margin-top:16px" onclick="saveAkun()">${LANG==='id'?'Simpan':'Save'}</button></div>`
+  );
+}
+function saveAkun(){const g=DB.gurus.find(x=>x.email===S.email);if(!g)return;g.name=$('#an').value.trim()||g.name;g.school=$('#as').value.trim();const p=$('#ap').value;if(p){if(p.length<6)return toast('Kata sandi minimal 6 karakter');g.pass=p}S.name=g.name;save('tts_session3',S);persist();toast('Akun diperbarui ✅')}
+
+const P={
+  home:pHome,'login-siswa':pLoginSiswa,'login-guru':pLoginGuru,
+  beranda:pBeranda,panduan:pPanduan,kenali:pKenali,rencana:pRencana,fokus:pFokus,capaian:pCapaian,rangkum:pRangkum,refleksi:pRefleksi,hubungi:pHubungi,privasi:pPrivasi,
+  'g-dasbor':pGDasbor,'g-kelas':pGKelas,'g-masuk':pGMasuk,'g-jadwal':pGJadwal,'g-refl':pGRefl,'g-tl':pGTL,'g-konten':pGKonten,'g-rekap':pGRekap,'g-akun':pGAkun
+};
+function render(){
+  const guard=(V.startsWith('g-')&&(!S||S.role!=='guru'))||(!V.startsWith('g-')&&!['home','login-siswa','login-guru'].includes(V)&&(!S||S.role!=='siswa'));
+  if(guard)V='home';
+  $('#root').innerHTML=P[V]();
+}
+render();
+</script>
+</body>
+</html>

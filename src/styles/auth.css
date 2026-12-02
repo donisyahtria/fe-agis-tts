@@ -1,0 +1,87 @@
+/*
+ * TUJUAN: Tata letak form login/daftar, pesan validasi, checkbox, password, dan pilihan bahasa.
+ * TERHUBUNG KE: Markup dari features/auth/auth-page.js dan languageToggle pada components/navigation.js.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+.auth {
+  min-height: calc(100vh - 68px);
+  display: grid;
+  place-items: center;
+  padding: 30px 16px;
+}
+.auth .card {
+  width: 100%;
+  max-width: 450px;
+}
+.auth h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+.note {
+  font-size: 0.8rem;
+  color: var(--mu);
+  margin-top: 12px;
+  background: var(--bg);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+}
+.err {
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  min-height: 18px;
+}
+.ck {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 500;
+  margin: 14px 0;
+}
+.ck input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--p);
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--pl);
+  border-radius: 14px;
+  padding: 4px;
+  margin: 16px 0 6px;
+}
+.seg button {
+  border: 0;
+  background: none;
+  padding: 10px;
+  border-radius: 11px;
+  font-weight: 700;
+  color: var(--p);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.seg button.on {
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(91, 60, 230, 0.18);
+}
+.pwf {
+  position: relative;
+}
+.pwf input {
+  padding-right: 46px;
+}
+.pwf .eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+}

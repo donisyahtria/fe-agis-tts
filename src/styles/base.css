@@ -1,0 +1,197 @@
+/*
+ * TUJUAN: Token warna, reset, tipografi, form, tombol, kartu, grid, dan utility bersama.
+ * TERHUBUNG KE: Dipakai semua renderer; file CSS lain menggunakan var(--p), --t, --bg, dan token di :root.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+/* Token bersama: p=ungu utama, t=toska, o=oranye, y=kuning; akhiran l=latar warna muda.
+   bg=latar, card=kartu, tx=teks, mu=teks redup, bd=garis, r=radius, sh=bayangan.
+   var(--nama) di stylesheet dan template memakai nilai yang didefinisikan di sini. */
+:root {
+  --p: #5b3ce6;
+  --p2: #7c61f2;
+  --pl: #ece7ff;
+  --t: #0d9488;
+  --tl: #ccfbf1;
+  --o: #f97316;
+  --ol: #ffedd5;
+  --y: #eab308;
+  --yl: #fef9c3;
+  --pk: #ec4899;
+  --pkl: #fce7f3;
+  --bg: #f6f4ff;
+  --card: #ffffff;
+  --tx: #1e1642;
+  --mu: #645e82;
+  --bd: #e2dcf8;
+  --r: 22px;
+  --sh: 0 12px 32px rgba(91, 60, 230, 0.1);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(650px 420px at 92% -5%, #ddd3ff 0, transparent 70%),
+    radial-gradient(520px 420px at -5% 38%, #ccfbf1 0, transparent 70%),
+    radial-gradient(520px 420px at 100% 100%, #ffedd5 0, transparent 70%);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--p), var(--p2));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(91, 60, 230, 0.28);
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+.btn.t {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+}
+.btn.o {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.3);
+}
+.btn.g {
+  background: var(--pl);
+  color: var(--p);
+  box-shadow: none;
+}
+.btn.d {
+  background: #fee2e2;
+  color: #dc2626;
+  box-shadow: none;
+}
+.btn.sm {
+  padding: 8px 13px;
+  font-size: 0.83rem;
+  border-radius: 11px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 22px;
+  box-shadow: var(--sh);
+  border: 1px solid var(--bd);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--pl);
+  color: var(--p);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+.chip.t {
+  background: var(--tl);
+  color: #0f766e;
+}
+.chip.o {
+  background: var(--ol);
+  color: #c2410c;
+}
+.chip.y {
+  background: var(--yl);
+  color: #a16207;
+}
+.chip.pk {
+  background: var(--pkl);
+  color: #be185d;
+}
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin: 13px 0 6px;
+}
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='date'],
+input[type='time'],
+input[type='url'],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--bd);
+  border-radius: 14px;
+  background: #fff;
+  outline: 0;
+  transition: 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--p2);
+  box-shadow: 0 0 0 4px var(--pl);
+}
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.muted {
+  color: var(--mu);
+}
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.g4 {
+  grid-template-columns: repeat(4, 1fr);
+}

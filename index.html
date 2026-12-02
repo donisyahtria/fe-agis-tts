@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+  <!-- Dokumen awal Vite. Kerangka tetap berada di sini; halaman lengkap dibuat renderer JavaScript. -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Time to Study — Media Digital BK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="description"
+      content="Time to Study, media pendukung BK untuk merencanakan belajar, melatih fokus, dan refleksi bagi siswa SMA."
+    />
+  </head>
+  <body>
+    <!-- router.js mengganti isi #root setiap renderCurrentPage(); elemen root sendiri tetap ada. -->
+    <div id="root"></div>
+    <!-- feedback.js memperbarui status ini. Berada di luar root agar tidak hilang saat berpindah halaman. -->
+    <div id="sync-status" role="status" aria-live="polite">Menghubungkan ke server…</div>
+    <!-- Browser memulai dari main.js; Vite mengikuti import JS/CSS untuk dev dan build. -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

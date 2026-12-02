@@ -1,0 +1,36 @@
+/*
+ * TUJUAN: Kartu lampiran dan tombol tambah pada modal panduan.
+ * TERHUBUNG KE: features/guides/guides.js membuat .att-card dan .plus-circle; modal luarnya memakai feedback.css.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+.att-card {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.plus-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px dashed var(--p);
+  background: var(--pl);
+  color: var(--p);
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+.plus-circle:hover {
+  background: var(--p);
+  color: #fff;
+  transform: scale(1.06);
+}

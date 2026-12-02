@@ -1,0 +1,173 @@
+/*
+ * TUJUAN: Tampilan topbar dan halaman publik: hero, mockup, fitur, langkah penggunaan, dan footer.
+ * TERHUBUNG KE: Markup dari components/navigation.js:topbar dan pages/home.js; layout kecil ditimpa responsive.css.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(16px);
+  background: rgba(246, 244, 255, 0.85);
+  border-bottom: 1px solid var(--bd);
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 10px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.logo i {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--p), var(--t));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-style: normal;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(91, 60, 230, 0.25);
+}
+.lang-sw {
+  display: inline-flex;
+  background: var(--pl);
+  padding: 3px;
+  border-radius: 11px;
+  border: 1px solid var(--bd);
+}
+.lang-sw button {
+  border: 0;
+  background: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: var(--p);
+}
+.lang-sw button.on {
+  background: var(--p);
+  color: #fff;
+}
+
+.hero {
+  padding: 52px 0 28px;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 32px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, var(--p), var(--t));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  margin: 16px 0 24px;
+  font-size: 1.05rem;
+  color: var(--mu);
+  max-width: 540px;
+}
+.mock {
+  background: #fff;
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: var(--sh);
+  border: 1px solid var(--bd);
+  transform: rotate(1.5deg);
+}
+.mock .bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.mock .bar b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--o);
+}
+.mock .bar b:nth-child(2) {
+  background: var(--y);
+}
+.mock .bar b:nth-child(3) {
+  background: var(--t);
+}
+.mock .tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tile {
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+}
+.tile div {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+section.s {
+  padding: 42px 0;
+}
+section.s h2 {
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.fcard {
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+.fcard:hover {
+  transform: translateY(-4px);
+}
+.fcard .ic {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.flow .tile {
+  flex: 1;
+  min-width: 130px;
+}
+.flow .ar {
+  font-weight: 800;
+  color: var(--p);
+}
+footer {
+  padding: 30px 0 90px;
+  text-align: center;
+  color: var(--mu);
+  font-size: 0.85rem;
+}

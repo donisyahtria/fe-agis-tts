@@ -1,0 +1,46 @@
+/*
+ * TUJUAN: Overlay modal dan toast yang dibuat di luar #root.
+ * TERHUBUNG KE: components/modal.js dan feedback.js membuat elemennya; style #sync-status berada di responsive.css.
+ * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
+ * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
+ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 22, 66, 0.55);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal .card {
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  background: var(--tx);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  z-index: 200;
+  font-weight: 600;
+  animation: up 0.3s;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.fade {
+  animation: up 0.35s;
+}
