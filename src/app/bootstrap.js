@@ -11,16 +11,17 @@ import { syncStatus } from '../components/feedback.js';
 import { query } from '../lib/dom.js';
 import { refreshData } from '../services/sync.js';
 import { homeForRole } from './access.js';
-import { publicEntryView } from '../lib/entry-route.js';
+import { publicEntryView, isPublicInfoPath } from '../lib/entry-route.js';
 /**
  * Ambil /state, pilih home/beranda/g-dasbor berdasarkan user, lalu render. Jika gagal, tampilkan status dan tombol mencoba ulang.
  */
 async function bootstrap() {
   try {
     await refreshData();
-    const initialView = appState.user
-      ? homeForRole(appState.user.role)
-      : publicEntryView(location.pathname);
+    const initialView =
+      appState.user && !isPublicInfoPath(location.pathname)
+        ? homeForRole(appState.user.role)
+        : publicEntryView(location.pathname);
     syncStatus(
       appState.user
         ? (appState.language === 'id' ? 'Terhubung ke akun ' : 'Connected as ') + appState.user.name

@@ -54,9 +54,13 @@ import { query } from '../lib/dom.js';
 import { mountEvents, resetBindings } from '../lib/events.js';
 import { renderHomePage } from '../pages/home.js';
 import { mountFeedback } from '../components/feedback.js';
+import { renderWorkFooter } from '../components/work-footer.js';
+import { renderAboutWork, renderWorkTerms } from '../pages/work-info.js';
 // Key di sini harus sama dengan appState.view dan argumen navigate() pada menu/tombol.
 const pages = {
   home: renderHomePage,
+  'tentang-karya': renderAboutWork,
+  'ketentuan-penggunaan': renderWorkTerms,
   'login-siswa': renderStudentAuthPage,
   'login-guru': renderTeacherAuthPage,
   'login-admin': renderAdminAuthPage,
@@ -101,7 +105,7 @@ function renderCurrentPage() {
     appState.view = homeForRole(appState.user?.role);
   // Urutannya penting: mulai daftar callback baru → hasilkan HTML → masukkan ke DOM → pasang event.
   resetBindings();
-  query('#root').innerHTML = pages[appState.view]();
+  query('#root').innerHTML = pages[appState.view]() + renderWorkFooter();
   mountEvents(query('#root'));
   mountFeedback();
 }

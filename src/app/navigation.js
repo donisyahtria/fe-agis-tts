@@ -6,7 +6,12 @@
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
 import { appState, focusTimer } from './state.js';
-import { ADMIN_LOGIN_PATH, isAdminLoginPath, publicEntryView } from '../lib/entry-route.js';
+import {
+  ADMIN_LOGIN_PATH,
+  PUBLIC_INFO_PATHS,
+  isEntryPath,
+  publicEntryView,
+} from '../lib/entry-route.js';
 import { homeForRole } from './access.js';
 let renderPage;
 /**
@@ -14,10 +19,10 @@ let renderPage;
  */
 export function initializeNavigation(renderer) {
   renderPage = renderer;
-  // Back/Forward pada URL login admin tetap mengikuti session dan pemeriksaan peran router.
+  // Back/Forward mengikuti URL publik; halaman aplikasi lainnya mengikuti session/peran.
   window.addEventListener('popstate', () => {
     navigate(
-      isAdminLoginPath(location.pathname)
+      isEntryPath(location.pathname)
         ? publicEntryView(location.pathname)
         : homeForRole(appState.user?.role),
       { updateUrl: false },
@@ -31,17 +36,15 @@ export function renderApp() {
   renderPage?.();
 }
 /**
- * Ganti view dan hentikan timer fokus. Hanya pintu masuk admin memakai path tersendiri;
- * ketika meninggalkan form admin (termasuk setelah login), URL kembali ke root aplikasi.
+ * Ganti view dan hentikan timer fokus. Login admin dan informasi karya memakai path tersendiri;
+ * ketika meninggalkan halaman tersebut, URL kembali ke root aplikasi.
  */
 export function navigate(v, { updateUrl = true, replace = false } = {}) {
   if (updateUrl) {
     const nextPath =
       v === 'login-admin'
         ? ADMIN_LOGIN_PATH
-        : isAdminLoginPath(location.pathname)
-          ? '/'
-          : location.pathname;
+        : PUBLIC_INFO_PATHS[v] || (isEntryPath(location.pathname) ? '/' : location.pathname);
     if (nextPath !== location.pathname)
       history[replace ? 'replaceState' : 'pushState'](
         null,

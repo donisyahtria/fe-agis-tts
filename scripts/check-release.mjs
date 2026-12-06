@@ -78,6 +78,22 @@ try {
       'Route login admin belum diarahkan ke entry frontend.',
     );
     assert(
+      config.routes?.some(
+        (r) => r.src === '/(tentang-karya|ketentuan-penggunaan)/?' && r.dest === '/index.html',
+      ),
+      'Route informasi karya belum diarahkan ke entry frontend.',
+    );
+    const identity = await json('dist/karya.json');
+    assert(
+      identity.developer === 'Doni Syahtria' && identity.author === 'Asyura Nur Agisha',
+      'Identitas publik tidak sesuai.',
+    );
+    const identityPdf = await readFile(root + 'dist/dokumen/identitas-karya.pdf');
+    assert(
+      identityPdf.subarray(0, 5).toString() === '%PDF-',
+      'PDF identitas karya tidak tersedia.',
+    );
+    assert(
       diagrams.length === 7 && diagrams.some((d) => d.slug === '05-admin-pusat'),
       'Diagram tiga peran belum lengkap.',
     );

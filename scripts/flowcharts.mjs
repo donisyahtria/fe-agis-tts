@@ -1,4 +1,5 @@
 /** Definisi flowchart sesuai route/service saat ini. build-docs.mjs menulis DOT, SVG, PNG dan PDF. */
+import { workIdentity as work } from '../src/content/work-identity.js';
 const escape = (s) =>
   String(s)
     .replaceAll('&', '&amp;')
@@ -9,7 +10,7 @@ const color = { public: '#6545B5', student: '#087F7B', teacher: '#A95A15', admin
 function flow(slug, title, subtitle, kind, nodes, edges, rows) {
   const tone = color[kind] || color.public;
   let dot = `digraph Flow {
- graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>${escape(title)}</B><BR/><FONT POINT-SIZE="12">${escape(subtitle)}</FONT> >];
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>${escape(title)}</B><BR/><FONT POINT-SIZE="12">${escape(subtitle)}</FONT><BR/><FONT POINT-SIZE="10">Proposal: ${work.author} | Web: ${work.developer}</FONT><BR/><FONT POINT-SIZE="10">v${work.version} | Dokumentasi ${work.documentationDate} | ${work.website}</FONT> >];
  node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
  edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
  `;
@@ -43,9 +44,9 @@ export const diagrams = [
       ['dashboard', 'Buka beranda sesuai peran', 'end'],
       ['home', 'Baca pengenalan, fitur, sembilan panduan\ndan lembar latihan; pilih ID / EN'],
       ['role', 'Ingin menggunakan\nfitur pribadi?', 'decision'],
-      ['choose', 'Pilih Siswa, Guru BK, atau Admin Pusat'],
+      ['choose', 'Login: popup Siswa / Guru BK\nAdmin melalui URL /admin/login'],
       ['student', 'Siswa: masuk atau daftar\nsekolah aktif + kelas terbuka'],
-      ['teacher', 'Guru BK: masuk atau daftar\nsekolah aktif + kode undangan'],
+      ['teacher', 'Guru BK: masuk dengan akun dari admin\nakun dan sekolah aktif'],
       ['admin', 'Admin: hanya masuk\nakun dibuat melalui bootstrap/admin'],
       ['check', 'Autentikasi dan akses valid?', 'decision'],
       ['error', 'Perbaiki isian / hubungi pengelola'],
@@ -118,7 +119,7 @@ export const diagrams = [
     'Pendampingan hanya untuk sekolah guru tersebut',
     'teacher',
     [
-      ['start', 'Masuk / daftar guru dengan undangan', 'end'],
+      ['start', 'Masuk guru dengan akun buatan admin', 'end'],
       ['check', 'Akun dan sekolah aktif?', 'decision'],
       ['reject', 'Akses ditolak / hubungi pengelola', 'end'],
       ['home', 'Dasbor guru BK'],
@@ -149,7 +150,7 @@ export const diagrams = [
       ['Jadwal BK', 'Hanya janji guru terkait: setujui, ubah, selesai'],
       ['Pengingat Manual', 'Catatan pengingat bersama guru sekolah ini'],
       ['Refleksi & Tindak Lanjut', 'Baca yang dibagikan dan tandai tindak lanjut'],
-      ['Konten & Panduan', 'Tips terbit/draf dan tautan pendukung'],
+      ['Konten & Panduan', 'Kelola tips; baca lampiran buatan admin'],
       ['Kelola Pertanyaan', 'Ubah/aktifkan soal; versi instrumen baru'],
       ['Rekap Kelas', 'Filter kelas/periode; hanya agregat berizin'],
       ['Angket Proposal', 'Data angket awal, terpisah dari penggunaan nyata'],
@@ -240,6 +241,7 @@ export const diagrams = [
       ['Sekolah Mitra', 'Tambah/edit sekolah; aktif/nonaktif; filter'],
       ['Data Siswa', 'Daftar metadata siswa; cari dan pilih sekolah'],
       ['Pengguna', 'Buat/edit akun, peran, kelas, NIP dan status'],
+      ['Kelola Materi', 'Pilih sekolah/topik; kelola tautan dokumen/video/catatan'],
       ['Laporan Layanan', 'Filter tanggal/sekolah; unduh XLSX jumlah layanan'],
       ['Audit Log', 'Telusuri aksi, pelaku, sekolah dan waktu'],
       ['Panduan & Uji Produk', 'Catat hasil pemeriksaan manual dan catatan'],

@@ -1,5 +1,5 @@
 digraph Flow {
- graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>06 · Janji BK bersama</B><BR/><FONT POINT-SIZE="12">Peserta aktif dari satu sekolah; slot 30 menit</FONT> >];
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>06 · Janji BK bersama</B><BR/><FONT POINT-SIZE="12">Peserta aktif dari satu sekolah; slot 30 menit</FONT><BR/><FONT POINT-SIZE="10">Proposal: Asyura Nur Agisha | Web: Doni Syahtria</FONT><BR/><FONT POINT-SIZE="10">v1.0.0 | Dokumentasi 2026-12-07 | https://timetostudy-olive.vercel.app</FONT> >];
  node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
  edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
  start [label="Siswa atau guru mengajukan jadwal",shape=oval,fillcolor="#A95A15",fontcolor="white",color="#A95A15"];

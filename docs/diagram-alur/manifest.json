@@ -2,43 +2,43 @@
   {
     "slug": "01-pengunjung",
     "title": "01 · Pengunjung",
-    "width": 1298,
-    "height": 1079
+    "width": 1340,
+    "height": 1111
   },
   {
     "slug": "02-siswa",
     "title": "02 · Siswa",
     "width": 1027,
-    "height": 1447
+    "height": 1476
   },
   {
     "slug": "03-guru-bk",
     "title": "03 · Guru BK",
     "width": 896,
-    "height": 1491
+    "height": 1520
   },
   {
     "slug": "04-konsultasi-siswa-guru",
     "title": "04 · Konsultasi siswa–guru",
     "width": 1046,
-    "height": 1178
+    "height": 1207
   },
   {
     "slug": "05-admin-pusat",
     "title": "05 · Admin Pusat",
     "width": 946,
-    "height": 1198
+    "height": 1272
   },
   {
     "slug": "06-jadwal-bk",
     "title": "06 · Janji BK bersama",
     "width": 1170,
-    "height": 1107
+    "height": 1136
   },
   {
     "slug": "07-privasi-dan-rekap",
     "title": "07 · Privasi dan rekap kelas",
     "width": 1450,
-    "height": 988
+    "height": 1018
   }
 ]

@@ -1,5 +1,5 @@
 digraph Flow {
- graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>01 · Pengunjung</B><BR/><FONT POINT-SIZE="12">Informasi publik dan pintu masuk tiga peran</FONT> >];
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>01 · Pengunjung</B><BR/><FONT POINT-SIZE="12">Informasi publik dan pintu masuk tiga peran</FONT><BR/><FONT POINT-SIZE="10">Proposal: Asyura Nur Agisha | Web: Doni Syahtria</FONT><BR/><FONT POINT-SIZE="10">v1.0.0 | Dokumentasi 2026-12-07 | https://timetostudy-olive.vercel.app</FONT> >];
  node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
  edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
  start [label="Buka Time to Study",shape=oval,fillcolor="#6545B5",fontcolor="white",color="#6545B5"];
@@ -7,9 +7,9 @@ session [label="Session masih aktif\ndan akun/sekolah diizinkan?",shape=diamond,
 dashboard [label="Buka beranda sesuai peran",shape=oval,fillcolor="#6545B5",fontcolor="white",color="#6545B5"];
 home [label="Baca pengenalan, fitur, sembilan panduan\ndan lembar latihan; pilih ID / EN"];
 role [label="Ingin menggunakan\nfitur pribadi?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
-choose [label="Pilih Siswa, Guru BK, atau Admin Pusat"];
+choose [label="Login: popup Siswa / Guru BK\nAdmin melalui URL /admin/login"];
 student [label="Siswa: masuk atau daftar\nsekolah aktif + kelas terbuka"];
-teacher [label="Guru BK: masuk atau daftar\nsekolah aktif + kode undangan"];
+teacher [label="Guru BK: masuk dengan akun dari admin\nakun dan sekolah aktif"];
 admin [label="Admin: hanya masuk\nakun dibuat melalui bootstrap/admin"];
 check [label="Autentikasi dan akses valid?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
 error [label="Perbaiki isian / hubungi pengelola"];

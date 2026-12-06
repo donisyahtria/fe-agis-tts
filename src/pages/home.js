@@ -157,7 +157,7 @@ function renderHomePage() {
     </div>
   </section>
   </div>
-  <footer>Time to Study • Media Digital BK • UIN Raden Intan Lampung</footer>`
+  `
   );
 }
 export { renderHomePage };

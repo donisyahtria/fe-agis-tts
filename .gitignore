@@ -10,3 +10,7 @@ playwright-report/
 *.log
 # Isian penelitian nyata disimpan lokal; hanya template kosong yang masuk repo.
 research-data/
+
+# Arsip source/manifest penyerahan disimpan lokal, tidak dipublikasikan otomatis.
+releases/
+__pycache__/

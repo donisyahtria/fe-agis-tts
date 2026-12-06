@@ -381,3 +381,7 @@ Untuk latihan, ikuti satu aksi: **buka aplikasi → login siswa → tambah tugas
 Materi statis dipisahkan pada guide-content.js, guide-materials.js dan guide-exercises.js. Renderer memakai aset public/materi/; scripts/build-docs.mjs menghasilkan PDF/SVG tanpa database. Instrumen draf dan analisis skor ada pada scripts/research-forms.mjs dan analyze-evaluation.mjs. Paket pengujian ada pada docs/pengujian/README.md.
 
 Resource janji memakai opsi freshOnEnter: snapshot baru diambil ketika halaman berubah, sedangkan render ulang pada halaman yang sama tetap memakai cache. Tombol Perbarui data global memuat /state dan membuang cache resource agar angka dan daftar terbaru dapat diminta lagi. Mutasi yang berhasil tetap membuang cache melalui writeResource().
+
+## Identitas karya dan dokumen penyerahan
+
+`src/content/work-identity.js` menyimpan identitas publik. `components/work-footer.js` dipasang sekali oleh router pada semua halaman. `pages/work-info.js` menampilkan kontribusi dan ketentuan; `lib/entry-route.js`, bootstrap dan navigation menjaga URL langsung/refresh/Back pada halaman publik. `scripts/build-docs.mjs` menggunakan identitas yang sama untuk PDF, ilustrasi serta `public/karya.json`, dan tidak menimpa template CSV yang sudah ada. Script `archive-handover.py` tersedia di kedua repo secara mandiri. Panduan serta batas hasilnya ada di [dokumentasi penyerahan](penyerahan/README.md).

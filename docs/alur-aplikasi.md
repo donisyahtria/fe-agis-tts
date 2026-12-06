@@ -22,7 +22,7 @@ Ikuti panah; oval adalah awal/akhir, kotak adalah tindakan, dan belah ketupat ad
 
 ## Pengunjung dan autentikasi
 
-Panduan, ilustrasi, dan lembar latihan dapat dibaca tanpa akun. Sejak penyesuaian 6 Desember 2026, pengunjung menekan Login pada navbar lalu memilih Siswa atau Guru BK melalui popup. Admin membuka `/admin/login` langsung; diagram lama menggambarkan tiga jalur peran tetapi pilihan admin tidak lagi ditampilkan di navbar/popup. Pendaftaran siswa memerlukan sekolah aktif, kelas terbuka, dan persetujuan. Sejak penyesuaian 6 Desember 2026, akun guru dibuat oleh admin melalui Pengguna → Tambah pengguna → Guru BK; guru hanya masuk dengan email/password yang diberikan admin. Pendaftaran guru lewat API publik juga ditutup meskipun membawa kode undangan lama. Admin tetap dapat membuat akun siswa bila diperlukan. Label daftar/undangan guru pada diagram PDF/SVG lama menggambarkan alur sebelum penyesuaian ini. Admin hanya masuk dengan akun yang dibuat melalui bootstrap backend atau admin lain; tidak ada pendaftaran admin publik.
+Panduan, ilustrasi, dan lembar latihan dapat dibaca tanpa akun. Sejak penyesuaian 6 Desember 2026, pengunjung menekan Login pada navbar lalu memilih Siswa atau Guru BK melalui popup. Admin membuka `/admin/login` langsung; diagram diperbarui pada 7 Desember 2026 dengan kredit pembuat dan jalur admin melalui URL; admin tidak ditampilkan di navbar/popup. Pendaftaran siswa memerlukan sekolah aktif, kelas terbuka, dan persetujuan. Sejak penyesuaian 6 Desember 2026, akun guru dibuat oleh admin melalui Pengguna → Tambah pengguna → Guru BK; guru hanya masuk dengan email/password yang diberikan admin. Pendaftaran guru lewat API publik juga ditutup meskipun membawa kode undangan lama. Admin tetap dapat membuat akun siswa bila diperlukan. Diagram PDF/SVG keluaran terbaru sudah memperlihatkan akun guru dibuat oleh admin. Admin hanya masuk dengan akun yang dibuat melalui bootstrap backend atau admin lain; tidak ada pendaftaran admin publik.
 
 Session diperiksa setiap request. Akun/sekolah yang dinonaktifkan tidak memperoleh akses. Admin dapat mengelola metadata lintas sekolah; guru dan siswa terikat sekolahnya.
 
@@ -67,3 +67,7 @@ Janji bersama belum otomatis membuat alarm. Pengingat siswa/guru harus dicatat t
 Dari repo frontend: `npm.cmd run docs:build`. Script `scripts/flowcharts.mjs` menyimpan definisi alur; `scripts/build-docs.mjs` merender DOT/SVG/PNG/PDF serta materi. Pada Windows gunakan Microsoft Edge yang tersedia. Pada sistem lain instal browser Chromium Playwright terlebih dahulu. Generator tidak mengubah database.
 
 Status tiap kebutuhan ada pada [matriks terbaru](status-kebutuhan.md), dan langkah pemeriksaan pada [panduan uji](pengujian/README.md).
+
+## Atribusi dan lingkup penggunaan
+
+Semua halaman menampilkan kredit Doni Syahtria dan Asyura Nur Agisha melalui footer bersama. `/tentang-karya` dan `/ketentuan-penggunaan` dapat dibuka langsung, direfresh dan dibaca dalam ID/EN, termasuk saat session masih aktif. Identitas dokumen bersumber dari `src/content/work-identity.js`; proposal referensi tidak dimodifikasi. Lihat [paket penyerahan](penyerahan/README.md).

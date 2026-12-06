@@ -11,6 +11,7 @@
       "headers": { "Cache-Control": "no-store", "x-vercel-enable-rewrite-caching": "0" }
     },
     { "handle": "filesystem" },
-    { "src": "/admin/login/?", "dest": "/index.html" }
+    { "src": "/admin/login/?", "dest": "/index.html" },
+    { "src": "/(tentang-karya|ketentuan-penggunaan)/?", "dest": "/index.html" }
   ]
 }

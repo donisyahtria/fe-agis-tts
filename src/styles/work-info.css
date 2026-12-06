@@ -1,0 +1,56 @@
+/* Kredit selalu terlihat sebagai bagian halaman; tidak memakai overlay atau penghalang login. */
+.work-footer {
+  padding: 28px 20px 90px;
+  border-top: 1px solid var(--bd);
+  line-height: 1.8;
+}
+.work-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 12px 0;
+}
+.work-footer a,
+.work-info a {
+  color: var(--p);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.work-footer .work-version {
+  font-size: 0.76rem;
+}
+.work-info {
+  max-width: 920px;
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+.work-info header {
+  margin: 24px 0;
+}
+.work-info h1 {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  margin: 12px 0;
+}
+.work-info h2 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+.work-info .card {
+  margin: 18px 0;
+}
+.work-info p + p {
+  margin-top: 12px;
+}
+.work-contributors {
+  display: grid;
+  gap: 18px;
+  margin: 16px 0;
+}
+.work-contributors dt {
+  font-weight: 800;
+}
+.work-contributors dd {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}

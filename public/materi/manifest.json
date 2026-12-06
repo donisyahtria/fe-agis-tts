@@ -1,5 +1,14 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-07",
+  "identity": {
+    "title": "Time to Study",
+    "developer": "Doni Syahtria",
+    "author": "Asyura Nur Agisha",
+    "version": "1.0.0",
+    "documentationDate": "2026-12-07",
+    "workId": "TTS-AGIS-2026-01",
+    "website": "https://timetostudy-olive.vercel.app"
+  },
   "items": [
     {
       "topic": 1,

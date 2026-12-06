@@ -5,7 +5,17 @@ export function homeForRole(role) {
 
 /** Halaman publik dapat dibuka siapa saja; halaman lain hanya untuk pemilik peran. */
 export function canOpen(view, role) {
-  if (['home', 'login-siswa', 'login-guru', 'login-admin'].includes(view)) return true;
+  if (
+    [
+      'home',
+      'login-siswa',
+      'login-guru',
+      'login-admin',
+      'tentang-karya',
+      'ketentuan-penggunaan',
+    ].includes(view)
+  )
+    return true;
   if (view.startsWith('a-')) return role === 'admin';
   if (view.startsWith('g-')) return role === 'guru';
   if (view === 'panduan') return ['siswa', 'guru'].includes(role);
