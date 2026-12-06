@@ -13,8 +13,20 @@ import { translate } from '../../i18n/index.js';
 import { query } from '../../lib/dom.js';
 import { bindAction } from '../../lib/events.js';
 import { saveChanges } from '../../services/sync.js';
+import { label as L } from '../../components/resource-ui.js';
 const distractionOptions = ['HP', 'Media sosial', 'Game', 'TV', 'Obrolan grup'],
   environmentOptions = ['Meja rapi', 'Cahaya cukup', 'Air minum siap', 'Tenang / nyaman'];
+const optionEnglish = {
+  HP: 'Phone',
+  'Media sosial': 'Social media',
+  Game: 'Games',
+  TV: 'TV',
+  'Obrolan grup': 'Group chats',
+  'Meja rapi': 'Tidy desk',
+  'Cahaya cukup': 'Good lighting',
+  'Air minum siap': 'Water ready',
+  'Tenang / nyaman': 'Quiet / comfortable',
+};
 /**
  * Susun tampilan menit:detik dan checklist berdasarkan focusTimer serta data siswa; tombol kontrol mengarah ke fungsi timer di bawah.
  */
@@ -64,23 +76,23 @@ function renderFocusPage() {
         <div class="card"><h3>📵 ${appState.language === 'id' ? 'Gangguan yang dijauhkan' : 'Distractions kept away'}</h3><div class="opt" style="margin-top:10px">${distractionOptions
           .map(
             (d) =>
-              `<label><input type="checkbox" ${(m.distractions || []).includes(d) ? 'checked' : ''} ${bindAction(
+              `<label><input type="checkbox" value="${d}" ${(m.distractions || []).includes(d) ? 'checked' : ''} ${bindAction(
                 'change',
                 function (event) {
                   saveFocusCheck('distractions', this);
                 },
-              )}><span>${d}</span></label>`,
+              )}><span>${L(d, optionEnglish[d])}</span></label>`,
           )
           .join('')}</div></div>
         <div class="card" style="margin-top:18px"><h3>🪑 ${appState.language === 'id' ? 'Cek tempat belajar nyaman?' : 'Comfortable study space check'}</h3><div style="margin-top:10px">${environmentOptions
           .map(
             (c) =>
-              `<label class="ck" style="margin:6px 0"><input type="checkbox" ${(m.environment || []).includes(c) ? 'checked' : ''} ${bindAction(
+              `<label class="ck" style="margin:6px 0"><input type="checkbox" value="${c}" ${(m.environment || []).includes(c) ? 'checked' : ''} ${bindAction(
                 'change',
                 function (event) {
                   saveFocusCheck('environment', this);
                 },
-              )}><span>${c}</span></label>`,
+              )}><span>${L(c, optionEnglish[c])}</span></label>`,
           )
           .join('')}</div></div>
       </div>
@@ -167,7 +179,7 @@ function toggleTimer() {
  * Simpan/hapus label checkbox pada array data siswa key distractions atau environment. Hanya checkbox yang memanggil fungsi ini yang menentukan key.
  */
 function saveFocusCheck(key, input) {
-  const value = input.parentElement.textContent.trim();
+  const value = input.value;
   const m = getCurrentStudent();
   m[key] = m[key] || [];
   m[key] = input.checked ? [...new Set([...m[key], value])] : m[key].filter((v) => v !== value);

@@ -96,8 +96,9 @@ function triggerSystemAlert(title, body, soundType = 'bell') {
  */
 function startReminders() {
   // Pemeriksaan ini tetap berbasis tab aktif, bukan push/service worker. Tab tertutup atau dibatasi browser bisa melewatkan menit yang cocok.
-  // remindersEnabled dipakai sebagai preferensi/label UI; loop saat ini tidak menjadikannya syarat alarm.
+  // Preferensi aktivasi dipakai sebagai syarat; suara tidak berjalan sebelum pengguna mengaktifkannya.
   return setInterval(() => {
+    if (!appState.remindersEnabled) return;
     const now = new Date();
     const curDate = localDate(now);
     const curTime =

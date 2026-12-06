@@ -19,6 +19,14 @@
   height: 68px;
   gap: 10px;
 }
+.top .logo {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.top nav.row {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
 .logo {
   display: flex;
   align-items: center;

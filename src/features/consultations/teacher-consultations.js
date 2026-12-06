@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menampilkan inbox guru, balasan/status pesan, dan pengingat jadwal guru.
  * DIPANGGIL DARI: Router untuk g-masuk dan g-jadwal.
@@ -11,7 +12,7 @@ import { toast } from '../../components/feedback.js';
 import { appShell, pageHeader } from '../../components/navigation.js';
 import { enableNotifications, playAlarmSound } from '../reminders/reminders.js';
 import { translate } from '../../i18n/index.js';
-import { dayName } from '../../lib/dates.js';
+import { dayName, displayDay } from '../../lib/dates.js';
 import { escapeHtml, query } from '../../lib/dom.js';
 import { bindAction } from '../../lib/events.js';
 import { localDate } from '../../lib/study.js';
@@ -92,7 +93,7 @@ async function setMessageStatus(id, status) {
 async function replyToMessage(id) {
   const item = appState.db.inbox.find((x) => x.id === id),
     reply = query('#rp').value.trim();
-  if (!reply) return toast('Tulis balasan dulu.');
+  if (!reply) return toast(L('Tulis balasan dulu.', 'Write a reply first.'));
   try {
     await requestApi('/messages/' + id, {
       method: 'PATCH',
@@ -104,7 +105,7 @@ async function replyToMessage(id) {
     });
     await refreshData();
     renderApp();
-    toast('Balasan terkirim.');
+    toast(L('Balasan terkirim.', 'Reply sent.'));
   } catch (e) {
     toast(e.message);
   }
@@ -119,8 +120,8 @@ function renderCounselingSchedule() {
         ? 'Pengingat Jadwal BK Daring'
         : 'Online Counseling Schedule & Reminders',
       appState.language === 'id'
-        ? 'Atur hari, tanggal, dan jam janji konseling daring agar sistem membunyikan pengingat otomatis.'
-        : 'Set day, date, and time for agreed online counseling sessions with automatic sound alarms.',
+        ? 'Daftar pengingat manual ini dipakai bersama para guru di sekolah ini. Jadwal bersama siswa tersedia pada menu Jadwal BK Daring.'
+        : 'This manual reminder list is shared by counselors in this school. Shared student appointments are in the counseling schedule menu.',
       `<div class="row">
         <button class="btn t sm" ${bindAction('click', function (event) {
           enableNotifications();
@@ -141,7 +142,7 @@ function renderCounselingSchedule() {
         <div class="grid g3" style="gap:8px;margin-top:10px">
           <div>
             <label style="margin-top:0">${appState.language === 'id' ? 'Hari' : 'Day'}</label>
-            <select id="gbk-day">${['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'].map((d) => `<option>${d}</option>`).join('')}</select>
+
           </div>
           <div>
             <label style="margin-top:0">${appState.language === 'id' ? 'Tanggal' : 'Date'}</label>
@@ -168,7 +169,7 @@ function renderCounselingSchedule() {
               <div class="tt">
                 <span class="chip t">${escapeHtml(r.student)}</span>
                 <div style="margin-top:4px">${escapeHtml(r.topic)}</div>
-                <div class="muted" style="font-size:.8rem">🗓 ${escapeHtml(r.day)}, ${escapeHtml(r.date)} • ⏰ ${escapeHtml(r.time)}</div>
+                <div class="muted" style="font-size:.8rem">🗓 ${escapeHtml(displayDay(r.day, appState.language))}, ${escapeHtml(r.date)} • ⏰ ${escapeHtml(r.time)}</div>
               </div>
               <button class="btn d sm" ${bindAction('click', function (event) {
                 deleteTeacherReminder(r.id);
@@ -190,9 +191,10 @@ function renderCounselingSchedule() {
 function addTeacherReminder() {
   const st = query('#gbk-st').value.trim(),
     top = query('#gbk-top').value.trim();
-  if (!st || !top) return toast('Lengkapi nama siswa dan topik');
+  if (!st || !top)
+    return toast(L('Lengkapi nama siswa dan topik', 'Enter the student name and topic'));
   if (!query('#gbk-date').value || !query('#gbk-time').value)
-    return toast('Lengkapi tanggal dan jam.');
+    return toast(L('Lengkapi tanggal dan jam.', 'Enter a date and time.'));
   appState.db.guruReminders = appState.db.guruReminders || [];
   appState.db.guruReminders.push({
     id: Date.now(),

@@ -18,6 +18,66 @@
   font-size: 1.55rem;
   font-weight: 800;
 }
+/* Dialog pilihan Login pada navbar; tidak menampilkan pintu masuk admin. */
+.login-picker > p {
+  margin-top: 8px;
+}
+.login-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.login-role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.login-role:hover {
+  border-color: var(--p);
+  background: var(--pl);
+}
+.login-role > .muted {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.login-role-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--pl);
+  font-size: 1.5rem;
+}
+@media (max-width: 420px) {
+  .login-choices {
+    grid-template-columns: 1fr;
+  }
+  .top .logo {
+    font-size: 0.95rem;
+    gap: 6px;
+  }
+  .top .logo i {
+    width: 32px;
+    height: 32px;
+  }
+  .top .lang-sw button {
+    padding: 5px 7px;
+  }
+  .top .row {
+    gap: 8px;
+  }
+}
 .note {
   font-size: 0.8rem;
   color: var(--mu);

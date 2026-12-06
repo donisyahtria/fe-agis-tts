@@ -27,6 +27,7 @@ async function refreshData() {
   if (dirty || saving) return false;
   appState.user = result.user;
   appState.db = result.db;
+  appState.capabilities = result.capabilities || {};
   revision = result.revision;
   schoolRevision = result.schoolRevision;
   document.documentElement.lang = appState.language;
@@ -36,7 +37,7 @@ async function refreshData() {
  * Tandai data sebagai dirty dan jadwalkan flushChanges setelah 300 ms. Panggilan berulang mereset waktu tunggu; ini belum berarti perubahan telah tersimpan.
  */
 function saveChanges() {
-  if (!appState.user) return;
+  if (!['siswa', 'guru'].includes(appState.user?.role)) return;
   dirty = true;
   syncStatus(appState.language === 'id' ? 'Menyimpan perubahan…' : 'Saving…', 'pending');
   clearTimeout(saveTimer);
@@ -70,7 +71,6 @@ async function flushChanges() {
             classes: appState.db.classes,
             content: appState.db.content,
             follow: appState.db.follow,
-            guideAttachments: appState.db.guideAttachments,
             guruReminders: appState.db.guruReminders,
           }
         : {
@@ -97,7 +97,10 @@ async function flushChanges() {
         throw error;
       }
     }
-    syncStatus(appState.language === 'id' ? 'Semua perubahan tersimpan' : 'All changes saved');
+    syncStatus(
+      appState.language === 'id' ? 'Semua perubahan tersimpan' : 'All changes saved',
+      'saved',
+    );
   })();
   try {
     await savePromise;

@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Mengelola refleksi siswa serta menampilkan entri yang dibagikan kepada guru.
  * DIPANGGIL DARI: Router untuk refleksi dan g-refl.
@@ -14,6 +15,7 @@ import { translate } from '../../i18n/index.js';
 import { escapeHtml, query } from '../../lib/dom.js';
 import { bindAction } from '../../lib/events.js';
 import { saveChanges } from '../../services/sync.js';
+import { renderQuestionnaire } from '../questions/questions.js';
 const reflectionQuestionsId = [
   'Strategi belajar apa yang berhasil minggu ini?',
   'Hambatan apa yang paling sering muncul?',
@@ -28,6 +30,7 @@ const reflectionQuestionsEn = [
  * Tampilkan tiga jawaban refl yang tersimpan atau isian kosong, berikut checkbox izin berbagi.
  */
 function renderReflectionPage() {
+  if (appState.capabilities.questionnairesV2) return renderQuestionnaire('reflection');
   const m = getCurrentStudent();
   const r = m.refl || {
     a: ['', '', ''],
@@ -54,14 +57,15 @@ function renderReflectionPage() {
 function saveReflection() {
   const m = getCurrentStudent();
   const a = [0, 1, 2].map((i) => query('#r' + i).value.trim());
-  if (a.every((x) => !x)) return toast('Isi minimal satu jawaban.');
+  if (a.every((x) => !x))
+    return toast(L('Isi minimal satu jawaban.', 'Enter at least one answer.'));
   m.refl = {
     a,
     share: query('#rsh').checked,
   };
   saveChanges();
   renderApp();
-  toast('Refleksi diperbarui.');
+  toast(L('Refleksi diperbarui.', 'Reflection queued for saving.'));
 }
 /**
  * Tampilkan db.shared yang sudah disaring backend untuk guru; tombol tindak lanjut meneruskan indeks entri ke addFollow().

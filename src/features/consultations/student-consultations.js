@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menampilkan konsultasi, balasan, dan pengingat BK pribadi siswa.
  * DIPANGGIL DARI: Router untuk hubungi; tombol form memanggil sendMessage/addStudentReminder.
@@ -11,7 +12,7 @@ import { toast } from '../../components/feedback.js';
 import { appShell, pageHeader } from '../../components/navigation.js';
 import { enableNotifications } from '../reminders/reminders.js';
 import { translate } from '../../i18n/index.js';
-import { dayName } from '../../lib/dates.js';
+import { dayName, displayDay } from '../../lib/dates.js';
 import { escapeHtml, query } from '../../lib/dom.js';
 import { bindAction } from '../../lib/events.js';
 import { localDate } from '../../lib/study.js';
@@ -54,7 +55,7 @@ function renderStudentConsultations() {
           <p class="muted" style="font-size:.82rem;margin-top:4px">${appState.language === 'id' ? 'Catat janji konseling daring agar kamu mendapat pengingat tepat waktu.' : 'Log your agreed online counseling appointment for timely reminders.'}</p>
           <input type="text" id="sbk-top" placeholder="${appState.language === 'id' ? 'Topik / Link Konseling Daring' : 'Online Session Topic / Link'}" style="margin-top:10px">
           <div class="grid g3" style="gap:8px;margin-top:8px">
-            <select id="sbk-day">${['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'].map((d) => `<option>${d}</option>`).join('')}</select>
+
             <input type="date" id="sbk-date" value="${localDate()}">
             <input type="time" id="sbk-time" value="15:30">
           </div>
@@ -68,7 +69,7 @@ function renderStudentConsultations() {
               <div class="item">
                 <div class="tt">
                   <div>${escapeHtml(r.topic)}</div>
-                  <div class="muted" style="font-size:.78rem">🗓 ${escapeHtml(r.day)}, ${escapeHtml(r.date)} • ⏰ ${escapeHtml(r.time)}</div>
+                  <div class="muted" style="font-size:.78rem">🗓 ${escapeHtml(displayDay(r.day, appState.language))}, ${escapeHtml(r.date)} • ⏰ ${escapeHtml(r.time)}</div>
                 </div>
                 <button class="btn d sm" ${bindAction('click', function (event) {
                   deleteStudentReminder(r.id);
@@ -91,9 +92,9 @@ function renderStudentConsultations() {
  */
 function addStudentReminder() {
   const top = query('#sbk-top').value.trim();
-  if (!top) return toast('Isi topik konseling daring');
+  if (!top) return toast(L('Isi topik konseling daring', 'Enter the counseling topic'));
   if (!query('#sbk-date').value || !query('#sbk-time').value)
-    return toast('Lengkapi tanggal dan jam.');
+    return toast(L('Lengkapi tanggal dan jam.', 'Enter a date and time.'));
   const m = getCurrentStudent();
   m.bkReminders = m.bkReminders || [];
   m.bkReminders.push({
@@ -125,8 +126,13 @@ async function sendMessage() {
   const text = query('#pm').value.trim(),
     topic = query('#tp').value,
     shareReflection = query('#bs').checked;
-  if (!text) return toast('Tulis pesan dulu.');
-  if (!pendingMessage || pendingMessage.text !== text || pendingMessage.topic !== topic)
+  if (!text) return toast(L('Tulis pesan dulu.', 'Write a message first.'));
+  if (
+    !pendingMessage ||
+    pendingMessage.text !== text ||
+    pendingMessage.topic !== topic ||
+    pendingMessage.shareReflection !== shareReflection
+  )
     pendingMessage = {
       id: String(Date.now()),
       text,
@@ -143,7 +149,7 @@ async function sendMessage() {
     pendingMessage = null;
     await refreshData();
     renderApp();
-    toast('Pesan terkirim ke guru BK.');
+    toast(L('Pesan terkirim ke guru BK.', 'Message sent to your counselor.'));
   } catch (e) {
     toast(e.message);
   } finally {

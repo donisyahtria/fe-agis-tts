@@ -7,10 +7,13 @@
  */
 import { query } from '../lib/dom.js';
 import { mountEvents } from '../lib/events.js';
+let returnFocus = null;
 /**
  * Buat overlay di document.body, isi kartu dengan HTML h, lalu mountEvents untuk aksi di dalamnya. Klik latar overlay menutup dialog.
  */
 function openModal(h) {
+  closeModal();
+  returnFocus = document.activeElement;
   const m = document.createElement('div');
   m.className = 'modal';
   m.id = 'md';
@@ -18,13 +21,52 @@ function openModal(h) {
     if (e.target === m) closeModal();
   };
   m.innerHTML = `<div class="card fade">${h}</div>`;
+  const card = m.firstElementChild;
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-modal', 'true');
+  card.tabIndex = -1;
+  const heading = card.querySelector('h2,h3');
+  if (heading) {
+    heading.id = 'dialog-title';
+    card.setAttribute('aria-labelledby', heading.id);
+  }
+  m.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+    }
+    if (event.key === 'Tab') {
+      const elements = [
+        ...card.querySelectorAll(
+          'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]',
+        ),
+      ].filter((el) => el.getClientRects().length);
+      if (!elements.length) {
+        event.preventDefault();
+        card.focus();
+        return;
+      }
+      const first = elements[0],
+        last = elements.at(-1);
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
   document.body.appendChild(m);
   mountEvents(m);
+  (card.querySelector('input,select,textarea,button') || card).focus();
 }
 /**
  * Hapus elemen #md jika ada. Ini tidak memanggil renderApp() atau menyimpan perubahan.
  */
 function closeModal() {
   query('#md')?.remove();
+  if (returnFocus?.isConnected) returnFocus.focus();
+  returnFocus = null;
 }
 export { openModal, closeModal };

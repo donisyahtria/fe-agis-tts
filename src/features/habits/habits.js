@@ -12,6 +12,7 @@ import { appShell, pageHeader } from '../../components/navigation.js';
 import { translate } from '../../i18n/index.js';
 import { bindAction } from '../../lib/events.js';
 import { saveChanges } from '../../services/sync.js';
+import { renderQuestionnaire } from '../questions/questions.js';
 const habitQuestionsId = [
   'Saya membuat jadwal belajar agar lebih teratur.',
   'Saya tahu langkah pertama saat akan mulai belajar.',
@@ -32,6 +33,7 @@ const habitQuestionsEn = [
  * Susun enam kelompok pilihan 1–4, tampilkan jawaban tersimpan serta umpan balik bila sudah ada.
  */
 function renderHabitsPage() {
+  if (appState.capabilities.questionnairesV2) return renderQuestionnaire('habit');
   const m = getCurrentStudent();
   const h = m.habit;
   const Q = appState.language === 'id' ? habitQuestionsId : habitQuestionsEn;

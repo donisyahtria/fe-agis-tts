@@ -1,0 +1,28 @@
+digraph Flow {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>02 · Siswa</B><BR/><FONT POINT-SIZE="12">Belajar mandiri; data pribadi dibatasi akun dan sekolah</FONT> >];
+ node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
+ edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
+ start [label="Masuk / daftar sebagai siswa",shape=oval,fillcolor="#087F7B",fontcolor="white",color="#087F7B"];
+check [label="Session, sekolah dan kelas sah?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+reject [label="Perbaiki isian / hubungi pengelola",shape=oval,fillcolor="#087F7B",fontcolor="white",color="#087F7B"];
+home [label="Beranda siswa: tugas, fokus, tips dan balasan"];
+save [label="Simpan melalui tombol atau antrean otomatis\nPeriksa status penyimpanan"];
+ok [label="Tersimpan?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+retry [label="Salin perubahan jika perlu\nMuat data terbaru saat konflik revisi"];
+more [label="Pakai fitur lain?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+logout [label="Selesaikan simpan lalu Keluar"];
+end [label="Beranda publik",shape=oval,fillcolor="#087F7B",fontcolor="white",color="#087F7B"];
+menu [shape=plain,label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#CED7E4"><TR><TD COLSPAN="2" BGCOLOR="#087F7B"><FONT COLOR="white"><B>Pilih fitur yang diperlukan</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Panduan</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Baca materi, ilustrasi, unduh latihan ID / EN</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Kenali kebiasaan</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Jawab versi aktif; beri izin agregasi terpisah</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Perencana &amp; Alarm</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Tugas bertenggat, prioritas, checklist, pengingat</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Target Harian</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Target bertanggal, evaluasi dan blok waktu 7 hari</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Fokus &amp; Capaian</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Timer belajar/istirahat dan progres tugas</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Catatan &amp; Refleksi</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Pribadi atau dibagikan sesuai pilihan siswa</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Hubungi BK</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Kirim konsultasi; lampiran refleksi opsional</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Jadwal BK</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Ajukan janji, pantau persetujuan, ubah/batalkan</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Privasi Saya</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Lihat izin dan hapus data sesuai cakupan</TD></TR></TABLE>>];
+start -> check [label=""];
+check -> reject [label="Tidak"];
+check -> home [label="Ya"];
+home -> menu [label=""];
+menu -> save [label=""];
+save -> ok [label=""];
+ok -> retry [label="Tidak"];
+retry -> menu [label="Perbaiki",constraint=false];
+ok -> more [label="Ya"];
+more -> menu [label="Ya",constraint=false];
+more -> logout [label="Tidak"];
+logout -> end [label=""];
+}

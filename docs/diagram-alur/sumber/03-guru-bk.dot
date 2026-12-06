@@ -1,0 +1,28 @@
+digraph Flow {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>03 · Guru BK</B><BR/><FONT POINT-SIZE="12">Pendampingan hanya untuk sekolah guru tersebut</FONT> >];
+ node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
+ edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
+ start [label="Masuk / daftar guru dengan undangan",shape=oval,fillcolor="#A95A15",fontcolor="white",color="#A95A15"];
+check [label="Akun dan sekolah aktif?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+reject [label="Akses ditolak / hubungi pengelola",shape=oval,fillcolor="#A95A15",fontcolor="white",color="#A95A15"];
+home [label="Dasbor guru BK"];
+save [label="Simpan perubahan\nServer memeriksa sekolah, revisi dan izin"];
+ok [label="Berhasil?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+conflict [label="Baca pesan; perbarui data bila konflik"];
+more [label="Pakai fitur lain?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+logout [label="Selesaikan penyimpanan lalu Keluar"];
+end [label="Beranda publik",shape=oval,fillcolor="#A95A15",fontcolor="white",color="#A95A15"];
+menu [shape=plain,label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#CED7E4"><TR><TD COLSPAN="2" BGCOLOR="#A95A15"><FONT COLOR="white"><B>Pilih fitur yang diperlukan</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Kelola Kelas</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Tambah kelas, buka/tutup pendaftaran</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Kotak Masuk</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Baca konsultasi sekolah, status dan balasan</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Jadwal BK</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Hanya janji guru terkait: setujui, ubah, selesai</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Pengingat Manual</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Catatan pengingat bersama guru sekolah ini</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Refleksi &amp; Tindak Lanjut</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Baca yang dibagikan dan tandai tindak lanjut</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Konten &amp; Panduan</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Tips terbit/draf dan tautan pendukung</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Kelola Pertanyaan</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Ubah/aktifkan soal; versi instrumen baru</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Rekap Kelas</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Filter kelas/periode; hanya agregat berizin</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="white"><B>Angket Proposal</B></TD><TD ALIGN="LEFT" BGCOLOR="white">Data angket awal, terpisah dari penggunaan nyata</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F4F7FA"><B>Pengaturan Akun</B></TD><TD ALIGN="LEFT" BGCOLOR="#F4F7FA">Nama/password; keanggotaan sekolah oleh admin</TD></TR></TABLE>>];
+start -> check [label=""];
+check -> reject [label="Tidak"];
+check -> home [label="Ya"];
+home -> menu [label=""];
+menu -> save [label=""];
+save -> ok [label=""];
+ok -> conflict [label="Tidak"];
+conflict -> menu [label="Perbaiki",constraint=false];
+ok -> more [label="Ya"];
+more -> menu [label="Ya",constraint=false];
+more -> logout [label="Tidak"];
+logout -> end [label=""];
+}

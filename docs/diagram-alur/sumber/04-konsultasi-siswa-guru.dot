@@ -1,0 +1,33 @@
+digraph Flow {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>04 · Konsultasi siswa–guru</B><BR/><FONT POINT-SIZE="12">Pesan dan satu balasan terkini, dengan pembaruan manual</FONT> >];
+ node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
+ edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
+ start [label="Siswa membuka Hubungi BK",shape=oval,fillcolor="#087F7B",fontcolor="white",color="#087F7B"];
+draft [label="Isi topik/pesan; pilih lampiran refleksi"];
+flush [label="Selesaikan simpan data belajar tertunda"];
+send [label="Server menentukan siswa dan sekolah\nSimpan pesan + snapshot bila dipilih"];
+retry [label="ID pesan sudah pernah dipakai?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+same [label="Payload sama?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+existing [label="Gunakan hasil pesan yang sudah tersimpan"];
+collision [label="Tolak 409; jangan gandakan pesan"];
+teacher [label="Guru sekolah mengambil Perbarui data"];
+read [label="Buka Kotak Masuk; baca konsultasi"];
+reply [label="Ubah status / tulis balasan\nSimpan dengan revisi pesan"];
+student [label="Siswa mengambil Perbarui data"];
+end [label="Baca balasan; lanjut tindak lanjut bila perlu",shape=oval,fillcolor="#087F7B",fontcolor="white",color="#087F7B"];
+note [label="Menarik berbagi refleksi utama tidak menarik\nlampiran yang diizinkan terpisah dalam pesan.",shape=note,fillcolor="#FFF9EC",fontsize=11];
+start -> draft [label=""];
+draft -> flush [label=""];
+flush -> retry [label=""];
+retry -> send [label="Belum"];
+retry -> same [label="Ya"];
+same -> existing [label="Ya"];
+same -> collision [label="Tidak"];
+send -> teacher [label=""];
+existing -> teacher [label=""];
+teacher -> read [label=""];
+read -> reply [label=""];
+reply -> student [label=""];
+student -> end [label=""];
+note -> draft [label="",constraint=false];
+}

@@ -1,5 +1,5 @@
 /*
- * TUJUAN: Overlay modal dan toast yang dibuat di luar #root.
+ * TUJUAN: Overlay modal dan pesan singkat di dalam halaman, tanpa bubble melayang.
  * TERHUBUNG KE: components/modal.js dan feedback.js membuat elemennya; style #sync-status berada di responsive.css.
  * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
  * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
@@ -22,18 +22,9 @@
   overflow-y: auto;
 }
 .toast {
-  position: fixed;
-  left: 50%;
-  bottom: 90px;
-  transform: translateX(-50%);
-  background: var(--tx);
-  color: #fff;
-  padding: 12px 20px;
-  border-radius: 14px;
-  z-index: 200;
-  font-weight: 600;
-  animation: up 0.3s;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  margin-bottom: 12px;
+  color: var(--tx);
+  font-size: 0.875rem;
 }
 @keyframes up {
   from {

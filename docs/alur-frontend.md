@@ -1,5 +1,7 @@
 # Panduan membaca alur frontend
 
+**Perkembangan frontend:** halaman tiga peran dan fitur pelengkap kini tersedia pada tahap frontend. Lihat [status frontend terbaru](frontend-tahap-pdf.md) untuk modul, pratinjau, dan ketergantungan backend. Dokumen ini tetap menjadi rujukan/snapshot tahap sebelumnya.
+
 Mulai dari [index.html](../index.html), lalu [main.js](../src/main.js). Frontend memakai HTML, CSS, dan JavaScript ES modules dengan Vite. Fungsi renderer menghasilkan string HTML; event handler mengubah state atau memanggil API. Pola ini sama di berbagai fitur.
 
 Panduan ini melanjutkan panduan `docs/alur-backend.md` pada repo backend. Komentar **TUJUAN**, **DIPANGGIL DARI**, dan **TERHUBUNG KE** tersedia pada setiap modul JavaScript frontend. Komentar fungsi menjelaskan pekerjaan dan keterkaitannya. HTML dan setiap stylesheet juga memiliki penjelasan peran.
@@ -115,7 +117,9 @@ flowchart TD
 
 `main.js` memasang `renderCurrentPage` sebagai callback ke `initializeNavigation()`. Fitur cukup mengimpor `renderApp()` dari navigation. Cara ini membuat fitur tidak perlu mengimpor router yang sudah mengimpor semua fitur.
 
-`navigate(v)` mengganti halaman, menghentikan timer fokus, menggambar ulang, dan menggulir ke atas. `renderApp()` hanya meminta render halaman aktif; fungsi ini tidak otomatis menghentikan timer atau menyimpan data. Keduanya tidak mengubah URL, hash, atau history browser. Tombol Back browser tidak merekam perpindahan menu internal pada desain ini.
+`navigate(v)` mengganti halaman, menghentikan timer fokus, menggambar ulang, dan menggulir ke atas. `renderApp()` hanya meminta render halaman aktif; fungsi ini tidak otomatis menghentikan timer atau menyimpan data. Menu internal tidak memiliki URL tersendiri. Pengecualian sejak 6 Desember 2026 adalah `/admin/login`: [entry-route.js](../src/lib/entry-route.js) mengenali URL, bootstrap membuka form admin saat belum login, dan navigasi kembali ke `/` ketika meninggalkan form. Back/Forward mengikuti perubahan URL pintu masuk ini.
+
+Navbar publik hanya menampilkan logo, bahasa, dan **Login**. `topbar()` membuka `openLoginChoices()` melalui modal bersama; popup menyediakan **Siswa / Guru BK**, menutup dialog, lalu membuka formulir peran yang dipilih. Admin tidak ditampilkan pada navbar/popup dan memakai URL langsung. [vercel.json](../vercel.json) mengarahkan `/admin/login` ke `index.html` agar refresh tetap berjalan setelah deploy. Pemeriksaan akses tetap dilakukan API backend.
 
 Router mengembalikan pengguna ke `home` jika perannya tidak sesuai. Guru juga boleh membuka `panduan`. Pemeriksaan ini membantu alur UI; perlindungan data tetap dilakukan backend pada endpoint.
 
@@ -123,7 +127,7 @@ Router mengembalikan pengguna ke `home` jika perannya tidak sesuai. Guru juga bo
 
 Router mengganti seluruh isi `#root`. Input yang nilainya baru berada pada DOM akan hilang saat node diganti, kecuali nilainya sudah masuk state dan dipakai renderer berikutnya. Contohnya callback tujuan belajar menyimpan input ke state, sedangkan teks form pesan baru masih berada pada textarea sampai tombol kirim dibaca.
 
-`manualRefresh()` pada [app/actions.js](../src/app/actions.js) meminta konfirmasi jika ada textarea berisi teks, memanggil `refreshData()`, lalu render. Konfirmasi ini memeriksa textarea, bukan seluruh jenis input. Status sinkronisasi tetap ada karena `#sync-status` terletak di luar `#root`.
+`manualRefresh()` pada [app/actions.js](../src/app/actions.js) meminta konfirmasi jika ada textarea berisi teks, memanggil `refreshData()`, lalu render. Konfirmasi ini memeriksa textarea, bukan seluruh jenis input. `feedback.js` menyimpan referensi elemen `#sync-status`; router memanggil `mountFeedback()` sesudah render agar status simpan/error dan tombol retry tetap ada pada halaman.
 
 ## 6. Bagaimana tombol di string HTML dapat bekerja?
 
@@ -152,9 +156,9 @@ Modal memakai jalur serupa: `openModal(h)` memasukkan markup ke `document.body` 
 
 ```text
 router → renderStudentAuthPage / renderTeacherAuthPage
-  → pilih tab lewat setAuthTab()
+  → siswa memilih tab lewat setAuthTab(); guru hanya masuk dengan akun dari admin
   → baca form ketika tombol ditekan
-  → loginStudent/registerStudent/loginTeacher/registerTeacher
+  → loginStudent/registerStudent/loginTeacher
   → authenticate(role, register)
     → periksa konfirmasi password/persetujuan untuk daftar
     → authBusy menahan klik ganda dan tombol dinonaktifkan
@@ -165,7 +169,7 @@ router → renderStudentAuthPage / renderTeacherAuthPage
     → status/toast dan tombol dipulihkan
 ```
 
-Validasi frontend membantu memberi respons cepat. Backend tetap memeriksa format input, kelas terbuka, email, password/peran, dan undangan guru. Kode undangan pendaftaran guru dikirim melalui form; nilai konfigurasi server tidak dibundel sebagai rahasia frontend.
+Validasi frontend membantu memberi respons cepat. Backend tetap memeriksa format input, sekolah aktif, kelas terbuka, email, password/peran, dan persetujuan siswa. Hanya role siswa diterima di `/auth/register`. Guru tidak memiliki formulir daftar; admin membuat akun guru melalui Pengguna → Tambah pengguna → Guru BK dan menentukan sekolahnya. Akun guru yang sudah ada tetap memakai `/auth/login` seperti sebelumnya.
 
 `passwordField()` hanya membuat input dan tombol tampil/sembunyikan password. `showAccountHelp()` membuka penjelasan bantuan; belum ada alur reset password melalui email.
 
@@ -209,7 +213,7 @@ Perubahan langsung terlihat sebelum server mengonfirmasi. Jika simpan gagal, sta
 
 Data siswa dikirim sebagai `{ revision, data: getCurrentStudent() }` ke `/student`. Backend membuang field tak dikenal seperti `outbox`, karena pesan berasal dari tabel Message.
 
-Data sekolah dikirim ke `/school`: `revision: schoolRevision`, `classes`, `content`, `follow`, `guideAttachments`, dan `guruReminders`. Pengiriman memakai seluruh kumpulan field tersebut, bukan PATCH satu atribut.
+Data sekolah guru dikirim ke `/school`: `revision: schoolRevision`, `classes`, `content`, `follow`, dan `guruReminders`. Pengiriman memakai seluruh kumpulan field tersebut, bukan PATCH satu atribut. Sejak 6 Desember 2026, lampiran tidak dikirim oleh antrean guru; admin menyimpannya melalui `PUT /admin/materials/:schoolId`. Keduanya memakai revisi sekolah agar konflik tidak menimpa data.
 
 ### Kegagalan dan revision 409
 
@@ -259,7 +263,8 @@ Semua path modul fitur pada tabel relatif terhadap `src/`. Renderer umumnya meng
 | `g-dasbor`, `g-rekap` — [teacher-dashboard.js](../src/features/dashboard/teacher-dashboard.js)             | `renderTeacherDashboard()` merangkum state guru; `renderNeedsSummary()` menampilkan angket proposal tetap n=15.                                                                                                                   | Hitungan akun dari kelas/inbox/shared; rekap angket tidak berasal dari jawaban aplikasi.                      |
 | `rencana` — [planner.js](../src/features/planner/planner.js)                                               | `renderPlannerPage()` menyusun form/daftar; `setScheduleBlock(k,v)` mengubah blok; `addTask`, `deleteTask`, `toggleTask` mengelola tugas. Input tujuan mengubah goal lewat callback.                                              | `goal`, `plan`, `tasks` pada siswa → PUT `/student`.                                                          |
 | `fokus` — [focus.js](../src/features/focus/focus.js)                                                       | `renderFocusPage`, `formatTime`, `setFocusMode`, `resetTimer`, `toggleTimer`, dan `saveFocusCheck` mengatur tampilan, timer, serta checklist.                                                                                     | `focusTimer` sementara; total `focus`, `distractions`, `environment` → `/student`.                            |
-| `panduan` — [guides.js](../src/features/guides/guides.js)                                                  | `studyGuides` memuat materi; `renderGuidesPage` membuat kartu; `openGuide` membuka modal; `showAddAttForm`, `saveAttachment`, `delAttachment` mengelola metadata. `toggleAdminLock` fungsi lama yang tidak dipanggil UI saat ini. | Materi bawaan statis; lampiran dari `db.guideAttachments` → `/school` oleh guru. Tidak mengunggah file biner. |
+| `panduan` — [guides.js](../src/features/guides/guides.js) | `studyGuides` memuat materi; `renderGuidesPage` membuat kartu dan `openGuide` membuka modal baca. Tidak ada mutasi lampiran pada modul ini. | Lampiran dari `db.guideAttachments` melalui `/state`; guru/siswa hanya membaca. |
+| `a-materi` — [admin-materials.js](../src/features/admin/admin-materials.js) | Admin memilih sekolah/topik, menambah/edit/hapus metadata lampiran melalui editor. Snapshot sekolah/topik/revisi dipertahankan selama dialog dibuka. | `GET/PUT /admin/materials/:schoolId` → `SchoolState.attachments`; bukan upload biner. |
 | `kenali` — [habits.js](../src/features/habits/habits.js)                                                   | `renderHabitsPage()` membuat enam pertanyaan; `saveHabits()` memastikan semua terisi; `habitFeedback(h)` membagi jawaban >=3 dan <3 menjadi umpan balik.                                                                          | `habit`: enam angka 1–4 → `/student`; refleksi umum, bukan diagnosis.                                         |
 | `capaian` — [progress.js](../src/features/progress/progress.js)                                            | `weeklyCompletion(m)` membagi tugas selesai dengan total; `renderProgressPage` memberi saran dengan batas 75%. Tanpa tugas hasil 0.                                                                                               | Tugas tanggal hari ini sampai enam hari sebelumnya; menit fokus adalah total tersimpan.                       |
 | `rangkum` — [notes.js](../src/features/notes/notes.js)                                                     | `renderNotesPage()` membuat form/daftar; `addNote()` menyimpan judul/isi/share; `deleteNote(id)` membuang catatan.                                                                                                                | `notes` → `/student`; `db.shared` lokal diperbarui sementara lalu disusun ulang backend saat refresh.         |
@@ -313,6 +318,8 @@ Perbandingan memakai tanggal dan jam lokal perangkat, sampai presisi menit. `day
 
 `escapeHtml()` mengubah karakter `& < > " '` menjadi entity ketika menampilkan teks pengguna. Ini bukan validasi URL; protokol tautan lampiran diperiksa terpisah di fitur/backend. `innerHTML` tetap diperlukan untuk string markup yang sengaja disusun aplikasi. Pesan toast/status memakai `textContent`.
 
+Sejak penyesuaian 6 Desember 2026, tidak ada bubble status/notifikasi melayang di bawah. Status siap/koneksi hanya tersedia untuk pembaca layar. Status `pending`/`saved` saat login dan error ditampilkan sebagai teks pada halaman; `toast()` menampilkan pesan singkat di halaman/dialog selama 2,5 detik. Referensi node dipertahankan ketika router mengganti HTML agar retry tidak kehilangan handler. Modal pilihan peran, panduan dan alarm tetap mengikuti alurnya sendiri.
+
 Terjemahan memakai bahasa aktif, fallback kamus Indonesia, lalu key itu sendiri. Beberapa nilai kamus memang berisi markup statis. `setLanguage()` menggambar ulang halaman; draft form yang belum ada di state dapat ikut hilang sebagaimana render lainnya.
 
 ## 13. HTML dan pembagian CSS
@@ -327,7 +334,7 @@ Terjemahan memakai bahasa aktif, fallback kamus Indonesia, lalu key itu sendiri.
 | [layout.css](../src/styles/layout.css)         | App shell, sidebar, navigasi, konten utama, header, dan dasar tabbar setelah login.                                                       |
 | [features.css](../src/styles/features.css)     | Timer/ring, blok jadwal, daftar item, prioritas, konsultasi, dan grafik ringkas fitur.                                                    |
 | [feedback.css](../src/styles/feedback.css)     | Overlay modal, kartu dialog, toast, dan animasinya.                                                                                       |
-| [guides.css](../src/styles/guides.css)         | Kartu lampiran dan tombol tambah lampiran di modal panduan.                                                                               |
+| [guides.css](../src/styles/guides.css)         | Kartu lampiran pada modal panduan baca; kontrol pengelolaan hanya pada halaman admin. |
 | [responsive.css](../src/styles/responsive.css) | Penyesuaian breakpoint, sidebar menjadi tabbar, beberapa kontrol bersama, dan `#sync-status`. Diimpor terakhir.                           |
 
 Sebagian komponen masih memakai atribut `style` di template, mengikuti desain HTML asal. Jika sebuah tampilan tidak berubah setelah mengedit CSS, periksa juga style pada renderer terkait. `--p` adalah warna utama ungu, `--t` toska, `--bg` latar, dan `--mu` warna teks redup; token lain dijelaskan lewat konteks pemakaiannya di base.css.
@@ -348,7 +355,7 @@ Jalankan perintah dari root repo frontend. Repo memiliki package.json, lockfile,
 
 Unit test tidak membuka browser karena fungsi tanggal tidak memerlukan DOM. Pengujian interaksi berada di [tests/e2e/study.spec.js](../tests/e2e/study.spec.js) dan [playwright.config.js](../playwright.config.js). Akun siswa/guru memakai browser context terpisah sehingga cookie tidak bercampur.
 
-Untuk tes browser lokal, pada terminal backend jalankan `npm.cmd run generate` lalu `npm.cmd run dev:e2e`. Backend membuat database sementara, memakai APP_ORIGIN localhost:5173 dan kode undangan e2e-test-only. Setelah API siap, jalankan `npm.cmd run test:ui` pada terminal frontend. Tes memakai Microsoft Edge terpasang; port 5173/3001 harus tersedia. Tekan Ctrl+C pada terminal backend setelah tes selesai. Repo frontend tidak memerlukan folder sibling backend: koneksinya hanya melalui BACKEND_URL/HTTP.
+Untuk tes browser lokal, pada terminal backend jalankan `npm.cmd run generate` lalu `npm.cmd run dev:e2e`. Backend membuat schema PostgreSQL sementara, memakai APP_ORIGIN localhost:5173 dan akun admin tes untuk membuat guru. Setelah API siap, jalankan `npm.cmd run test:ui` pada terminal frontend. Tes memakai Microsoft Edge terpasang; port 5173/3001 harus tersedia. Tekan Ctrl+C pada terminal backend setelah tes selesai. Repo frontend tidak memerlukan folder sibling backend: koneksinya hanya melalui BACKEND_URL/HTTP.
 
 ## 15. Menentukan file saat mencari alur tertentu
 
@@ -368,3 +375,9 @@ Untuk tes browser lokal, pada terminal backend jalankan `npm.cmd run generate` l
 | Di mana warna/layout diubah?                            | styles/index.css → stylesheet terkait → class atau style pada renderer.                                                                                |
 
 Untuk latihan, ikuti satu aksi: **buka aplikasi → login siswa → tambah tugas → tunggu status tersimpan → centang tugas → buka capaian → kirim konsultasi → guru refresh dan membalas → siswa refresh**. Gunakan komentar pada file yang dilewati untuk mengikuti hubungan antara UI, state, sinkronisasi, dan backend.
+
+## Perluasan materi dan persiapan rilis
+
+Materi statis dipisahkan pada guide-content.js, guide-materials.js dan guide-exercises.js. Renderer memakai aset public/materi/; scripts/build-docs.mjs menghasilkan PDF/SVG tanpa database. Instrumen draf dan analisis skor ada pada scripts/research-forms.mjs dan analyze-evaluation.mjs. Paket pengujian ada pada docs/pengujian/README.md.
+
+Resource janji memakai opsi freshOnEnter: snapshot baru diambil ketika halaman berubah, sedangkan render ulang pada halaman yang sama tetap memakai cache. Tombol Perbarui data global memuat /state dan membuang cache resource agar angka dan daftar terbaru dapat diminta lagi. Mutasi yang berhasil tetap membuang cache melalui writeResource().

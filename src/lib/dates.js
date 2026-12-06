@@ -13,4 +13,21 @@ function dayName(value) {
     weekday: 'long',
   });
 }
-export { dayName };
+/** Nama hari yang ditampilkan boleh berubah bahasa, nilai day tersimpan tetap stabil. */
+function displayDay(day, language = 'id') {
+  if (language !== 'en') return day || '';
+  return (
+    {
+      Senin: 'Monday',
+      Selasa: 'Tuesday',
+      Rabu: 'Wednesday',
+      Kamis: 'Thursday',
+      Jumat: 'Friday',
+      Sabtu: 'Saturday',
+      Minggu: 'Sunday',
+    }[day] ||
+    day ||
+    ''
+  );
+}
+export { dayName, displayDay };

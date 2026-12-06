@@ -6,12 +6,23 @@
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
 import { appState, focusTimer } from './state.js';
+import { ADMIN_LOGIN_PATH, isAdminLoginPath, publicEntryView } from '../lib/entry-route.js';
+import { homeForRole } from './access.js';
 let renderPage;
 /**
  * Terima callback renderer dari main.js dan simpan untuk renderApp(). Injeksi ini menghindari navigation mengimpor router yang sudah bergantung pada fitur.
  */
 export function initializeNavigation(renderer) {
   renderPage = renderer;
+  // Back/Forward pada URL login admin tetap mengikuti session dan pemeriksaan peran router.
+  window.addEventListener('popstate', () => {
+    navigate(
+      isAdminLoginPath(location.pathname)
+        ? publicEntryView(location.pathname)
+        : homeForRole(appState.user?.role),
+      { updateUrl: false },
+    );
+  });
 }
 /**
  * Minta renderer yang didaftarkan main.js menggambar ulang halaman aktif. Fungsi ini tidak mengirim data ke server.
@@ -20,9 +31,24 @@ export function renderApp() {
   renderPage?.();
 }
 /**
- * Ganti appState.view dengan nama halaman v, hentikan timer fokus yang sedang berjalan, render halaman, lalu gulir ke atas. Navigasi tidak mengubah URL/history browser.
+ * Ganti view dan hentikan timer fokus. Hanya pintu masuk admin memakai path tersendiri;
+ * ketika meninggalkan form admin (termasuk setelah login), URL kembali ke root aplikasi.
  */
-export function navigate(v) {
+export function navigate(v, { updateUrl = true, replace = false } = {}) {
+  if (updateUrl) {
+    const nextPath =
+      v === 'login-admin'
+        ? ADMIN_LOGIN_PATH
+        : isAdminLoginPath(location.pathname)
+          ? '/'
+          : location.pathname;
+    if (nextPath !== location.pathname)
+      history[replace ? 'replaceState' : 'pushState'](
+        null,
+        '',
+        nextPath + location.search + location.hash,
+      );
+  }
   appState.view = v;
   clearInterval(focusTimer.i);
   focusTimer.run = false;

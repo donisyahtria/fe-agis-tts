@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Mengelola rangkuman siswa dan pilihan berbagi catatan.
  * DIPANGGIL DARI: Router untuk rangkum; tombol simpan/hapus memanggil aksi di bawah.
@@ -56,7 +57,7 @@ function renderNotesPage() {
 function addNote() {
   const tx = query('#rt').value.trim(),
     b = query('#rb').value.trim();
-  if (!tx || !b) return toast('Isi topik dan rangkuman');
+  if (!tx || !b) return toast(L('Isi topik dan rangkuman', 'Enter a topic and summary'));
   const m = getCurrentStudent();
   const n = {
     id: Date.now(),

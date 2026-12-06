@@ -1,0 +1,202 @@
+/* Halaman admin dan formulir pelengkap memakai token warna/desain HTML awal. */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+}
+.table-scroll th,
+.table-scroll td {
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--bd);
+}
+.table-scroll th {
+  color: var(--mu);
+  font-size: 0.875rem;
+}
+.empty-state {
+  text-align: center !important;
+  padding: 32px !important;
+  color: var(--mu);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+.filters label {
+  flex: 1;
+  min-width: 145px;
+  margin: 0;
+}
+.filters input,
+.filters select {
+  margin-top: 5px;
+}
+@media (max-width: 520px) {
+  .materials-filters label {
+    flex-basis: 100%;
+  }
+}
+.notice {
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: var(--pl);
+  overflow-wrap: anywhere;
+}
+.notice.error {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+.notice.success {
+  background: var(--tl);
+  color: #115e59;
+}
+.metric strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+.section-gap {
+  margin-top: 20px;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.field-error {
+  color: #9f1239;
+  margin-top: 12px;
+  min-height: 1.5em;
+}
+.page-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.chart {
+  width: 100%;
+  height: 210px;
+  display: block;
+  margin-top: 12px;
+}
+.chart text {
+  font-family: inherit;
+  font-size: 20px;
+  fill: var(--mu);
+}
+.form-dialog {
+  width: min(640px, 100%);
+}
+.modal .card {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.check-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--bd);
+  padding: 14px 0;
+}
+.check-row > div {
+  flex: 1;
+}
+.role-admin {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #31205f;
+  color: white;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+.preview-banner a {
+  color: white;
+  text-decoration: underline;
+}
+.check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.pill-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.question-card {
+  margin-top: 16px;
+}
+.question-card fieldset {
+  border: 0;
+}
+.question-card legend {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.guide-steps {
+  margin: 14px 0 14px 22px;
+}
+.guide-steps li {
+  padding: 4px 0;
+}
+.date-filter {
+  display: block;
+  max-width: 240px;
+  margin: 14px 0;
+}
+.details-list {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.details-list dd {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (max-width: 860px) {
+  .chart text {
+    font-size: 30px;
+  }
+  .check-row > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .filters label {
+    min-width: 120px;
+  }
+  .preview-banner {
+    position: relative;
+  }
+  .modal .card {
+    padding: 18px;
+  }
+  .top .row {
+    flex-wrap: wrap;
+  }
+}

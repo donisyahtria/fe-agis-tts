@@ -10,6 +10,7 @@
       "env": ["BACKEND_URL"],
       "headers": { "Cache-Control": "no-store", "x-vercel-enable-rewrite-caching": "0" }
     },
-    { "handle": "filesystem" }
+    { "handle": "filesystem" },
+    { "src": "/admin/login/?", "dest": "/index.html" }
   ]
 }

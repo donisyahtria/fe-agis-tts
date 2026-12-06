@@ -8,19 +8,28 @@
 import { refreshData } from '../services/sync.js';
 import { syncStatus } from '../components/feedback.js';
 import { renderApp } from './navigation.js';
+import { invalidateResources } from '../services/resources.js';
+import { label as L } from '../components/resource-ui.js';
 /**
  * Konfirmasi jika textarea berisi teks, selesaikan simpan melalui refreshData(), ambil state terbaru, lalu render. Penggambaran ulang dapat mengosongkan input yang belum masuk state.
  */
 export async function manualRefresh() {
   if (
     [...document.querySelectorAll('textarea')].some((input) => input.value.trim()) &&
-    !confirm('Muat ulang data? Teks formulir yang belum dikirim akan dikosongkan.')
+    !confirm(
+      L(
+        'Muat ulang data? Teks formulir yang belum dikirim akan dikosongkan.',
+        'Refresh data? Unsent form text will be cleared.',
+      ),
+    )
   )
     return;
   try {
-    await refreshData();
+    if (!(await refreshData())) return;
+    // Tombol global juga memperbarui resource baru, bukan hanya JSON /state lama.
+    invalidateResources();
     renderApp();
-    syncStatus('Data diperbarui.');
+    syncStatus(L('Data diperbarui.', 'Data refreshed.'));
   } catch (error) {
     syncStatus(error.message, 'error');
   }

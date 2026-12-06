@@ -5,24 +5,30 @@
  *
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
-import { renderApp } from './navigation.js';
+import { renderApp, navigate } from './navigation.js';
 import { appState } from './state.js';
 import { syncStatus } from '../components/feedback.js';
 import { query } from '../lib/dom.js';
 import { refreshData } from '../services/sync.js';
+import { homeForRole } from './access.js';
+import { publicEntryView } from '../lib/entry-route.js';
 /**
  * Ambil /state, pilih home/beranda/g-dasbor berdasarkan user, lalu render. Jika gagal, tampilkan status dan tombol mencoba ulang.
  */
 async function bootstrap() {
   try {
     await refreshData();
-    appState.view = appState.user
-      ? appState.user.role === 'guru'
-        ? 'g-dasbor'
-        : 'beranda'
-      : 'home';
-    syncStatus(appState.user ? 'Terhubung ke akun ' + appState.user.name : 'Siap digunakan');
-    renderApp();
+    const initialView = appState.user
+      ? homeForRole(appState.user.role)
+      : publicEntryView(location.pathname);
+    syncStatus(
+      appState.user
+        ? (appState.language === 'id' ? 'Terhubung ke akun ' : 'Connected as ') + appState.user.name
+        : appState.language === 'id'
+          ? 'Siap digunakan'
+          : 'Ready to use',
+    );
+    navigate(initialView, { replace: true });
   } catch (error) {
     renderApp();
     syncStatus(error.message, 'error');

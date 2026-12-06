@@ -1,3 +1,5 @@
+import { appState } from '../app/state.js';
+import { apiErrorMessage } from '../i18n/api-errors.js';
 /**
  * TUJUAN: Satu pintu HTTP client untuk request JSON ke backend.
  * DIPANGGIL DARI: sync.js, auth-actions.js, konsultasi, account, dan privacy.
@@ -26,15 +28,36 @@ async function requestApi(path, options = {}) {
     });
   } catch {
     throw new Error(
-      'Koneksi terputus. Perubahan belum tersimpan. Tetap buka halaman ini dan coba lagi.',
+      appState.language === 'id'
+        ? 'Koneksi terputus. Perubahan belum tersimpan. Tetap buka halaman ini dan coba lagi.'
+        : 'Connection lost. Changes are not saved. Keep this page open and try again.',
     );
   }
-  const data = await response.json().catch(() => ({
-    error: 'Server tidak memberikan respons yang valid.',
-  }));
-  if (!response.ok) {
-    const error = new Error(data.error || 'Permintaan gagal.');
-    error.status = response.status;
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    const error = new Error(
+      appState.language === 'id'
+        ? 'Server tidak memberikan respons yang valid.'
+        : 'The service returned an invalid response.',
+    );
+    error.status = 502;
+    throw error;
+  }
+  // HTTP 200 tidak cukup jika isi respons justru error/invalid; jangan memunculkan sukses simpan palsu.
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    const error = new Error(
+      appState.language === 'id'
+        ? 'Respons layanan tidak sesuai. Perubahan belum dikonfirmasi.'
+        : 'Unexpected response. Changes have not been confirmed.',
+    );
+    error.status = 502;
+    throw error;
+  }
+  if (!response.ok || data.error || data.ok === false) {
+    const error = new Error(apiErrorMessage(data, response.status, appState.language));
+    error.status = response.ok ? 502 : response.status;
     throw error;
   }
   return data;

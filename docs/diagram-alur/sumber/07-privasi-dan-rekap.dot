@@ -1,0 +1,35 @@
+digraph Flow {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>07 · Privasi dan rekap kelas</B><BR/><FONT POINT-SIZE="12">Izin berbagi isi berbeda dari izin agregasi</FONT> >];
+ node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
+ edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
+ start [label="Siswa mengisi pertanyaan versi aktif",shape=oval,fillcolor="#6545B5",fontcolor="white",color="#6545B5"];
+consent [label="Pilih izin berbagi refleksi\ndan izin agregasi secara terpisah"];
+save [label="Server simpan jawaban + snapshot teks\ndan catat waktu/versi persetujuan"];
+share [label="Izin berbagi isi?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+private [label="Isi hanya tersedia untuk akun siswa"];
+shared [label="Guru sekolah membaca refleksi tersamarkan\nPesan berlampiran tetap terkait pengirim"];
+aggregate [label="Izin agregasi habit?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+filter [label="Filter sekolah, kelas, periode dan versi aktif"];
+minimum [label="Minimum 5 responden\nper kelompok/pertanyaan?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+hide [label="Sembunyikan kelompok kecil"];
+summary [label="Tampilkan persentase jawaban 1–2\nTanpa jawaban individu; bukan diagnosis"];
+delete [label="Siswa memilih Hapus data\nSelesaikan simpan tertunda"];
+clear [label="Hapus data belajar, jawaban, pesan/lampiran,\njanji dan kutipan otomatis yang dikenali"];
+end [label="Akun, session dan metadata izin/audit tetap ada",shape=oval,fillcolor="#6545B5",fontcolor="white",color="#6545B5"];
+note [label="Salinan manual, legacy yang tak dikenali,\ndan salinan di luar aplikasi tidak dapat ditarik.",shape=note,fillcolor="#FFF9EC",fontsize=11];
+start -> consent [label=""];
+consent -> save [label=""];
+save -> share [label=""];
+share -> private [label="Tidak"];
+share -> shared [label="Ya"];
+save -> aggregate [label=""];
+aggregate -> filter [label="Ya"];
+filter -> minimum [label=""];
+minimum -> hide [label="Tidak"];
+minimum -> summary [label="Ya"];
+private -> delete [label="Jika memilih hapus"];
+shared -> delete [label="Jika memilih hapus"];
+delete -> clear [label=""];
+clear -> end [label=""];
+note -> clear [label="",constraint=false];
+}

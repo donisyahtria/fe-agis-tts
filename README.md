@@ -1,6 +1,14 @@
 # Time to Study — Frontend
 
+> Backend tiga peran dan integrasi PostgreSQL sudah tersedia. Lihat `docs/integrasi-backend.md` untuk kontrak revisi dan cara uji nyata.
+
 Repo mandiri untuk antarmuka HTML/CSS/JavaScript dengan Vite. Dependency dan lockfile tersedia di repo ini; tidak membutuhkan npm workspaces atau source backend. Backend dihubungkan melalui HTTP.
+
+## Frontend tiga peran dan pratinjau
+
+Antarmuka admin, sekolah/pengguna, laporan/audit, pertanyaan/rekap kelas, target/evaluasi harian, serta janji BK bersama sudah terhubung ke backend PostgreSQL. Lihat [status kebutuhan terkini](docs/status-kebutuhan.md), [pemeriksaan ulang PDF](docs/pemeriksaan-ulang-pdf.md), dan [kontrak integrasi backend](docs/kontrak-api-frontend.md). Dokumen tahap frontend disimpan sebagai catatan historis.
+
+Setelah menjalankan `npm.cmd run dev`, buka `http://localhost:5173/preview.html?role=admin` untuk mencoba ketiga peran dengan data contoh dalam memori. Banner selalu menandai pratinjau. Halaman normal `/` tetap terhubung ke backend asli; data pratinjau tidak dikirim ke database dan entry pratinjau tidak masuk build produksi.
 
 ## Jalankan lokal
 
@@ -12,6 +20,10 @@ npm.cmd run dev
 ```
 
 Buka http://localhost:5173. Jalankan backend pada terminal terpisah. Target default proxy adalah http://127.0.0.1:3001. Jika alamat backend berbeda, salin `.env.example` ke `.env`, isi BACKEND_URL tanpa `/api` dan tanpa slash terakhir, lalu restart Vite. Nilai APP_ORIGIN pada backend harus sama dengan origin frontend, termasuk protokol dan port.
+
+Navbar publik menyediakan pilihan bahasa dan tombol **Login**. Tombol ini membuka popup **Siswa / Guru BK**; pendaftaran tetap tersedia pada formulir masing-masing. Admin membuka **http://localhost:5173/admin/login** secara langsung, atau `https://DOMAIN_FRONTEND/admin/login` setelah deploy. URL ini dapat di-bookmark dan di-refresh; konfigurasi Vercel meneruskannya ke aplikasi. Backend tetap memeriksa session/peran pada API admin.
+
+**Lampiran materi dikelola admin:** buka **Kelola Materi**, pilih sekolah dan satu dari sembilan topik, lalu tambah/edit/hapus tautan PDF/dokumen, video atau catatan. Guru dan siswa hanya membaca lampiran pada Panduan. Fitur ini menyimpan tautan, belum mengunggah file dari komputer. Materi lama tetap tersimpan; guru tetap mengelola tips dan pertanyaan refleksi secara terpisah.
 
 ```powershell
 npm.cmd test
@@ -30,6 +42,12 @@ Lihat [panduan deploy](docs/deploy.md) untuk urutan backend/frontend, environmen
 
 ## Membaca kode
 
+**Status terbaru:** halaman tiga peran telah terhubung ke backend PostgreSQL. Lihat [integrasi dan uji nyata](docs/integrasi-backend.md) serta [temuan pemeriksaan ulang](docs/pemeriksaan-ulang-pdf.md). Audit awal disimpan sebagai snapshot; materi sudah tersedia, sedangkan telaah ahli dan pelaksanaan penelitian tetap memerlukan bukti nyata.
+
+Audit tersebut adalah snapshot sebelum penambahan frontend tiga peran. Perubahan tahap sekarang dan ketergantungan backend dicatat terpisah pada [status frontend](docs/frontend-tahap-pdf.md).
+
+Untuk memahami pemakaian aplikasi per peran, buka [tujuh flowchart pengunjung, siswa, guru BK, admin, konsultasi, janji dan privasi](docs/alur-aplikasi.md). Tersedia gambar PNG, SVG, PDF gabungan, dan sumber diagram yang dapat diedit.
+
 Mulai dari [alur frontend](docs/alur-frontend.md), lalu [struktur repo](docs/struktur-proyek.md). Setiap modul memuat komentar tujuan, pemanggil, dan hubungan file.
 
 | Folder/file                            | Peran                                                   |
@@ -45,16 +63,26 @@ Mulai dari [alur frontend](docs/alur-frontend.md), lalu [struktur repo](docs/str
 
 ## Tes browser lintas akun
 
+Tes frontend terisolasi (tanpa backend/database) dijalankan dengan `npm.cmd run test:frontend`. Tes ini memeriksa interaksi halaman melalui transport tiruan dan berbeda dari uji integrasi berikut.
+
 Pada terminal backend, jalankan `npm.cmd run generate` lalu `npm.cmd run dev:e2e`. Setelah backend tes siap di port 3001, jalankan di repo frontend:
 
 ```powershell
 npm.cmd run test:ui
 ```
 
-Playwright menyalakan Vite dan memakai Microsoft Edge yang terpasang. Port 5173 harus tersedia. Backend tes menggunakan SQLite sementara, kelas awal, dan kode undangan `e2e-test-only`; tidak memakai database pengguna. Hasil screenshot berada di `test-results/`. Hentikan backend tes dengan Ctrl+C sesudah selesai.
+Playwright menyalakan Vite dan memakai Microsoft Edge yang terpasang. Port 5173 harus tersedia. Backend tes menggunakan schema PostgreSQL sementara yang dimigrasikan otomatis, kelas awal, dan akun admin tes yang membuat guru melalui API; tidak memakai tabel aplikasi pengguna. Hasil screenshot berada di `test-results/`. Ketik `stop` lalu Enter pada terminal backend tes sesudah selesai agar schema sementara dibersihkan. Lihat [panduan verifikasi](docs/pengujian/hasil-verifikasi.md) untuk memakai port tes yang berbeda dari server lokal.
 
 ## Upload repo ini
 
 Upload seluruh isi folder frontend sebagai root repository GitHub. `.gitignore` mengecualikan node_modules, dist, .env, cache dan hasil tes. Sertakan package-lock.json, .env.example, docs, source, serta konfigurasi Vite/Vercel. Repo tidak mengimpor file dari folder sibling backend.
 
-Pengingat memerlukan tab terbuka dan tunduk pada pembatasan browser. Pesan/balasan baru dibaca melalui Perbarui data. Data belajar tersimpan jika indikator menyatakan semua perubahan tersimpan; antrean yang belum terkirim hanya berada di memori tab. Frontend dan backend digunakan untuk satu sekolah/kelompok tugas per instalasi.
+Pengingat memerlukan tab terbuka dan tunduk pada pembatasan browser. Janji BK bersama dan blok jadwal tujuh hari belum otomatis membuat alarm. Pesan/balasan baru dibaca melalui Perbarui data. Data belajar tersimpan jika indikator menyatakan semua perubahan tersimpan; antrean yang belum terkirim hanya berada di memori tab. Satu instalasi mendukung beberapa sekolah; akses guru dan siswa dibatasi ke sekolah masing-masing, sedangkan admin mengelola sekolah serta akun lintas sekolah.
+
+## Paket pengujian dan kesiapan rilis
+
+[Status per kebutuhan](docs/status-kebutuhan.md), [materi PDF](docs/materi-belajar.md), [flowchart terbaru](docs/alur-aplikasi.md), dan [panduan uji/penelitian](docs/pengujian/README.md) menyediakan artefak yang dapat ditinjau. Jalankan `npm.cmd run check:release` sesudah build; domain publik diperiksa dengan `check:deployment -- --url https://DOMAIN_FRONTEND`.
+
+## Pembuatan akun
+
+Siswa dapat mendaftar sendiri dengan memilih sekolah aktif dan kelas terbuka serta menyetujui penggunaan data. Admin juga dapat membuatkan akun siswa. Guru BK tidak mendaftar mandiri: buka `/admin/login` sebagai admin → **Pengguna** → **Tambah pengguna** → pilih **Guru BK**, isi nama, email, sekolah dan kata sandi (NIP opsional), lalu simpan. Sampaikan kredensial kepada guru melalui jalur pribadi; guru masuk melalui Login → Guru BK. Akun guru yang sudah terdaftar tetap dapat digunakan. Admin pertama dibuat dengan `npm.cmd run admin:create` di backend; admin berikutnya dapat ditambahkan oleh admin yang sudah masuk.

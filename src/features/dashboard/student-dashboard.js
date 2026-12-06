@@ -13,7 +13,8 @@ import { enableNotifications } from '../reminders/reminders.js';
 import { translate } from '../../i18n/index.js';
 import { escapeHtml } from '../../lib/dom.js';
 import { bindAction } from '../../lib/events.js';
-import { weeklyTasks } from '../../lib/study.js';
+import { weeklyTasks, localDate } from '../../lib/study.js';
+import { activeReminderCount } from '../../lib/planning.js';
 /**
  * Baca data siswa dan susun ringkasan mingguan, fokus, pengingat, balasan, serta tips. Nilai dihitung dari state yang sudah dimuat.
  */
@@ -24,8 +25,12 @@ function renderStudentDashboard() {
     dn = tasks.filter((x) => x.done).length,
     pc = weeklyCompletion(m);
   const msgs = m.outbox.filter((o) => o.reply).length;
-  const activeAlarms =
-    m.tasks.filter((x) => x.remind && !x.done).length + (m.bkReminders || []).length;
+  const now = new Date();
+  const activeAlarms = activeReminderCount(
+    m,
+    localDate(now),
+    String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+  );
   return appShell(`
     <div class="hello">
       <div class="row" style="justify-content:space-between">

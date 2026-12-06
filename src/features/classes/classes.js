@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menampilkan jumlah siswa dan mengatur kelas yang dibuka untuk pendaftaran.
  * DIPANGGIL DARI: Router untuk g-kelas; form kelas baru memakai modal.
@@ -68,7 +69,7 @@ function addClass() {
   const n = query('#cn').value.trim();
   if (!n) return;
   if (appState.db.classes.some((c) => c.n.toLowerCase() === n.toLowerCase()))
-    return toast('Kelas sudah ada');
+    return toast(L('Kelas sudah ada', 'This class already exists'));
   appState.db.classes.push({
     n,
     siswa: 0,

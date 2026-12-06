@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menampilkan dan memperbarui profil serta password opsional akun guru.
  * DIPANGGIL DARI: Router untuk g-akun; tombol Simpan memanggil saveAccount().
@@ -28,7 +29,7 @@ function renderAccountPage() {
       translate('gAkun'),
       appState.language === 'id' ? 'Kelola profil guru BK.' : 'Manage counselor profile.',
     ) +
-      `<div class="card" style="max-width:520px"><label style="margin-top:0">${appState.language === 'id' ? 'Nama' : 'Name'}</label><input type="text" id="an" value="${escapeHtml(g.name)}"><label>${appState.language === 'id' ? 'Asal sekolah' : 'School'}</label><input type="text" id="as" value="${escapeHtml(g.school || '')}"><label>Email</label><input type="email" value="${escapeHtml(g.email)}" disabled><label>${appState.language === 'id' ? 'Kata sandi baru (opsional)' : 'New password (optional)'}</label><input type="password" id="ap"><button class="btn" style="margin-top:16px" ${bindAction(
+      `<div class="card" style="max-width:520px"><label style="margin-top:0">${appState.language === 'id' ? 'Nama' : 'Name'}</label><input type="text" id="an" value="${escapeHtml(g.name)}"><label>${appState.language === 'id' ? 'Asal sekolah' : 'School'}</label><input type="text" id="as" value="${escapeHtml(g.school || '')}" ${appState.capabilities.multiSchool ? 'readonly' : ''}>${appState.capabilities.multiSchool ? `<p class="note">${L('Keanggotaan sekolah diatur oleh admin.', 'School membership is managed by the administrator.')}</p>` : ''}<label>Email</label><input type="email" value="${escapeHtml(g.email)}" disabled><label>${appState.language === 'id' ? 'Kata sandi baru (opsional)' : 'New password (optional)'}</label><input type="password" id="ap"><button class="btn" style="margin-top:16px" ${bindAction(
         'click',
         function (event) {
           saveAccount();
@@ -53,7 +54,7 @@ async function saveAccount() {
     appState.user = r.user;
     await refreshData();
     renderApp();
-    toast('Akun diperbarui.');
+    toast(L('Akun diperbarui.', 'Account updated.'));
   } catch (e) {
     toast(e.message);
   }

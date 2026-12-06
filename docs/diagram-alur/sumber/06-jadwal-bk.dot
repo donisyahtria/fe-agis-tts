@@ -1,0 +1,33 @@
+digraph Flow {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.35",ranksep="0.32",splines=polyline,fontname="Arial",fontsize=23,labelloc=t,label=< <B>06 · Janji BK bersama</B><BR/><FONT POINT-SIZE="12">Peserta aktif dari satu sekolah; slot 30 menit</FONT> >];
+ node [shape=box,style="rounded,filled",fillcolor="#F4F6FA",color="#AAB6C9",fontname="Arial",fontsize=13,margin="0.16,0.11"];
+ edge [fontname="Arial",fontsize=10.5,color="#64738C",arrowsize=0.65];
+ start [label="Siswa atau guru mengajukan jadwal",shape=oval,fillcolor="#A95A15",fontcolor="white",color="#A95A15"];
+input [label="Pilih peserta, topik, tanggal/jam\ndan tautan pertemuan opsional"];
+validate [label="Peserta sah, waktu mendatang,\nslot tidak bentrok?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+reject [label="Tolak; perbaiki isian atau pilih waktu lain"];
+pending [label="Status pending: menunggu persetujuan"];
+teacher [label="Guru terkait menyetujui?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+confirmed [label="Status confirmed: disepakati"];
+change [label="Peserta mengubah detail jadwal?",shape=diamond,style=filled,fillcolor="#FFF5D9"];
+complete [label="Guru menyelesaikan pertemuan"];
+end [label="Completed / Cancelled: janji ditutup",shape=oval,fillcolor="#A95A15",fontcolor="white",color="#A95A15"];
+cancel [label="Siswa atau guru terkait membatalkan"];
+note [label="Waktu mengikuti zona sekolah.\nPerubahan detail memerlukan persetujuan ulang.\nStatus dan revisi diperiksa server.",shape=note,fillcolor="#FFF9EC",fontsize=11];
+start -> input [label=""];
+input -> validate [label=""];
+validate -> reject [label="Tidak"];
+reject -> input [label="Perbaiki",constraint=false];
+validate -> pending [label="Ya"];
+pending -> teacher [label=""];
+teacher -> confirmed [label="Ya"];
+teacher -> pending [label="Tunggu",constraint=false];
+confirmed -> change [label=""];
+change -> input [label="Ya",constraint=false];
+change -> complete [label="Tidak"];
+complete -> end [label=""];
+pending -> cancel [label="Batalkan"];
+confirmed -> cancel [label="Batalkan"];
+cancel -> end [label=""];
+note -> pending [label="",constraint=false];
+}

@@ -1,6 +1,6 @@
 /*
- * TUJUAN: Penyesuaian ukuran layar, field password/bahasa, serta indikator sinkronisasi tetap.
- * TERHUBUNG KE: Diimpor terakhir agar aturan layar kecil dapat menimpa layout sebelumnya. #sync-status tersedia permanen di index.html.
+ * TUJUAN: Penyesuaian ukuran layar, field password/bahasa, serta status sinkronisasi pada halaman.
+ * TERHUBUNG KE: Diimpor terakhir agar aturan layar kecil dapat menimpa layout sebelumnya. feedback.js mengatur penempatan #sync-status.
  * DIMUAT DARI: src/styles/index.css → src/main.js (index.css langsung dari main.js).
  * Panduan tampilan dan urutan CSS: docs/alur-frontend.md.
  */
@@ -110,25 +110,33 @@ button:disabled {
 .side .nv {
   font-size: 0.875rem;
 }
-/* Indikator milik components/feedback.js; elemen tetap di index.html di luar root.
-   data-state=error dipasang syncStatus() ketika koneksi/penyimpanan gagal. */
+/* Status siap/koneksi tetap tersedia untuk pembaca layar, tanpa bubble pada layar. */
 #sync-status {
-  position: fixed;
-  right: 16px;
-  bottom: 14px;
-  z-index: 250;
-  padding: 9px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--bd);
-  background: white;
-  box-shadow: var(--sh);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Status simpan dan error menjadi teks pada halaman, tidak menutupi kontrol atau modal. */
+#sync-status.inline-status {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  margin-bottom: 12px;
   font-size: 0.875rem;
-  max-width: min(560px, calc(100vw - 32px));
+  color: var(--mu);
+  overflow-wrap: anywhere;
 }
 #sync-status[data-state='error'] {
-  background: #fff1f2;
   color: #9f1239;
-  border-color: #fda4af;
+}
+#sync-status[data-state='saved'] {
+  color: var(--t);
 }
 #sync-status button {
   margin-left: 8px;
@@ -154,10 +162,6 @@ button:disabled {
 @media (max-width: 860px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
-  }
-  #sync-status {
-    bottom: 86px;
-    max-width: calc(100vw - 32px);
   }
   .tabbar button {
     font-size: 0.75rem;

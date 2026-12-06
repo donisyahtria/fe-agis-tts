@@ -18,7 +18,7 @@
   <body>
     <!-- router.js mengganti isi #root setiap renderCurrentPage(); elemen root sendiri tetap ada. -->
     <div id="root"></div>
-    <!-- feedback.js memperbarui status ini. Berada di luar root agar tidak hilang saat berpindah halaman. -->
+    <!-- feedback.js menyimpan referensi status; router menempatkan status simpan/error di halaman tanpa bubble. -->
     <div id="sync-status" role="status" aria-live="polite">Menghubungkan ke server…</div>
     <!-- Browser memulai dari main.js; Vite mengikuti import JS/CSS untuk dev dan build. -->
     <script type="module" src="/src/main.js"></script>

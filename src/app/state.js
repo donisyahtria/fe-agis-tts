@@ -6,6 +6,7 @@
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
 import { loadPreference } from '../lib/preferences.js';
+import { publicEntryView } from '../lib/entry-route.js';
 // db adalah bentuk state tampilan dari GET /api/state; bukan tabel Prisma atau database browser.
 const appState = {
   db: {
@@ -22,8 +23,10 @@ const appState = {
     adminUnlocked: false,
   },
   user: null,
-  // Nama halaman internal yang dicari pada pages di router.js. Tidak memakai URL router.
-  view: 'home',
+  // Kemampuan layanan baru dikirim server; tidak diasumsikan tersedia pada backend versi lama.
+  capabilities: {},
+  // Menu memakai view internal; /admin/login juga dapat membuka form melalui URL langsung.
+  view: publicEntryView(globalThis.location?.pathname || '/'),
   language: loadPreference('tts_lang', 'id'),
   remindersEnabled: loadPreference('tts_notif_on', false),
   // Pilihan/edit ini hanya bertahan di memori tab; tidak menjadi data profil akun.
@@ -44,8 +47,7 @@ export const focusTimer = {
   run: false,
   i: null,
 };
-// s=siswa, g=guru; masing-masing menyimpan tab masuk/daftar yang sedang ditampilkan.
+// Hanya siswa memiliki pilihan tab masuk/daftar. Guru/admin hanya masuk.
 export const authTabs = {
   s: 'masuk',
-  g: 'masuk',
 };

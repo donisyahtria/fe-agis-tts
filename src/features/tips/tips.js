@@ -1,3 +1,4 @@
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Membuat, mengedit, menghapus, dan menerbitkan tips guru.
  * DIPANGGIL DARI: Router untuk g-konten; tombol form menentukan simpan draf atau terbit.
@@ -72,7 +73,7 @@ function renderTipsPage() {
 function saveTip(p) {
   const tx = query('#ct').value.trim(),
     b = query('#cb').value.trim();
-  if (!tx) return toast('Isi judul');
+  if (!tx) return toast(L('Isi judul', 'Enter a title'));
   const e = appState.db.content.find((c) => c.id === appState.editingTip);
   if (e) {
     e.t = tx;

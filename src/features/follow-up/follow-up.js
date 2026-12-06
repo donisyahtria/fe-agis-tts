@@ -68,6 +68,7 @@ function addFollow(index) {
   appState.db.follow.push({
     id: Date.now(),
     text: 'Tindak lanjut: ' + entry.text.slice(0, 150),
+    sourceKey: entry.id,
     done: false,
   });
   saveChanges();

@@ -1,0 +1,113 @@
+{
+  "version": "2026-12-03",
+  "items": [
+    {
+      "topic": 1,
+      "language": "id",
+      "visual": "01-visual-id.svg",
+      "worksheet": "01-latihan-id.pdf"
+    },
+    {
+      "topic": 2,
+      "language": "id",
+      "visual": "02-visual-id.svg",
+      "worksheet": "02-latihan-id.pdf"
+    },
+    {
+      "topic": 3,
+      "language": "id",
+      "visual": "03-visual-id.svg",
+      "worksheet": "03-latihan-id.pdf"
+    },
+    {
+      "topic": 4,
+      "language": "id",
+      "visual": "04-visual-id.svg",
+      "worksheet": "04-latihan-id.pdf"
+    },
+    {
+      "topic": 5,
+      "language": "id",
+      "visual": "05-visual-id.svg",
+      "worksheet": "05-latihan-id.pdf"
+    },
+    {
+      "topic": 6,
+      "language": "id",
+      "visual": "06-visual-id.svg",
+      "worksheet": "06-latihan-id.pdf"
+    },
+    {
+      "topic": 7,
+      "language": "id",
+      "visual": "07-visual-id.svg",
+      "worksheet": "07-latihan-id.pdf"
+    },
+    {
+      "topic": 8,
+      "language": "id",
+      "visual": "08-visual-id.svg",
+      "worksheet": "08-latihan-id.pdf"
+    },
+    {
+      "topic": 9,
+      "language": "id",
+      "visual": "09-visual-id.svg",
+      "worksheet": "09-latihan-id.pdf"
+    },
+    {
+      "topic": 1,
+      "language": "en",
+      "visual": "01-visual-en.svg",
+      "worksheet": "01-latihan-en.pdf"
+    },
+    {
+      "topic": 2,
+      "language": "en",
+      "visual": "02-visual-en.svg",
+      "worksheet": "02-latihan-en.pdf"
+    },
+    {
+      "topic": 3,
+      "language": "en",
+      "visual": "03-visual-en.svg",
+      "worksheet": "03-latihan-en.pdf"
+    },
+    {
+      "topic": 4,
+      "language": "en",
+      "visual": "04-visual-en.svg",
+      "worksheet": "04-latihan-en.pdf"
+    },
+    {
+      "topic": 5,
+      "language": "en",
+      "visual": "05-visual-en.svg",
+      "worksheet": "05-latihan-en.pdf"
+    },
+    {
+      "topic": 6,
+      "language": "en",
+      "visual": "06-visual-en.svg",
+      "worksheet": "06-latihan-en.pdf"
+    },
+    {
+      "topic": 7,
+      "language": "en",
+      "visual": "07-visual-en.svg",
+      "worksheet": "07-latihan-en.pdf"
+    },
+    {
+      "topic": 8,
+      "language": "en",
+      "visual": "08-visual-en.svg",
+      "worksheet": "08-latihan-en.pdf"
+    },
+    {
+      "topic": 9,
+      "language": "en",
+      "visual": "09-visual-en.svg",
+      "worksheet": "09-latihan-en.pdf"
+    }
+  ]
+}

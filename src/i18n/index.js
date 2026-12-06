@@ -15,7 +15,7 @@ const translations = {
     heroDesc:
       'Time to Study membantu peserta didik SMA memulai belajar, menyusun jadwal, menentukan prioritas, dan mengelola gangguan HP — didampingi guru BK.',
     btnStudentRole: '🎒 Masuk / Daftar Siswa',
-    btnGuruRole: '👩‍🏫 Masuk / Daftar Guru BK',
+    btnGuruRole: '👩‍🏫 Masuk Guru BK',
     privacyBanner:
       '🔒 Daftar sekali dengan email, lalu masuk kapan saja. Hanya refleksi yang kamu bagikan yang bisa dilihat guru BK.',
     featTitle: 'Fitur Time to Study',
@@ -36,9 +36,8 @@ const translations = {
     studentLoginSub: 'Selamat datang kembali! Masuk dengan email dan kata sandimu.',
     studentRegSub: 'Buat akun sekali untuk menyimpan jadwal, pengingat, dan progres belajarmu.',
     guruLoginTitle: 'Masuk sebagai Guru BK 👩‍🏫',
-    guruRegTitle: 'Daftar Akun Guru BK 👩‍🏫',
+    guruAccountHelp: 'Belum punya akun? Hubungi admin untuk mendapatkan akun Guru BK.',
     guruLoginSub: 'Masuk untuk melihat kotak masuk, jadwal konseling, dan ringkasan kelas.',
-    guruRegSub: 'Buat akun untuk mengelola kelas dan mendampingi peserta didik.',
     navBeranda: 'Beranda',
     navPanduan: 'Panduan Belajar',
     navKenali: 'Kenali Kebiasaan',
@@ -82,7 +81,7 @@ const translations = {
     heroDesc:
       'Time to Study helps high school students start studying, organize schedules, set priorities, and manage smartphone distractions — supported by school counselors.',
     btnStudentRole: '🎒 Student Login / Register',
-    btnGuruRole: '👩‍🏫 Counselor Login / Register',
+    btnGuruRole: '👩‍🏫 Counselor Login',
     privacyBanner:
       '🔒 Register once with your email and sign in anytime. Only reflections you choose to share are visible to your school counselor.',
     featTitle: 'Time to Study Features',
@@ -103,10 +102,9 @@ const translations = {
     studentLoginSub: 'Welcome back! Sign in with your email and password.',
     studentRegSub: 'Create an account once to save your schedule, reminders, and weekly progress.',
     guruLoginTitle: 'Sign In as Counselor 👩‍🏫',
-    guruRegTitle: 'Create Counselor Account 👩‍🏫',
+    guruAccountHelp: 'Need an account? Contact an administrator to get a counselor account.',
     guruLoginSub:
       'Sign in to view consultation inbox, online counseling schedules, and class summaries.',
-    guruRegSub: 'Create an account to manage classes and support students.',
     navBeranda: 'Home',
     navPanduan: 'Study Guides',
     navKenali: 'Study Habits',
