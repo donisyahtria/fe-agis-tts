@@ -1,0 +1,206 @@
+/** Public presentation only. Existing router, language and auth handlers remain authoritative. */
+import { appState, authTabs } from '../app/state.js';
+import { navigate } from '../app/navigation.js';
+import { setLanguage } from '../i18n/index.js';
+import { bindAction } from '../lib/events.js';
+import { escapeHtml as safe } from '../lib/dom.js';
+import { openModal, closeModal } from './modal.js';
+import { button } from './ui/components.js';
+import { icon } from './ui/icons.js';
+import { workLink } from './work-footer.js';
+
+export const publicText = (id, en) => (appState.language === 'id' ? id : en);
+export function publicDialog(title, body, actions = '') {
+  openModal(
+    `<div class="ds-root cp-public-dialog"><h2 class="ds-section-title">${safe(title)}</h2>${body}${actions ? `<div class="ds-actions">${actions}</div>` : ''}</div>`,
+    { className: 'cp-public-modal', lockScroll: true, initialFocus: 'container' },
+  );
+}
+export function publicGo(view) {
+  closeModal();
+  navigate(view);
+  const heading = document.querySelector('main h1');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+}
+function sectionLink(target, label) {
+  return `<a href="/#${target}" ${bindAction('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    closeModal();
+    if (appState.view !== 'home') navigate('home');
+    const section = document.getElementById(target);
+    section?.scrollIntoView({ behavior: 'smooth' });
+    if (section) {
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
+  })}>${label}</a>`;
+}
+const links = () =>
+  `${sectionLink('fitur', publicText('Manfaat', 'Benefits'))}${sectionLink('panduan-publik', publicText('Panduan', 'Guides'))}${sectionLink('dukungan-bk', publicText('Dukungan BK', 'Counseling'))}${workLink('tentang-karya', publicText('Tentang karya', 'About'))}`;
+function chooseLogin() {
+  publicDialog(
+    publicText('Masuk sebagai', 'Sign in as'),
+    `<p class="ds-muted">${publicText('Pilih peran untuk melanjutkan ke halaman login.', 'Choose your role to continue to the sign-in page.')}</p><div class="login-choices">${[
+      [
+        'siswa',
+        'user',
+        'Siswa',
+        'Student',
+        'Masuk untuk merencanakan dan melatih kebiasaan belajar.',
+        'Sign in to plan and practice your study habits.',
+      ],
+      [
+        'guru',
+        'book-open',
+        'Guru BK',
+        'Counselor',
+        'Masuk untuk mendampingi siswa dan mengelola layanan BK.',
+        'Sign in to support students and manage counseling services.',
+      ],
+    ]
+      .map(
+        ([role, glyph, id, en, description, english]) =>
+          `<button type="button" class="login-role" data-route="login-${role}" ${bindAction(
+            'click',
+            () => {
+              if (role === 'siswa') authTabs.s = 'masuk';
+              publicGo(`login-${role}`);
+            },
+          )}>${icon(glyph)}<strong>${publicText(id, en)}</strong><span class="ds-muted">${publicText(description, english)}</span></button>`,
+      )
+      .join('')}</div>`,
+    button({ label: publicText('Tutup', 'Close'), variant: 'ghost', onClick: closeModal }),
+  );
+}
+function mobileMenu() {
+  publicDialog(
+    publicText('Jelajahi Time to Study', 'Explore Time to Study'),
+    `<nav class="cp-public-menu-links" aria-label="${publicText('Jelajah halaman', 'Explore pages')}">${links()}${sectionLink('privasi-publik', publicText('Informasi privasi', 'Privacy information'))}${workLink('ketentuan-penggunaan', publicText('Ketentuan penggunaan', 'Terms of use'))}</nav>`,
+    button({ label: publicText('Tutup', 'Close'), variant: 'ghost', onClick: closeModal }),
+  );
+}
+export function publicTopbar() {
+  return `<header class="top cp-public-header ds-root" data-public><a class="cp-public-skip" href="#public-main">${publicText('Langsung ke konten', 'Skip to content')}</a><div class="wrap cp-public-bar"><a class="logo cp-public-brand" href="/" data-route="home" ${bindAction(
+    'click',
+    (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      publicGo('home');
+    },
+  )}>${icon('leaf')}<span>Time to Study</span></a><nav class="cp-public-links" aria-label="${publicText('Jelajah halaman', 'Explore pages')}">${links()}</nav><div class="cp-public-controls"><nav class="cp-public-account" aria-label="${publicText('Navigasi utama', 'Main navigation')}"><div class="lang-sw cp-languages" role="group" aria-label="${publicText('Bahasa', 'Language')}">${[
+    'id',
+    'en',
+  ]
+    .map(
+      (language) =>
+        `<button type="button" data-public-language="${language}" aria-pressed="${appState.language === language}" ${bindAction(
+          'click',
+          () => {
+            setLanguage(language);
+            document
+              .querySelector(`[data-public-language="${language}"]`)
+              ?.focus({ preventScroll: true });
+          },
+        )}>${language.toUpperCase()}</button>`,
+    )
+    .join(
+      '',
+    )}</div>${button({ label: publicText('Login', 'Log in'), onClick: chooseLogin })}</nav><button type="button" class="ds-button ds-button--ghost ds-button--icon cp-public-menu-toggle" aria-haspopup="dialog" aria-label="${publicText('Buka menu publik', 'Open public menu')}" ${bindAction('click', mobileMenu)}>${icon('ellipsis')}</button></div></div></header>`;
+}
+
+// Passwords and other drafts stay in memory only; snapshots are discarded when leaving this auth role.
+const drafts = new Map();
+let observer;
+export function capturePublicDraft() {
+  const auth = document.querySelector('.cp-auth');
+  if (!auth) return;
+  if (auth.dataset.view !== appState.view) {
+    drafts.clear();
+    return;
+  }
+  drafts.set(auth.dataset.authKey, {
+    fields: [...auth.querySelectorAll('input,select,textarea')]
+      .filter((node) => node.id && (node.tagName !== 'SELECT' || node.options.length))
+      .map((node) => ({
+        id: node.id,
+        value: node.value,
+        checked: node.checked,
+        type: node.type,
+        selection: ['text', 'password', 'textarea'].includes(node.type)
+          ? [node.selectionStart, node.selectionEnd]
+          : null,
+      })),
+    error: auth.querySelector('#er')?.textContent || '',
+    busy: Boolean(auth.querySelector('[data-auth-submit]')?.disabled),
+  });
+}
+export function mountPublicUI(root) {
+  observer?.disconnect();
+  document.body.classList.toggle('calm-public', Boolean(root.querySelector('[data-public]')));
+  const auth = root.querySelector('.cp-auth');
+  if (!auth) {
+    drafts.clear();
+    return;
+  }
+  const draft = drafts.get(auth.dataset.authKey);
+  if (draft) {
+    for (const field of draft.fields) {
+      const node = document.getElementById(field.id);
+      if (!node) continue;
+      if (
+        node.tagName === 'SELECT' &&
+        ![...node.options].some((option) => option.value === field.value)
+      )
+        continue;
+      if (['pw', 'pw2'].includes(field.id)) node.type = field.type;
+      node.value = field.value;
+      if (node.type === 'checkbox' || node.type === 'radio') node.checked = field.checked;
+      if (field.selection) node.setSelectionRange(...field.selection);
+    }
+    auth.querySelector('#er').textContent = draft.error;
+    if (draft.busy)
+      auth.querySelectorAll('button').forEach((node) => {
+        node.disabled = true;
+      });
+  }
+  const submit = auth.querySelector('[data-auth-submit]');
+  const label = submit.querySelector('span');
+  const originalLabel = label.textContent;
+  const error = auth.querySelector('#er');
+  let lastError = error.textContent;
+  const update = () => {
+    submit.setAttribute('aria-busy', String(submit.disabled));
+    auth.querySelector('form').setAttribute('aria-busy', String(submit.disabled));
+    const nextLabel = submit.disabled ? publicText('Memproses…', 'Working…') : originalLabel;
+    if (label.textContent !== nextLabel) label.textContent = nextLabel;
+    if (error.textContent && error.textContent !== lastError) error.focus({ preventScroll: true });
+    lastError = error.textContent;
+    auth.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+      const visible = document.getElementById(toggle.dataset.passwordToggle)?.type === 'text';
+      toggle.setAttribute('aria-pressed', String(visible));
+      toggle.setAttribute(
+        'aria-label',
+        publicText(
+          visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
+          visible ? 'Hide password' : 'Show password',
+        ) +
+          (toggle.dataset.passwordToggle === 'pw2'
+            ? publicText(' konfirmasi', ' confirmation')
+            : ''),
+      );
+    });
+  };
+  update();
+  observer = new MutationObserver(update);
+  observer.observe(auth, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ['disabled', 'type'],
+  });
+}

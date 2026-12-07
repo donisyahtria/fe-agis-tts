@@ -12,9 +12,11 @@ import { bindAction } from '../../lib/events.js';
 import { guideMaterials, downloadWorksheet } from './guide-materials.js';
 import { guideAsset } from './guide-exercises.js';
 import { studyGuides } from './guide-content.js';
+import { openPublicGuide } from './public-guide.js';
 
 /** Semua peran pembaca melihat materi yang sama; tidak ada form/tombol tambah atau hapus. */
 function openGuide(i) {
+  if (document.body.classList.contains('calm-public')) return openPublicGuide(i);
   const g = studyGuides[i];
   const atts = appState.db.guideAttachments[i] || [];
   openModal(`

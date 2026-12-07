@@ -10,6 +10,7 @@ import './styles/ui-fonts.css';
 import './styles/ui.css';
 import './styles/application-shell.css';
 import './styles/student-dashboard.css';
+import './styles/public.css';
 import { bootstrap } from './app/bootstrap.js';
 import { initializeNavigation } from './app/navigation.js';
 import { renderCurrentPage } from './app/router.js';

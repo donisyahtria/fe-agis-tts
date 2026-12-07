@@ -9,7 +9,7 @@ import { workIdentity as work } from '../content/work-identity.js';
 
 function frame(title, body) {
   const id = appState.language === 'id';
-  return `${topbar()}<main class="wrap work-info fade"><button class="btn g sm" ${bindAction('click', () => navigate(homeForRole(appState.user?.role)))}>${id ? 'Kembali ke aplikasi' : 'Back to the app'}</button><header><span class="chip">Time to Study</span><h1>${title}</h1><p class="muted">${id ? 'Versi' : 'Version'} ${work.version} · ${id ? 'Dokumentasi diperbarui' : 'Documentation updated'} ${work.documentationDate}</p></header>${body}</main>`;
+  return `${topbar()}<main class="cp-public ds-root work-info" id="public-main" tabindex="-1"><button class="btn g sm" ${bindAction('click', () => navigate(homeForRole(appState.user?.role)))}>${id ? 'Kembali ke aplikasi' : 'Back to the app'}</button><header><span class="chip">Time to Study</span><h1>${title}</h1><p class="muted">${id ? 'Versi' : 'Version'} ${work.version} · ${id ? 'Dokumentasi diperbarui' : 'Documentation updated'} ${work.documentationDate}</p></header>${body}</main>`;
 }
 
 export function renderAboutWork() {

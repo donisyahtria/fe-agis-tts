@@ -9,15 +9,20 @@ import { query } from '../lib/dom.js';
 import { mountEvents } from '../lib/events.js';
 import { closeActiveDialog } from './ui/interactions.js';
 let returnFocus = null;
+let savedOverflow;
 /**
  * Buat overlay di document.body, isi kartu dengan HTML h, lalu mountEvents untuk aksi di dalamnya. Klik latar overlay menutup dialog.
  */
-function openModal(h) {
+function openModal(h, { className = '', lockScroll = false, initialFocus } = {}) {
   closeActiveDialog();
   closeModal();
   returnFocus = document.activeElement;
   const m = document.createElement('div');
-  m.className = 'modal';
+  m.className = `modal ${className}`.trim();
+  if (lockScroll) {
+    savedOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
   m.id = 'md';
   m.onclick = (e) => {
     if (e.target === m) closeModal();
@@ -61,13 +66,20 @@ function openModal(h) {
   });
   document.body.appendChild(m);
   mountEvents(m);
-  (card.querySelector('input,select,textarea,button') || card).focus();
+  if (initialFocus === 'container') {
+    card.focus({ preventScroll: true });
+    card.scrollTop = 0;
+  } else (card.querySelector('input,select,textarea,button') || card).focus();
 }
 /**
  * Hapus elemen #md jika ada. Ini tidak memanggil renderApp() atau menyimpan perubahan.
  */
 function closeModal() {
   query('#md')?.remove();
+  if (savedOverflow !== undefined) {
+    document.body.style.overflow = savedOverflow;
+    savedOverflow = undefined;
+  }
   if (returnFocus?.isConnected) returnFocus.focus();
   returnFocus = null;
 }

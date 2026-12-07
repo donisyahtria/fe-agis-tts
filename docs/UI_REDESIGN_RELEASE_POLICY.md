@@ -1,0 +1,61 @@
+# Kebijakan preservasi versi dan release redesign
+
+Berlaku sejak 7 Desember 2026 untuk seluruh phase redesign Time to Study.
+Sumber otorisasi: instruksi pemilik aplikasi, **IMPORTANT — VERSION PRESERVATION & RELEASE POLICY**.
+
+## Aturan wajib
+
+1. `main` adalah versi production yang sudah live dan harus dipertahankan.
+2. Seluruh pekerjaan redesign dilakukan pada `redesign/calm-productivity`. Jangan checkout, commit, push, atau merge ke `main` sebagai bagian dari implementasi redesign.
+3. Jangan menghapus, memindahkan ref, atau menimpa branch backup `backup/ui-live-v1`.
+4. Jangan melakukan force push atau rewrite Git history.
+5. Jangan mengubah konfigurasi production deployment, termasuk domain, branch sumber, environment, dan integrasi deploy otomatisnya.
+6. Jangan melakukan deployment redesign ke production tanpa persetujuan eksplisit pemilik aplikasi.
+7. Perubahan source code hanya di frontend. Pertahankan kontrak backend, database, API, autentikasi, permission, timer, draft, revisi data, dan kedua model perencanaan.
+8. Preview harus terpisah dari production. Ikuti [rencana preview](UI_REDESIGN_PREVIEW_DEPLOYMENT.md).
+9. Dokumentasikan dan verifikasi jalur pemulihan sebelum final release. Ikuti [runbook rollback](UI_REDESIGN_ROLLBACK.md).
+10. Persetujuan visual suatu phase hanya mengizinkan kelanjutan desain sesuai lingkup yang disetujui. **Persetujuan visual bukan persetujuan production release.**
+11. Final release hanya boleh dilakukan setelah pemilik menyetujui seluruh hasil redesign dan memberikan izin production release secara eksplisit. Kebijakan ini tidak mengizinkan merge atau deployment secara otomatis setelah review.
+
+Instruksi ini menjadi acuan untuk membaca dokumentasi phase dan panduan deployment existing. Langkah production pada `docs/deploy.md` tidak boleh dijalankan untuk menyiapkan preview redesign.
+
+## Snapshot pemeriksaan read-only
+
+| Hal yang diperiksa | Hasil pada 7 Desember 2026 |
+| --- | --- |
+| Branch frontend aktif | `redesign/calm-productivity` |
+| HEAD redesign | `1ea601448911eeca4881f06e871fcadf8cc42e41`; perubahan Phase 06 masih berada di working tree saat pemeriksaan |
+| Ref lokal `main` | `16264ffb4992637bf07178f15ebcfa13d020cf2e` |
+| Ref remote-tracking `origin/main` | `16264ffb4992637bf07178f15ebcfa13d020cf2e` |
+| `backup/ui-live-v1` | Belum ditemukan pada ref lokal dan remote-tracking yang tersedia; keadaan remote sebenarnya belum diverifikasi |
+| Deployment production aktual | ID deployment, commit yang sedang melayani traffic, domain, dan environment belum diperiksa pada akun hosting |
+| Konfigurasi production | Tidak diubah dalam pekerjaan pencatatan kebijakan ini |
+
+Ref remote-tracking adalah snapshot lokal, bukan pembacaan remote terbaru. SHA `main` di atas bukan bukti commit yang sedang live dan tidak boleh digunakan sebagai dasar membuat ulang backup. Jangan membuat, menghapus, atau menunjuk ulang backup berdasarkan asumsi. Keberadaan serta target backup harus diverifikasi sebelum release bersama bukti deployment live.
+
+## Gerbang final release
+
+Semua butir berikut harus terpenuhi sebelum meminta persetujuan final release:
+
+- Seluruh phase dalam lingkup redesign selesai dan hasil akhirnya direview pemilik.
+- Commit kandidat tercatat pada branch redesign; tidak ada perubahan yang belum masuk kandidat.
+- Regression test, production build, local release check, dan uji integrasi HTTPS pada preview terpisah lulus untuk kandidat tersebut.
+- Tidak ada perubahan backend/database/API/auth atau konfigurasi production yang tidak diotorisasi.
+- Domain preview, lingkungan data uji, dan bukti isolasinya tercatat.
+- Deployment production sebelumnya beserta artefak rollback teridentifikasi dan tersedia; backup Git telah diverifikasi.
+- Rencana release dan rollback konkret tersedia untuk disetujui pemilik. Bila rencana memerlukan tindakan pada `main` atau konfigurasi production, tindakan itu memerlukan otorisasi baru yang eksplisit.
+
+## Catatan persetujuan final — belum diberikan
+
+| Bukti persetujuan | Nilai |
+| --- | --- |
+| Pemilik / pemberi persetujuan | Belum diisi |
+| Tanggal dan referensi instruksi eksplisit | Belum diisi |
+| Seluruh hasil redesign disetujui | Belum diisi |
+| SHA kandidat release dan URL preview | Belum diisi |
+| Hasil pengujian kandidat | Belum diisi |
+| Deployment production lama / artefak rollback | Belum diisi |
+| Tindakan release yang diizinkan dan pelaksananya | Belum diisi |
+| Kewenangan dan pemicu rollback | Belum diisi |
+
+Status saat dokumen dibuat: **belum ada otorisasi production release; belum ada deployment redesign ke production yang dilakukan oleh agen.** Tidak ada checkout, commit, push, merge, penghapusan branch, atau rewrite history yang dilakukan dalam pekerjaan pencatatan kebijakan ini.

@@ -1,0 +1,7 @@
+/** Original local SVG scene. Decorative, token colored, no remote resources or animations. */
+export function publicIllustration() {
+  return `<svg class="cp-editorial-art" viewBox="0 0 520 400" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="30" width="420" height="310" rx="100" fill="var(--ds-sage)"/><circle cx="402" cy="94" r="42" fill="var(--ds-honey)"/><g stroke="var(--ds-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M45 306h430M96 306v55m320-55v55M183 176h142v104H183zM181 281h148l20 17H160l21-17Z"/><path d="M202 196h46m-46 12h63m-63 12h36"/><circle cx="287" cy="243" r="21"/><path d="M287 229v14l9 7M84 104h73v90H84zM84 149h73m-36-45v90"/><path d="M353 262c0-39 4-72 20-100m-16 66c-23-9-31-24-30-43 23 9 33 24 30 43Zm4-25c22-6 34-19 37-38-23 6-35 19-37 38Z"/><path d="M334 260h47l-7 39h-33l-7-39ZM100 271c16-4 31-1 45 5 14-6 28-9 43-5v28c-16-4-30-2-43 4-14-6-29-8-45-4v-28Zm45 5v27"/><circle cx="268" cy="100" r="31"/><path d="M268 81v19l13 8M268 69v5m31 26h-5m-26 31v-5m-31-26h5"/></g><path d="M214 330h90" stroke="var(--ds-primary)" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+export function passwordIcon() {
+  return '<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12c2.5-4.5 6-7 10-7s7.5 2.5 10 7c-2.5 4.5-6 7-10 7S4.5 16.5 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+}

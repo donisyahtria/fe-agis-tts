@@ -24,4 +24,34 @@ banner.className = 'preview-banner';
 banner.innerHTML =
   '<strong>PRATINJAU FRONTEND · DATA CONTOH · tidak tersimpan di database</strong><a href="/preview.html?role=admin">Admin</a><a href="/preview.html?role=guru">Guru BK</a><a href="/preview.html?role=siswa">Siswa</a><a href="/preview.html?role=login">Form masuk</a><span>Masuk: admin / guru / siswa @preview.test · sandi preview123</span>';
 document.body.prepend(banner);
+const firstRender = new Promise((resolve) => {
+  const root = document.getElementById('root');
+  const observer = new MutationObserver(() => {
+    if (!root.querySelector('[data-public],.cp-shell')) return;
+    observer.disconnect();
+    resolve();
+  });
+  observer.observe(root, { childList: true });
+});
 await import('../src/main.js');
+const parameters = new URL(location.href).searchParams;
+const publicViews = [
+  'home',
+  'login-siswa',
+  'login-guru',
+  'login-admin',
+  'tentang-karya',
+  'ketentuan-penggunaan',
+];
+if (publicViews.includes(parameters.get('view'))) {
+  await firstRender;
+  const { authTabs } = await import('../src/app/state.js');
+  if (parameters.get('mode') === 'register') authTabs.s = 'daftar';
+  (await import('../src/app/navigation.js')).navigate(parameters.get('view'), { updateUrl: false });
+  const section = parameters.get('section');
+  if (['fitur', 'panduan-publik', 'privasi-publik', 'dukungan-bk'].includes(section))
+    document.getElementById(section)?.scrollIntoView();
+  const guide = parameters.get('guide');
+  if (guide !== null && /^[0-8]$/.test(guide))
+    (await import('../src/features/guides/guides.js')).openGuide(Number(guide));
+}

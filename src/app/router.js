@@ -53,6 +53,7 @@ import { renderTipsPage } from '../features/tips/tips.js';
 import { query } from '../lib/dom.js';
 import { mountEvents, resetBindings } from '../lib/events.js';
 import { renderHomePage } from '../pages/home.js';
+import { capturePublicDraft, mountPublicUI } from '../components/public-shell.js';
 import { mountAppShell } from '../components/app-shell.js';
 import { mountFeedback } from '../components/feedback.js';
 import { renderWorkFooter } from '../components/work-footer.js';
@@ -105,10 +106,12 @@ function renderCurrentPage() {
   if (!pages[appState.view] || !canOpen(appState.view, appState.user?.role))
     appState.view = homeForRole(appState.user?.role);
   // Urutannya penting: mulai daftar callback baru → hasilkan HTML → masukkan ke DOM → pasang event.
+  capturePublicDraft();
   resetBindings();
   query('#root').innerHTML = pages[appState.view]() + renderWorkFooter();
   mountEvents(query('#root'));
   mountAppShell(query('#root'));
+  mountPublicUI(query('#root'));
   mountFeedback();
 }
 export { renderCurrentPage };
