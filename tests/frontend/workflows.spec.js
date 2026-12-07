@@ -23,7 +23,11 @@ async function setup(page, role, override) {
   await page.goto('/');
   return errors;
 }
-const nav = (page, view) => page.locator(`[data-route="${view}"]:visible`).first().click();
+const nav = async (page, view) => {
+  const target = page.locator(`[data-route="${view}"]:visible`).first();
+  if (!(await target.count())) await page.locator('[data-shell-menu]').click();
+  await page.locator(`[data-route="${view}"]:visible`).first().click();
+};
 const save = (page) =>
   page.locator('#resource-form').getByRole('button', { name: 'Simpan', exact: true }).click();
 

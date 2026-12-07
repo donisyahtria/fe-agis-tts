@@ -2,7 +2,13 @@
 if (!import.meta.env.DEV) throw new Error('Pratinjau hanya tersedia saat development.');
 const { createPreviewApi } = await import('./preview-api.js');
 const role = new URL(location.href).searchParams.get('role') || 'admin';
-const handle = createPreviewApi(['admin', 'guru', 'siswa'].includes(role) ? role : null);
+const scenario = new URL(location.href).searchParams.get('scenario');
+const handle =
+  role === 'siswa' && ['calm', 'empty'].includes(scenario)
+    ? (await import('./redesign-fixture.js')).createDashboardPreview({
+        empty: scenario === 'empty',
+      })
+    : createPreviewApi(['admin', 'guru', 'siswa'].includes(role) ? role : null);
 // Seluruh request API ditangani lokal di memori. Tidak ada fallback ke backend asli.
 window.fetch = async (url, options = {}) => {
   if (!new URL(String(url), location.href).pathname.startsWith('/api/'))

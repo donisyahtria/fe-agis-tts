@@ -1,0 +1,466 @@
+/* Phase 04 pilot. DOM order follows activity priority, desktop places secondary content alongside. */
+.cp-dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.cp-dashboard-heading .ds-page-heading {
+  margin: 0;
+}
+.cp-dashboard-heading .ds-muted {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.cp-dashboard-heading > time {
+  font-size: 13px;
+  color: var(--ds-muted);
+  flex-shrink: 0;
+}
+.cp-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  grid-template-areas: 'focus weekly' 'agenda schedule' 'support support';
+  gap: 28px 32px;
+}
+.cp-dashboard-grid > * {
+  min-width: 0;
+}
+.cp-spotlight {
+  grid-area: focus;
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  border-radius: var(--ds-radius-card);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cp-overline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+.cp-overline > svg {
+  width: 16px;
+  height: 16px;
+}
+.cp-spotlight h2 {
+  font-size: clamp(26px, 2.1vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  white-space: pre-line;
+  margin-top: 20px;
+}
+.cp-spotlight-copy > p:not(.cp-overline) {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 440px;
+  margin-top: 16px;
+  color: var(--ds-on-primary);
+}
+.cp-spotlight .ds-button {
+  margin-top: 24px;
+}
+.cp-spotlight-foot {
+  border-top: 1px solid var(--ds-input-border);
+  padding-top: 16px;
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 12px;
+}
+.cp-spotlight-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.cp-spotlight-foot > span > svg {
+  width: 16px;
+  height: 16px;
+}
+.cp-agenda {
+  grid-area: agenda;
+}
+.cp-section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.cp-dashboard-grid h2:not(#focus-heading) {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cp-section-top > .ds-button {
+  font-size: 12px;
+  padding-right: 0;
+}
+.cp-section-top > svg {
+  color: var(--ds-primary);
+}
+.cp-agenda-list {
+  list-style: none;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  padding: 0 20px;
+}
+.cp-agenda-task {
+  padding: 14px 0;
+}
+.cp-agenda-task + .cp-agenda-task {
+  border-top: 1px solid var(--ds-border);
+}
+.cp-agenda-task .ds-choice {
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  min-height: 44px;
+}
+.cp-agenda-task .ds-choice-input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.cp-agenda-task .ds-label {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.cp-agenda-task.is-complete .ds-label {
+  text-decoration: line-through;
+  color: var(--ds-muted);
+}
+.cp-task-meta {
+  padding-left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+.cp-task-meta .ds-badge {
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.cp-remaining {
+  padding-top: 12px;
+  font-size: 13px;
+}
+.cp-agenda > .ds-empty {
+  border: 1px dashed var(--ds-input-border);
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-card);
+  padding: 28px 24px;
+}
+.cp-agenda .ds-empty p {
+  font-size: 14px;
+}
+.cp-weekly {
+  grid-area: weekly;
+  background: var(--ds-sage);
+  border-radius: var(--ds-radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.cp-weekly > .ds-eyebrow {
+  font-size: 11px;
+}
+.cp-weekly h2 {
+  margin-top: 12px;
+}
+.cp-weekly-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 12px;
+  color: var(--ds-primary);
+}
+.cp-weekly-stat strong {
+  font: 600 48px/1.2 var(--ds-font-heading);
+  letter-spacing: -0.05em;
+}
+.cp-weekly-stat strong span {
+  font-size: 24px;
+  margin-left: 4px;
+}
+.cp-weekly-stat > svg {
+  width: 32px;
+  height: 32px;
+}
+.cp-weekly .ds-progress-label {
+  font-size: 12px;
+}
+.cp-weekly .ds-progress-label label {
+  font-size: 12px;
+  margin: 0;
+}
+.cp-weekly .ds-progress-label > span {
+  display: none;
+}
+.cp-weekly progress {
+  height: 6px;
+}
+.cp-weekly .ds-progress progress,
+.cp-weekly progress::-webkit-progress-bar {
+  background: var(--ds-canvas);
+}
+.cp-weekly .ds-help {
+  color: var(--ds-on-selected);
+  margin-top: 12px;
+  font-size: 12px;
+}
+.cp-weekly-note {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 16px 0 8px;
+  color: var(--ds-on-selected);
+}
+.cp-weekly > .ds-button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-left: 0;
+}
+.cp-study-schedule {
+  grid-area: schedule;
+  padding: 0 4px;
+}
+.cp-study-schedule .cp-section-top {
+  margin-bottom: 8px;
+}
+.cp-schedule-caption {
+  font-size: 12px;
+}
+.cp-schedule-list {
+  list-style: none;
+  margin-top: 16px;
+}
+.cp-schedule-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ds-border);
+  font-size: 13px;
+}
+.cp-schedule-list li strong {
+  font-weight: 600;
+}
+.cp-schedule-list li div > span {
+  display: block;
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+.cp-schedule-list li > span {
+  color: var(--ds-primary);
+}
+.cp-schedule-empty {
+  font-size: 14px;
+  color: var(--ds-muted);
+  margin: 20px 0 12px;
+}
+.cp-study-schedule > .ds-button {
+  padding-left: 0;
+  margin-top: 12px;
+}
+.cp-reminder-summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ds-muted);
+  margin-top: 12px;
+}
+.cp-reminder-summary > svg {
+  width: 16px;
+  height: 16px;
+}
+.cp-separate-model {
+  border-top: 1px solid var(--ds-border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.cp-separate-model .ds-button {
+  font-size: 12px;
+  padding-left: 0;
+}
+.cp-support {
+  grid-area: support;
+  border-top: 1px solid var(--ds-border);
+  padding-top: 28px;
+  margin-top: 4px;
+}
+.cp-support .ds-section-heading p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.cp-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 24px;
+}
+.cp-tips {
+  padding: 24px;
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+}
+.cp-tips > .ds-eyebrow {
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+.cp-tips article + article {
+  border-top: 1px solid var(--ds-border);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.cp-tips h3,
+.cp-support-links h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.cp-tips article p {
+  white-space: pre-line;
+  font-size: 14px;
+  color: var(--ds-muted);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.cp-tips h3 {
+  overflow-wrap: anywhere;
+}
+.cp-support-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.cp-support-links > div > svg {
+  color: var(--ds-primary);
+  margin-bottom: 16px;
+}
+.cp-support-links p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.cp-support-links .ds-button {
+  font-size: 12px;
+  padding-left: 0;
+  margin-top: 8px;
+  text-align: left;
+  justify-content: flex-start;
+}
+@media (min-width: 1600px) {
+  .cp-spotlight {
+    padding: 40px;
+  }
+  .cp-dashboard-grid {
+    gap: 36px 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .cp-dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cp-dashboard-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
+    gap: 24px;
+  }
+  .cp-spotlight {
+    padding: 24px;
+  }
+  .cp-weekly {
+    padding: 24px;
+  }
+  .cp-section-top {
+    flex-wrap: wrap;
+  }
+  .cp-support-grid {
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .cp-dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .cp-dashboard-heading {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .cp-dashboard-heading .ds-heading {
+    font-size: 26px;
+  }
+  .cp-spotlight {
+    padding: 24px;
+  }
+  .cp-spotlight h2 {
+    font-size: 28px;
+  }
+  .cp-spotlight-copy > p:not(.cp-overline) {
+    font-size: 14px;
+  }
+  .cp-section-top {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .cp-section-top > .ds-button {
+    font-size: 11px;
+    gap: 4px;
+    max-width: 45%;
+  }
+  .cp-dashboard-grid .cp-section-top h2 {
+    font-size: 18px;
+  }
+  .cp-agenda-list {
+    padding-inline: 16px;
+  }
+  .cp-weekly {
+    padding: 24px;
+  }
+  .cp-weekly > .ds-button {
+    margin-top: 8px;
+  }
+  .cp-study-schedule {
+    padding: 0;
+  }
+  .cp-support {
+    padding-top: 24px;
+  }
+  .cp-support-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .cp-support-links {
+    gap: 20px;
+  }
+}
+@media (max-width: 359px) {
+  .cp-support-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-spotlight {
+    padding: 20px;
+  }
+  .cp-spotlight h2 {
+    font-size: 25px;
+  }
+}

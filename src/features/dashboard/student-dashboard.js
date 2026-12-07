@@ -1,104 +1,118 @@
-/**
- * TUJUAN: Merangkum tugas tujuh hari, menit fokus, pengingat, balasan, dan tips siswa.
- * DIPANGGIL DARI: Router untuk halaman beranda setelah siswa login.
- * TERHUBUNG KE: getCurrentStudent membaca data sendiri; progress/study menghitung capaian; tombol mengarah ke fitur terkait.
- *
- * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
- */
-import { navigate } from '../../app/navigation.js';
+/** Phase 04 pilot: reads the existing planner snapshot; daily-goal resources stay separate. */
+import { navigateFromShell as navigate } from '../../components/app-shell.js';
 import { appState, getCurrentStudent } from '../../app/state.js';
 import { appShell } from '../../components/navigation.js';
+import {
+  button,
+  badge,
+  checkbox,
+  progress,
+  emptyState,
+  pageHeading,
+  sectionHeading,
+} from '../../components/ui/components.js';
+import { icon } from '../../components/ui/icons.js';
 import { weeklyCompletion } from '../progress/progress.js';
-import { enableNotifications } from '../reminders/reminders.js';
-import { translate } from '../../i18n/index.js';
-import { escapeHtml } from '../../lib/dom.js';
-import { bindAction } from '../../lib/events.js';
+import { toggleTask } from '../planner/planner.js';
+import { escapeHtml as safe } from '../../lib/dom.js';
 import { weeklyTasks, localDate } from '../../lib/study.js';
-import { activeReminderCount } from '../../lib/planning.js';
-/**
- * Baca data siswa dan susun ringkasan mingguan, fokus, pengingat, balasan, serta tips. Nilai dihitung dari state yang sudah dimuat.
- */
-function renderStudentDashboard() {
-  const m = getCurrentStudent();
-  const tasks = weeklyTasks(m),
-    tot = tasks.length,
-    dn = tasks.filter((x) => x.done).length,
-    pc = weeklyCompletion(m);
-  const msgs = m.outbox.filter((o) => o.reply).length;
-  const now = new Date();
-  const activeAlarms = activeReminderCount(
-    m,
-    localDate(now),
-    String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+import { activeReminderCount, sortTasks } from '../../lib/planning.js';
+
+const text = (id, en) => (appState.language === 'id' ? id : en);
+const link = (view, id, en, variant = 'ghost', glyph = 'arrow-right') =>
+  button({ label: text(id, en), variant, icon: glyph, onClick: () => navigate(view) });
+function scheduleRows(plan) {
+  const days = [
+    ['Sen', 'Senin', 'Monday'],
+    ['Sel', 'Selasa', 'Tuesday'],
+    ['Rab', 'Rabu', 'Wednesday'],
+    ['Kam', 'Kamis', 'Thursday'],
+    ['Jum', 'Jumat', 'Friday'],
+  ];
+  const types = { Belajar: 'Study', Tugas: 'Assignments', Istirahat: 'Rest' };
+  return days.flatMap(([key, id, en]) =>
+    ['Sore', 'Malam'].flatMap((period) => {
+      const value = plan?.[key + period];
+      return !value || value === '—'
+        ? []
+        : [
+            {
+              day: text(id, en),
+              period: period === 'Sore' ? text('Sore', 'Afternoon') : text('Malam', 'Evening'),
+              activity: text(value, types[value] || value),
+            },
+          ];
+    }),
   );
-  return appShell(`
-    <div class="hello">
-      <div class="row" style="justify-content:space-between">
-        <div>
-          <p style="opacity:.9">${appState.language === 'id' ? 'Halo 👋' : 'Hello 👋'}</p>
-          <h2>${appState.language === 'id' ? 'Hai, ' : 'Hi, '}${escapeHtml(appState.user.name)}!</h2>
-          <p>${appState.language === 'id' ? `Rencana pekan ini <b>${dn} dari ${tot}</b> selesai (${pc}%).` : `This week's plan: <b>${dn} of ${tot}</b> completed (${pc}%).`}</p>
-        </div>
-        <button class="btn sm" style="background:rgba(255,255,255,.22);box-shadow:none" ${bindAction(
-          'click',
-          function (event) {
-            enableNotifications();
-          },
-        )}>
-          ${appState.remindersEnabled ? translate('notifActive') : translate('notifEnable')}
-        </button>
-      </div>
-      <div class="prog"><i style="width:${pc}%"></i></div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn o" data-route="fokus" ${bindAction('click', function (event) {
-          navigate('fokus');
-        })}>▶ ${translate('navFokus')}</button>
-        <button class="btn sm" style="background:#fff;color:var(--p)" data-route="capaian" ${bindAction(
-          'click',
-          function (event) {
-            navigate('capaian');
-          },
-        )}>🏆 ${translate('navCapaian')}</button>
-      </div>
-    </div>
-
-    <div class="grid g4">
-      <div class="card"><span class="chip o">⏰ ${appState.language === 'id' ? 'Pengingat Aktif' : 'Active Alarms'}</span><h3 style="margin:10px 0 6px">${activeAlarms} ${appState.language === 'id' ? 'jadwal' : 'scheduled'}</h3><button class="btn g sm" data-route="rencana" ${bindAction(
-        'click',
-        function (event) {
-          navigate('rencana');
-        },
-      )}>${appState.language === 'id' ? 'Atur alarm' : 'Set alarm'}</button></div>
-      <div class="card"><span class="chip y">🏆 ${appState.language === 'id' ? 'Capaian 1 Minggu' : '7-Day Score'}</span><h3 style="margin:10px 0 6px">${pc}%</h3><button class="btn g sm" data-route="capaian" ${bindAction(
-        'click',
-        function (event) {
-          navigate('capaian');
-        },
-      )}>${appState.language === 'id' ? 'Lihat evaluasi' : 'View summary'}</button></div>
-      <div class="card"><span class="chip t">💬 ${translate('guruBadge')}</span><h3 style="margin:10px 0 6px">${msgs} ${appState.language === 'id' ? 'balasan' : 'replies'}</h3><button class="btn g sm" data-route="hubungi" ${bindAction(
-        'click',
-        function (event) {
-          navigate('hubungi');
-        },
-      )}>${appState.language === 'id' ? 'Buka' : 'Open'}</button></div>
-      <div class="card"><span class="chip">⏱ ${appState.language === 'id' ? 'Menit Fokus' : 'Focus Minutes'}</span><h3 style="margin:10px 0 6px">${m.focus} ${appState.language === 'id' ? 'menit' : 'mins'}</h3><button class="btn g sm" data-route="fokus" ${bindAction(
-        'click',
-        function (event) {
-          navigate('fokus');
-        },
-      )}>${appState.language === 'id' ? 'Mulai' : 'Start'}</button></div>
-    </div>
-
-    <h3 style="margin:26px 0 12px">💡 ${appState.language === 'id' ? 'Tips dari Guru BK' : 'Counselor Tips'}</h3>
-    <div class="grid g3">
-      ${appState.db.content
-        .filter((c) => c.pub)
-        .map(
-          (c) =>
-            `<div class="card"><h3 style="font-size:1rem">${escapeHtml(c.t)}</h3><p class="muted" style="margin-top:6px;font-size:.9rem">${escapeHtml(c.b)}</p></div>`,
-        )
-        .join('')}
-    </div>
-  `);
 }
-export { renderStudentDashboard };
+export function renderStudentDashboard() {
+  const student = getCurrentStudent();
+  const now = new Date();
+  const today = localDate(now);
+  const tasks = sortTasks(student.tasks.filter((task) => task.date === today));
+  const weekly = weeklyTasks(student);
+  const done = weekly.filter((task) => task.done).length;
+  const percent = weeklyCompletion(student);
+  const replies = student.outbox.filter((message) => message.reply).length;
+  const alarms = activeReminderCount(
+    student,
+    today,
+    `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+  );
+  const schedule = scheduleRows(student.plan);
+  const tips = appState.db.content.filter((entry) => entry.pub);
+  const date = now.toLocaleDateString(appState.language === 'id' ? 'id-ID' : 'en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  const agenda = tasks.length
+    ? `<ul class="cp-agenda-list">${tasks
+        .slice(0, 5)
+        .map((task) => {
+          const id = `dashboard-task-${task.id}`;
+          return `<li class="cp-agenda-task ${task.done ? 'is-complete' : ''}">${checkbox({
+            id,
+            label: task.t,
+            checked: task.done,
+            onChange: () => {
+              toggleTask(task.id);
+              document.getElementById(id)?.focus({ preventScroll: true });
+            },
+          })}<div class="cp-task-meta"><time datetime="${safe(today)}${task.time ? `T${safe(task.time)}` : ''}">${safe(task.time || text('Tanpa jam', 'No time set'))}</time>${badge({ label: task.done ? text('Selesai', 'Completed') : task.imp && task.urg ? text('Penting & mendesak', 'Important & urgent') : task.imp ? text('Penting', 'Important') : task.urg ? text('Mendesak', 'Urgent') : text('Fleksibel', 'Flexible'), tone: task.done ? 'success' : task.imp || task.urg ? 'warning' : 'neutral' })}</div></li>`;
+        })
+        .join(
+          '',
+        )}</ul>${tasks.length > 5 ? `<p class="ds-muted cp-remaining">${tasks.length - 5} ${text('tugas lain tersedia di perencana.', 'more tasks in your planner.')}</p>` : ''}`
+    : emptyState({
+        title: text('Ada ruang untuk rencana baru', 'Room for a new plan'),
+        description: text(
+          'Belum ada tugas untuk hari ini. Tambahkan satu langkah kecil yang ingin kamu kerjakan.',
+          'No tasks today. Add one small step you would like to work on.',
+        ),
+        icon: 'calendar-days',
+        actions: link('rencana', 'Tambah tugas', 'Add a task', 'secondary', 'plus'),
+      });
+  return appShell(`
+    <div class="cp-dashboard-heading">${pageHeading({ title: `${text('Hai,', 'Hi,')} ${appState.user.name}`, description: text('Atur ritmemu. Mulai dari satu langkah kecil.', 'Find your rhythm. Start with one small step.') })}<time datetime="${today}">${safe(date)}</time></div>
+    <div class="cp-dashboard-grid">
+      <section class="cp-spotlight" aria-labelledby="focus-heading"><div class="cp-spotlight-copy"><p class="cp-overline">${icon('leaf')}${text('RUANG FOKUSMU', 'YOUR FOCUS SPACE')}</p><h2 id="focus-heading">${text('Satu hal dulu.\nBeri ruang untuk fokus.', 'One thing at a time.\nMake room to focus.')}</h2><p>${text('Luangkan 25 menit untuk hal yang ingin kamu selesaikan. Istirahat juga bagian dari proses.', 'Give yourself 25 minutes for what matters. Rest is part of the process, too.')}</p>${link('fokus', 'Mulai sesi fokus', 'Start a focus session', 'honey')}</div><div class="cp-spotlight-foot"><span>${icon('clock')}${student.focus} ${text('menit fokus terkumpul', 'focus minutes so far')}</span>${student.goal ? `<span>${text('Tujuan pekan ini', 'This week’s goal')}: ${safe(student.goal)}</span>` : ''}</div></section>
+      <section class="cp-agenda" aria-labelledby="agenda-heading"><div class="cp-section-top"><h2 id="agenda-heading">${text('Agenda hari ini', 'Today’s agenda')}</h2>${link('rencana', 'Buka perencana', 'Open planner')}</div>${agenda}</section>
+      <section class="cp-weekly" aria-labelledby="weekly-heading"><p class="ds-eyebrow">${text('LANGKAH KECIL, BERTUMBUH', 'SMALL STEPS, STEADY GROWTH')}</p><h2 id="weekly-heading">${text('Tujuh hari terakhir', 'The last seven days')}</h2><div class="cp-weekly-stat"><strong>${percent}<span>%</span></strong>${icon('circle-check')}</div>${progress({ label: text('Tugas terselesaikan', 'Tasks completed'), value: percent, description: `${done} ${text('dari', 'of')} ${weekly.length} ${text('tugas selesai dalam tujuh hari terakhir.', 'tasks completed in the last seven days.')}` })}<p class="cp-weekly-note">${weekly.length ? text('Setiap usaha berarti. Kamu bisa menyesuaikan rencana dengan ritmemu.', 'Every effort counts. Adjust your plan to your own pace.') : text('Belum ada tugas dalam rentang ini. Mulai kapan pun kamu siap.', 'No tasks in this period yet. Begin whenever you are ready.')}</p>${link('capaian', 'Lihat perkembangan', 'View progress')}</section>
+      <section class="cp-study-schedule" aria-labelledby="schedule-heading"><div class="cp-section-top"><h2 id="schedule-heading">${text('Pola belajar pekan ini', 'This week’s study rhythm')}</h2>${icon('calendar-days')}</div><p class="ds-muted cp-schedule-caption">${text('Blok sore & malam · Senin–Jumat', 'Afternoon & evening blocks · Monday–Friday')}</p>${
+        schedule.length
+          ? `<ul class="cp-schedule-list">${schedule
+              .slice(0, 4)
+              .map(
+                (row) =>
+                  `<li><div><strong>${safe(row.day)}</strong><span>${safe(row.period)}</span></div><span>${safe(row.activity)}</span></li>`,
+              )
+              .join(
+                '',
+              )}</ul>${schedule.length > 4 ? `<p class="ds-help">${schedule.length - 4} ${text('blok lain di perencana.', 'more blocks in the planner.')}</p>` : ''}`
+          : `<p class="cp-schedule-empty">${text('Belum ada blok belajar. Susun waktu yang terasa nyaman untukmu.', 'No study blocks yet. Set a rhythm that feels right for you.')}</p>`
+      }${link('rencana', 'Atur jadwal belajar', 'Plan study blocks')}<div class="cp-reminder-summary">${icon('clock')}<span>${alarms} ${text('pengingat aktif', 'active reminders')}</span></div><div class="cp-separate-model"><p class="ds-help">${text('Target bertanggal & jadwal tujuh hari dikelola terpisah.', 'Dated goals & seven-day schedules are managed separately.')}</p>${link('target-harian', 'Buka Target Harian', 'Open Daily Goals')}</div></section>
+      <section class="cp-support" aria-labelledby="support-heading">${sectionHeading({ title: text('Dukungan untuk perjalananmu', 'Support along the way'), description: text('Ide belajar dan teman berdiskusi, saat kamu membutuhkannya.', 'Study ideas and someone to talk to, whenever you need them.') }).replace('<h2 ', '<h2 id="support-heading" ')}<div class="cp-support-grid"><div class="cp-tips"><p class="ds-eyebrow">${text('CATATAN GURU BK', 'FROM YOUR COUNSELOR')}</p>${tips.length ? tips.map((entry) => `<article><h3>${safe(entry.t)}</h3><p>${safe(entry.b)}</p></article>`).join('') : `<p class="ds-muted">${text('Tips akan muncul setelah dipublikasikan oleh guru BK.', 'Tips will appear once your counselor publishes them.')}</p>`}</div><div class="cp-support-links"><div>${icon('book-open')}<h3>${text('Belajar dengan arah', 'Find your direction')}</h3><p class="ds-muted">${text('Temukan strategi yang sesuai dengan cara belajarmu.', 'Explore strategies that fit the way you learn.')}</p>${link('panduan', 'Jelajahi panduan', 'Explore study guides')}</div><div>${icon('mail')}<h3>${text('Tidak harus sendiri', 'You have support')}</h3><p class="ds-muted">${replies} ${text('balasan guru BK tersedia di riwayat konsultasi.', 'counselor replies in your consultation history.')}</p>${link('hubungi', 'Hubungi Guru BK', 'Contact counselor')}</div></div></div></section>
+    </div>`);
+}

@@ -8,11 +8,9 @@
 import { navigate } from '../app/navigation.js';
 import { appState, authTabs } from '../app/state.js';
 import { openModal, closeModal } from './modal.js';
-import { setLanguage, translate } from '../i18n/index.js';
-import { escapeHtml } from '../lib/dom.js';
+import { setLanguage } from '../i18n/index.js';
 import { bindAction } from '../lib/events.js';
-import { logout } from '../features/auth/auth-actions.js';
-import { manualRefresh } from '../app/actions.js';
+import { appShell } from './app-shell.js';
 /**
  * Jumlahkan hitungan siswa dari backend (c.siswa) dan daftar users yang cocok kelasnya. Pada state API saat ini users kosong, sehingga hitungan utama berasal dari server.
  */
@@ -89,126 +87,6 @@ function topbar() {
       <button type="button" class="btn sm" aria-haspopup="dialog" ${bindAction('click', openLoginChoices)}>${appState.language === 'id' ? 'Login' : 'Log in'}</button>
     </nav>
   </div></div>`;
-}
-/**
- * Kembalikan daftar [nama view, ikon, label terjemahan] untuk menu siswa; nama view harus cocok dengan pages pada router.
- */
-function studentNavigation() {
-  return [
-    ['beranda', '🏠', translate('navBeranda')],
-    ['panduan', '📖', translate('navPanduan')],
-    ['kenali', '🔍', translate('navKenali')],
-    ['rencana', '⏰', translate('navRencana')],
-    ['target-harian', '🎯', appState.language === 'id' ? 'Target Harian' : 'Daily Goals'],
-    ['fokus', '⏱', translate('navFokus')],
-    ['capaian', '🏆', translate('navCapaian')],
-    ['rangkum', '📝', translate('navRangkum')],
-    ['refleksi', '🪞', translate('navRefleksi')],
-    ['hubungi', '💬', translate('navHubungi')],
-    ['jadwal-bk', '📅', appState.language === 'id' ? 'Jadwal BK' : 'Appointments'],
-    ['privasi', '🔒', translate('navPrivasi')],
-  ];
-}
-/**
- * Kembalikan daftar menu guru, termasuk panduan yang dapat dibuka kedua peran. Daftar ini dipakai sidebar dan tabbar.
- */
-function teacherNavigation() {
-  return [
-    ['g-dasbor', '📊', translate('gDasbor')],
-    ['panduan', '📖', translate('navPanduan')],
-    ['g-kelas', '🏫', translate('gKelas')],
-    ['g-masuk', '📥', translate('gMasuk')],
-    ['g-jadwal', '📅', translate('gJadwal')],
-    ['g-pengingat', '🔔', appState.language === 'id' ? 'Pengingat Manual' : 'Manual Reminders'],
-    ['g-refl', '🪞', translate('gRefl')],
-    ['g-tl', '📌', translate('gTL')],
-    ['g-konten', '✏️', translate('gKonten')],
-    ['g-pertanyaan', '❔', appState.language === 'id' ? 'Kelola Pertanyaan' : 'Questions'],
-    ['g-kebutuhan', '📈', appState.language === 'id' ? 'Rekap Kelas' : 'Class Summary'],
-    ['g-rekap', '📋', appState.language === 'id' ? 'Angket Proposal' : 'Proposal Survey'],
-    ['g-akun', '⚙️', translate('gAkun')],
-  ];
-}
-/**
- * Bungkus HTML body fitur dengan menu sesuai role, tombol keluar, dan tombol refresh pada halaman tertentu. Hanya dipanggil setelah user login tersedia.
- */
-function adminNavigation() {
-  return [
-    ['a-ringkasan', '📊', appState.language === 'id' ? 'Ringkasan' : 'Overview'],
-    ['a-siswa', '🎒', appState.language === 'id' ? 'Data Siswa' : 'Students'],
-    ['a-sekolah', '🏫', appState.language === 'id' ? 'Sekolah Mitra' : 'Schools'],
-    ['a-materi', '📚', appState.language === 'id' ? 'Kelola Materi' : 'Learning Materials'],
-    ['a-pengguna', '👥', appState.language === 'id' ? 'Pengguna' : 'Users'],
-    ['a-laporan', '📋', appState.language === 'id' ? 'Laporan Layanan' : 'Reports'],
-    ['a-audit', '🗂', appState.language === 'id' ? 'Audit Log' : 'Audit Log'],
-    ['a-panduan', '📖', appState.language === 'id' ? 'Panduan & Uji' : 'Guide & Checks'],
-  ];
-}
-function appShell(body) {
-  const nav =
-    appState.user.role === 'admin'
-      ? adminNavigation()
-      : appState.user.role === 'guru'
-        ? teacherNavigation()
-        : studentNavigation();
-  const newMsg = appState.db.inbox.filter((m) => m.status === 'Baru').length;
-  return `<div class="app">
-    <aside class="side">
-      <div class="row" style="justify-content:space-between;margin:0 6px 12px">
-        <div class="logo" style="margin:0" data-route="${nav[0][0]}" ${bindAction(
-          'click',
-          function (event) {
-            navigate(`${nav[0][0]}`);
-          },
-        )}><i>⏱</i>Time to Study</div>
-      </div>
-      <div class="row" style="justify-content:space-between;margin:0 6px 12px">
-        <span class="chip ${appState.user.role === 'siswa' ? 't' : ''}">${appState.user.role === 'admin' ? 'Admin Pusat' : appState.user.role === 'guru' ? translate('guruBadge') : (appState.language === 'id' ? 'Kelas ' : 'Class ') + escapeHtml(appState.user.cls)}</span>
-        ${languageToggle()}
-      </div>
-      ${nav
-        .map(
-          (n) =>
-            `<button class="nv ${appState.view === n[0] ? 'on' : ''}" data-route="${n[0]}" ${bindAction(
-              'click',
-              function (event) {
-                navigate(`${n[0]}`);
-              },
-            )}><span>${n[1]}</span>${n[2]}${n[0] === 'g-masuk' && newMsg ? `<span class="b">${newMsg}</span>` : ''}</button>`,
-        )
-        .join('')}
-      <div style="flex:1"></div>
-      <button class="nv" ${bindAction('click', function (event) {
-        logout();
-      })}><span>🚪</span>${translate('navKeluar')}</button>
-    </aside>
-    <main class="main fade">${
-      ['hubungi', 'g-masuk', 'g-refl', 'g-dasbor'].includes(appState.view)
-        ? `<div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn g sm" ${bindAction(
-            'click',
-            function (event) {
-              manualRefresh();
-            },
-          )}>${appState.language === 'id' ? 'Perbarui data' : 'Refresh data'}</button></div>`
-        : ''
-    }${body}</main>
-  </div>
-  <nav class="tabbar">
-    ${nav
-      .map(
-        (n) =>
-          `<button class="${appState.view === n[0] ? 'on' : ''}" data-route="${n[0]}" ${bindAction(
-            'click',
-            function (event) {
-              navigate(`${n[0]}`);
-            },
-          )}><span>${n[1]}</span>${n[2].split(' ')[0]}</button>`,
-      )
-      .join('')}
-    <button ${bindAction('click', function (event) {
-      logout();
-    })}><span>🚪</span>${translate('navKeluar').split(' ')[0]}</button>
-  </nav>`;
 }
 /**
  * Susun judul ti, subjudul su, dan HTML aksi opsional x. Pemanggil bertanggung jawab meloloskan teks pengguna sebelum membuat markup ini.

@@ -250,4 +250,4 @@ function toggleTask(id) {
   renderApp();
   if (tk.done) toast('Mantap! 🎉');
 }
-export { renderPlannerPage };
+export { renderPlannerPage, toggleTask };

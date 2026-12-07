@@ -6,6 +6,10 @@
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
 import './styles/index.css';
+import './styles/ui-fonts.css';
+import './styles/ui.css';
+import './styles/application-shell.css';
+import './styles/student-dashboard.css';
 import { bootstrap } from './app/bootstrap.js';
 import { initializeNavigation } from './app/navigation.js';
 import { renderCurrentPage } from './app/router.js';

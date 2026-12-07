@@ -1,0 +1,108 @@
+/* Calm Productivity foundations. No legacy aliases: Phase 02 is opt-in via .ds-root.
+   Breakpoint custom properties document the contract; media queries use their literal equivalents. */
+:root {
+  --ds-canvas: #f7f7f2;
+  --ds-surface: #ffffff;
+  --ds-primary: #284e40;
+  --ds-primary-hover: #203f34;
+  --ds-primary-active: #183128;
+  --ds-on-primary: #ffffff;
+  --ds-sage: #dce7d5;
+  --ds-honey: #f4db8b;
+  --ds-text: #202923;
+  --ds-muted: #68746b;
+  --ds-border: #e3e7de;
+  --ds-input-border: #7c887e;
+  --ds-focus: #284e40;
+  --ds-focus-gap: #ffffff;
+  --ds-selected: #dce7d5;
+  --ds-on-selected: #203f34;
+  --ds-hover: #eef2e9;
+  --ds-active: #e3eadc;
+  --ds-disabled: #e9ece5;
+  --ds-on-disabled: #59645c;
+  --ds-success: #38634a;
+  --ds-success-surface: #eaf2e8;
+  --ds-warning: #73530b;
+  --ds-warning-surface: #fbf1d1;
+  --ds-danger: #b42318;
+  --ds-danger-hover: #8e1c13;
+  --ds-danger-surface: #fceeea;
+  --ds-info: #315968;
+  --ds-info-surface: #eaf1f3;
+  --ds-overlay: rgb(24 40 31 / 48%);
+  --ds-skeleton: #e3e7de;
+  --ds-shadow-color: rgb(32 41 35 / 7%);
+
+  --ds-font-heading: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ds-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ds-text-display: clamp(2.5rem, 4.4vw, 3.5rem);
+  --ds-text-heading: clamp(1.5rem, 2.5vw, 2rem);
+  --ds-text-subheading: 1.25rem;
+  --ds-text-body: 1rem;
+  --ds-text-small: 0.875rem;
+  --ds-text-label: 0.875rem;
+  --ds-text-caption: 0.8125rem;
+  --ds-text-stat: clamp(2rem, 4vw, 2.5rem);
+  --ds-leading-heading: 1.2;
+  --ds-leading-body: 1.65;
+  --ds-leading-label: 1.45;
+  --ds-weight-normal: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+  --ds-tracking-heading: -0.04em;
+  --ds-tracking-eyebrow: 0.12em;
+
+  --ds-space-0: 0px;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-space-20: 80px;
+  --ds-radius-sm: 8px;
+  --ds-radius-control: 12px;
+  --ds-radius-card: 16px;
+  --ds-radius-round: 50%;
+  --ds-border-width: 1px;
+  --ds-border-strong: 2px;
+  --ds-focus-width: 3px;
+  --ds-shadow-none: none;
+  --ds-shadow-sm: 0 2px 8px var(--ds-shadow-color);
+  --ds-shadow-overlay: 0 16px 48px var(--ds-shadow-color);
+  --ds-control-height: 44px;
+  --ds-icon-size: 20px;
+  --ds-icon-stroke: 1.75;
+  --ds-container: 1200px;
+  --ds-reading-width: 680px;
+  --ds-sidebar-width: 248px;
+  --ds-breakpoint-mobile: 480px;
+  --ds-breakpoint-tablet: 768px;
+  --ds-breakpoint-desktop: 1024px;
+  --ds-z-base: 0;
+  --ds-z-sticky: 10;
+  --ds-z-dropdown: 20;
+  --ds-z-tooltip: 30;
+  --ds-z-notification: 40;
+  --ds-z-dialog: 50;
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 180ms;
+  --ds-duration-slow: 280ms;
+  --ds-duration-spin: 1000ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ds-transition: var(--ds-duration-normal) var(--ds-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+    --ds-duration-slow: 0ms;
+  }
+}

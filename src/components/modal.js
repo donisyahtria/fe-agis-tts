@@ -7,11 +7,13 @@
  */
 import { query } from '../lib/dom.js';
 import { mountEvents } from '../lib/events.js';
+import { closeActiveDialog } from './ui/interactions.js';
 let returnFocus = null;
 /**
  * Buat overlay di document.body, isi kartu dengan HTML h, lalu mountEvents untuk aksi di dalamnya. Klik latar overlay menutup dialog.
  */
 function openModal(h) {
+  closeActiveDialog();
   closeModal();
   returnFocus = document.activeElement;
   const m = document.createElement('div');

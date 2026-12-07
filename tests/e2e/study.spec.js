@@ -53,7 +53,7 @@ test('siswa merencanakan belajar dan berkonsultasi dengan guru dari sesi berbeda
   await student.locator('#pw2').fill('student123');
   await student.locator('#ag').check();
   await student.getByRole('button', { name: 'Daftar & Mulai Belajar' }).click();
-  await expect(student.locator('h2').first()).toContainText('Siswa Uji');
+  await expect(student.getByRole('heading', { level: 1 })).toContainText('Siswa Uji');
   await student.getByRole('button', { name: 'Perencana & Alarm', exact: false }).first().click();
   await student.locator('#goal').fill('Belajar sedikit setiap hari');
   await student.locator('#nt').click();

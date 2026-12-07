@@ -53,6 +53,7 @@ import { renderTipsPage } from '../features/tips/tips.js';
 import { query } from '../lib/dom.js';
 import { mountEvents, resetBindings } from '../lib/events.js';
 import { renderHomePage } from '../pages/home.js';
+import { mountAppShell } from '../components/app-shell.js';
 import { mountFeedback } from '../components/feedback.js';
 import { renderWorkFooter } from '../components/work-footer.js';
 import { renderAboutWork, renderWorkTerms } from '../pages/work-info.js';
@@ -107,6 +108,7 @@ function renderCurrentPage() {
   resetBindings();
   query('#root').innerHTML = pages[appState.view]() + renderWorkFooter();
   mountEvents(query('#root'));
+  mountAppShell(query('#root'));
   mountFeedback();
 }
 export { renderCurrentPage };
