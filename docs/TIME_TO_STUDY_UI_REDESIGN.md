@@ -1,14 +1,22 @@
 # Time to Study — UI/UX Redesign Brief
 
 ## 1. Objective
-Redesign the entire existing application using **Calm Productivity**: minimal, warm, natural, focused, mature yet friendly for high-school students. This is a visual and interaction redesign of the existing working application, not a new application. The current repository is the source of truth for features, routes, data and behavior. Preserve all working features and user data; do not blindly copy the old HTML prototype.
+Time to Study is an academic prototype of digital Bimbingan dan Konseling (BK) media for effective study strategies for high-school students (SMA). Its development serves an academic assignment; it is not intended as a commercial EdTech product.
+
+Redesign the entire existing application using **Calm Productivity**: minimal, warm, natural, focused, mature yet friendly for high-school students. This is the approved final visual identity. Complete every existing page while preserving all working features and user data.
+
+Use the [original academic proposal](<references/New_Revisi_Proposal_ASYURA NUR AGISHA_UTS_PTBK.pdf>) and [original HTML](references/time-to-study.html) as references for academic alignment and original intent. The current repository defines actual features, routes, data and behavior to preserve. Do not blindly copy the prototype or silently remove existing functionality because it differs from a reference. Record proposal/implementation differences in the existing [requirements mapping](status-kebutuhan.md), using its links to historical audits and open decisions.
 
 ## 2. Non-negotiable constraints
-- Inspect the repository, existing instructions (including AGENTS.md), architecture, routes, components, styles, dependencies and tests before editing.
+- Use the completed audit and existing instructions (including AGENTS.md); inspect affected architecture, routes, components, styles, dependencies and tests before relevant edits. Do not repeat the full audit without a new technical need.
 - Keep the current framework, build tooling, API contracts, auth/roles, database/schema, storage keys, permissions, business logic, validations and existing functionality. No migration, destructive reset, new backend or feature removal. Do not weaken privacy or role restrictions.
 - UX changes (navigation grouping, responsive layout, labels, modal presentation) are allowed if existing actions and destinations remain reachable. Preserve existing supported languages; do not silently remove functionality. Do not add fake stats or simulated features to production UI.
 - Reuse existing UI libraries where appropriate; avoid unnecessary dependencies. Any dependency addition or logic change outside the UI scope must be identified and justified separately before implementation.
 - Prefer shared theme tokens and reusable components over page-level overrides. Keep changes incremental and reviewable. Do not overwrite existing user changes or commit automatically unless asked.
+- Restrict implementation changes to `frontend/`. Preserve consent, both planning models, timer behavior, drafts and data revisions. Do not rebuild the backend or replace the framework.
+- Do not add features outside proposal needs without owner approval, remove existing features unilaterally, or undertake major refactoring without a clear technical need. A proposal gap is a documented difference, not automatic authorization to implement it during redesign.
+- Prioritize usability, stability, accessibility, data security and academic alignment. Avoid overengineering and repeated visual refinement without a concrete unresolved issue.
+- Follow the [release policy](UI_REDESIGN_RELEASE_POLICY.md) and [rollback runbook](UI_REDESIGN_ROLLBACK.md). Keep `main` as existing production and preserve `backup/ui-live-v1`; all redesign stays on `redesign/calm-productivity`. No checkout, commit, push or merge to `main`, backup deletion, force push or history rewrite. Do not change production deployment configuration. Use a [separate preview environment](UI_REDESIGN_PREVIEW_DEPLOYMENT.md); production release requires explicit owner approval after the entire redesign is approved. Visual approval is not production release approval.
 
 ## 3. Visual identity — Calm Productivity
 Visual references: calm editorial productivity tools, natural muted colors, clean education interfaces; inspired by the clarity of Notion and the warmth of Headspace, without copying their branding. Avoid playful rainbow palettes, strong gradients, glassmorphism, oversized shadows, excessive pills, and emoji-driven navigation.
@@ -61,7 +69,11 @@ Teacher navigation: Dashboard; Kelola Kelas; Kotak Masuk; Jadwal Konseling; Refl
 - Global: unify buttons, inputs, tabs, cards, badges, dialogs, toasts, empty/error/loading states, responsive tables, focus and keyboard navigation. Respect actual application functionality; do not add controls that do nothing.
 
 ## 6. Execution order
-1. Audit repo, list existing routes and features for each role, existing dependencies, baseline build/test results, potential risks, and map them to redesigned views. Save a short implementation plan. Start with read-only audit if asked.
+The numbered steps below describe working practices, not phase identifiers. The canonical [implementation roadmap](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi) preserves all phases separately: **Phase 07.1 — Student Workspace UX Refinement; Phase 08 — Teacher & Admin Workspace; Phase 09 — UI Components & Interaction; Phase 10 — Responsive & Accessibility; Phase 11 — Quality Assurance; Phase 12 — Final Release & Academic Handover**. Do not merge or delete these phases.
+
+Status as of 8 December 2026: Phase 07.1 technical verification has been accepted; final visual approval remains pending. The current scope alignment updates documentation only. Do not repeat completed tests without a technical reason or start Phase 08. No source changes, commit, push, merge or deployment are authorized by this documentation task.
+
+1. Use the completed Phase 01 audit, route/feature inventory, baseline results, risk mapping and implementation plan. Update affected findings when evidence changes; do not repeat the full discovery for this scope alignment.
 2. Build shared theme/tokens, UI primitives and responsive app shell. Apply to representative student dashboard; verify before propagating.
 3. Redesign landing and auth, then all student pages, then all teacher/admin pages, then dialogs/notifications/empty states. Maintain feature parity per page.
 4. Run existing lint/build/tests at meaningful checkpoints. If browser testing is available, inspect desktop (1440px), tablet (768px), and mobile (390px) screenshots and interactions; fix overflow, focus, contrast and visual inconsistencies. Test both roles, all existing routes, key forms, timer, scheduling, privacy, messages and language switching where supported. Do not claim tests that were not run.
@@ -73,5 +85,6 @@ Teacher navigation: Dashboard; Kelola Kelas; Kotak Masuk; Jadwal Konseling; Refl
 - All existing features, routes, authentication, permissions and data remain intact.
 - No new nonfunctional buttons, fake progress data, horizontal overflow or unreadable text.
 - Existing build and tests pass, or pre-existing/environmental blockers are explicitly identified.
+- Keep four evidence categories separate: technical testing, BK subject-matter expert validation, media expert validation, and academic user testing. Automated checks and screenshots do not establish academic validity or learning effectiveness. Use the existing [academic evaluation package](pengujian/README.md); never invent evaluator scores, participant responses, approval or results for activities that have not taken place.
 
 Treat this brief as visual direction rather than a mandate to invent functionality. If any proposed UI does not match the current repo, adapt the visual concept to actual supported behavior and document the difference.

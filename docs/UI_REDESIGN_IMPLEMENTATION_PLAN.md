@@ -1,17 +1,22 @@
 # Rencana Implementasi UI/UX — Calm Productivity
 
-Tanggal: 7 Desember 2026. Status: **usulan untuk review; implementasi source belum dimulai**.
+Rencana awal: 7 Desember 2026. Penyelarasan scope dan roadmap: **8 Desember 2026**. Status: **verifikasi teknis Phase 07.1 diterima; menunggu final visual approval pemilik. Phase 08 belum dimulai**.
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit dan inventaris 38 view](UI_REDESIGN_AUDIT.md), [checklist dan acceptance criteria](UI_REDESIGN_CHECKLIST.md).
 
 ## 1. Sasaran dan aturan kerja
 
-Menghasilkan pengalaman yang modern, tenang, natural, dan profesional untuk siswa SMA, guru BK, dan admin pusat melalui pembaruan komposisi halaman, navigasi, hierarki, formulir, dan seluruh state UI. Semua fitur existing harus tetap dapat dipakai dengan data aktual.
+Time to Study merupakan **prototipe media digital Bimbingan dan Konseling untuk strategi belajar efektif bagi peserta didik SMA dalam lingkup tugas akademik**, bukan produk EdTech komersial. Redesign seluruh halaman existing mempertahankan **Calm Productivity sebagai identitas visual final**, dengan pengalaman yang tenang, natural, dan profesional untuk siswa, guru BK, dan admin pusat. Semua fitur dan fungsi existing harus tetap dapat dipakai dengan data aktual.
+
+Acuan kesesuaian akademik adalah [proposal asli](<references/New_Revisi_Proposal_ASYURA NUR AGISHA_UTS_PTBK.pdf>) dan [HTML original](references/time-to-study.html). Inventaris aplikasi aktual menentukan fitur yang harus dipertahankan; acuan akademik tidak menjadi alasan menghapus fitur secara sepihak. [Status 54 kebutuhan](status-kebutuhan.md) tetap menjadi register perbedaan proposal dan implementasi, dengan tautan ke audit historis dan keputusan terbuka. Jika perubahan berikutnya menyentuh suatu kebutuhan, catat ID/sumber proposal, perilaku aktual, selisih, alasan/keputusan pemilik, bukti dan status tindak lanjut di register tersebut; jangan membuat audit atau register paralel.
 
 Aturan yang berlaku pada setiap paket:
 
-- Seluruh perubahan hanya di repository `frontend/`, tetap di branch `redesign/calm-productivity`. Jangan merge main, commit otomatis, deploy, mengganti framework, atau menjalankan formatter seluruh repo.
-- Backend, database/schema, endpoint/payload, autentikasi/guard, storage key, validasi/domain, revision, hak sekolah/pemilik, dan algoritme fitur tetap.
+- Seluruh perubahan hanya di repository `frontend/`, tetap di branch `redesign/calm-productivity`. Pertahankan `main` sebagai production existing dan `backup/ui-live-v1` sebagai cadangan original. Jangan checkout, commit, push atau merge ke `main`, menghapus backup, force push atau rewrite history.
+- Pertahankan [release policy](UI_REDESIGN_RELEASE_POLICY.md), [preview deployment terpisah](UI_REDESIGN_PREVIEW_DEPLOYMENT.md), dan [rollback runbook](UI_REDESIGN_ROLLBACK.md). Jangan mengubah konfigurasi deployment production. Visual approval bukan persetujuan production release; release memerlukan persetujuan eksplisit pemilik setelah seluruh hasil redesign disetujui.
+- Backend, database/schema, API contract (endpoint/metode/payload), autentikasi/guard, permission, consent, storage key, validasi/domain, revision, hak sekolah/pemilik, algoritme fitur, timer, draft dan kedua model perencanaan tetap dipertahankan. Jangan membangun ulang backend atau mengganti framework.
+- Jangan menambah fitur di luar kebutuhan proposal tanpa persetujuan, menghapus fitur existing secara sepihak, atau melakukan refactoring besar tanpa kebutuhan teknis yang jelas. Selisih proposal tidak otomatis menjadi pekerjaan fitur baru dalam redesign. Prioritaskan usability, stabilitas, aksesibilitas, keamanan data dan kesesuaian akademik; hindari overengineering serta refinement visual berulang tanpa temuan konkret.
+- Penyelarasan scope saat ini hanya memperbarui dokumentasi: tanpa perubahan source, audit menyeluruh ulang, pengujian ulang, Phase 08, commit, push, merge atau deployment.
 - `dev/preview-api.js` dan intersepsi API hanya untuk tes/preview development existing. Entry produksi tetap menggunakan layanan aktual; tidak ada fallback data sintetis saat error.
 - Perubahan label/tata letak/semantik markup boleh; callback aksi existing tetap digunakan. Perbaikan state UI draft/fokus dibatasi presentasi dan dicatat secara eksplisit. Masalah domain di luar UI dibuat catatan terpisah.
 - Tidak menambah dependency secara default. Bila kemudian diperlukan, dokumentasikan kebutuhan, alternatif, dampak bundle/lisensi, dan scope sebelum implementasi dependency itu.
@@ -45,7 +50,7 @@ Tidak perlu layer framework, global state manager, atau router baru. Komponen te
 | Konten/aset   | `public/`, `features/guides/*`, opsional `scripts/build-docs.mjs`                                | Utamakan reuse SVG/PDF existing; jika visual materi diubah, generator dan output terkait harus konsisten, isi/path/kredit tetap |
 | Pengujian     | `tests/frontend/`, `tests/e2e/` jika locator perlu beradaptasi                                   | Uji perilaku bermakna, jangan sekadar menyamakan snapshot dengan implementasi                                                   |
 
-`services/api.js`, `sync.js`, mekanisme cache resource, `app/access.js`, auth-actions, `lib/study.js`, `lib/planning.js`, serta timer/reminder logic adalah area kontrak yang tidak direfactor dalam pekerjaan visual. File renderer yang mencampur markup dan handler boleh berubah pada bagian presentasi; review diff harus memastikan blok perilaku tetap.
+`services/api.js`, `sync.js`, mekanisme cache resource, `app/access.js`, auth-actions, `lib/study.js`, `lib/planning.js`, serta timer/reminder logic adalah area sensitif yang tidak direfactor hanya untuk kebutuhan visual. Pengerasan invalidasi akses/cache frontend yang diperlukan pada Phase 07.1 sudah diverifikasi dan dicatat dalam [laporan fase](UI_REDESIGN_PHASE_07_1.md#verifikasi-tambahan-sebelum-final-approval-akses-dan-cache); kontrak API, autentikasi dan permission existing tetap. File renderer yang mencampur markup dan handler boleh berubah pada bagian presentasi; review diff harus memastikan blok perilaku tetap.
 
 ### 2.2 Rancangan token dan tipografi
 
@@ -128,24 +133,31 @@ Ketentuan interaksi:
 - Safe-area bawah dan padding konten/footer dihitung dari tinggi nav; kontrol terakhir tidak tertutup. Dialog Menu menggunakan lifecycle fokus yang sama dengan modal, tanpa modal bertumpuk.
 - Gunakan breakpoint yang dibuktikan oleh konten pada 1440/768/390; angka 860 existing dapat dievaluasi tanpa menghilangkan akses pada ukuran transisi.
 
-## 4. Paket implementasi berurutan
+## 4. Roadmap phase resmi
 
-Setiap paket menghasilkan diff kecil yang bisa direview. Jangan menganggap dokumen ini sebagai izin mulai source pada Tahap 1.
+Roadmap berikut menggantikan penamaan paket kerja awal P0–P9, bukan menggabungkan atau menghapus phase. Rincian arsitektur dan spesifikasi halaman di dokumen ini tetap berlaku sepanjang sesuai scope yang disetujui. Setiap phase menghasilkan diff dan bukti yang dapat direview; daftar rencana bukan izin eksekusi atau production release.
 
-| Paket                                          | Ketergantungan    | Deliverable konkret                                                                                                                          | File/area utama                                                                                      | Gate selesai                                                                                                                         |
-| ---------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| P0 — Discovery                                 | Tidak ada         | Audit, inventaris 38 view, baseline, risiko, rencana/checklist                                                                               | Tiga dokumen ini                                                                                     | Selesai pada tahap ini; tunggu review arah berikutnya                                                                                |
-| P1 — Fondasi visual                            | Review P0         | Tokens, font/fallback, ikon outline lokal, Button/Field/Status/Panel, kontrak form/dialog                                                    | `styles/*`, `components/resource-ui.js`, opsional icons, `index.html` hanya font/metadata presentasi | Build/unit; contoh kontrol keyboard, contrast, disabled/loading/error; halaman legacy masih berfungsi                                |
-| P2 — Shell + pilot siswa                       | P1                | Sidebar grouped, header, bottom nav/Menu tiga role, subnav Rencana/Perkembangan; dashboard siswa dengan next action dan agenda aktual        | `components/navigation*`, `layout.css`, `responsive.css`, dashboard siswa                            | Semua view tetap bisa dicapai per role, ID/EN mobile tersedia, timer/Menu benar; review visual pilot 1440/768/390 sebelum penyebaran |
-| P3 — Landing & auth & informasi                | Pilot P2 diterima | Hero editorial, manfaat/alur/panduan/etika; auth layouts tiga role, daftar siswa, bantuan, halaman kontribusi/terms/footer                   | `pages/*`, auth renderer saja, `work-footer.js`, landing/auth/work-info CSS                          | Login picker/URL admin/history/daftar validasi dan atribusi lulus, semua konten tetap; no auth contract diff                         |
-| P4 — Panduan & perencanaan siswa               | P3                | Library 9 topik/dialog baca; Rencana & Alarm, Target/Evaluasi Harian, jadwal mobile/desktop, add/edit dialogs                                | `features/guides/*`, `planner/*`, `learning/*`, CSS terkait                                          | Materi ID/EN/PDF/TXT/lampiran; dua model jadwal tidak tercampur; CRUD/revision/fallback diuji fixture                                |
-| P5 — Fokus & catatan siswa                     | P4                | Focus layout tenang, angka tabular/kontras; checklist; notes list/form/share; alarm presentation                                             | `focus/*` bagian markup, `notes/*`, modal/feature CSS, reminder markup bila perlu                    | Start/pause/reset/mode/selesai dan ID DOM tetap; create/delete/share notes tetap; tidak menambah fitur edit palsu                    |
-| P6 — Perkembangan, pendampingan, privasi siswa | P5                | Kenali/Capaian/Refleksi, questionnaire legacy/V2; komposer/riwayat, janji, pengingat pribadi, privasi                                        | habits/progress/reflections/questions/consultations/appointments/privacy renderer                    | Periode/cumulative/75% tetap; izin terpisah; error/draft/retry; janji/status/cakupan hapus tetap                                     |
-| P7 — Guru BK                                   | P6                | Dashboard action-first, kelas, inbox master/detail, jadwal/manual reminders, shared/follow-up, tips/questions, kedua rekap, akun             | Semua renderer `g-*` pada inventaris audit; komponen yang sudah sama digunakan kembali               | Seluruh 13 tujuan guru dan aksi existing; proposal vs aktual jelas; sourceKey/read-only sekolah/izin tetap                           |
-| P8 — Admin pusat                               | P7                | Delapan halaman admin, filter/table/list/pagination, editor akun/sekolah/materi, laporan/chart/audit/checklist                               | `features/admin/*`, management CSS                                                                   | Scope sekolah/topik dan revisi, self-protection, null KPI, XLSX valid, metadata privat tidak muncul; delayed filters terverifikasi   |
-| P9 — Konsolidasi & validasi                    | P3–P8             | Dialog/notice/empty/error/loading global; hilangkan visual lama/alias tak dipakai; regresi semua route/state/bahasa/viewport; laporan parity | Semua presentasi yang belum konsisten, pengujian relevan, docs hasil                                 | Checklist lengkap dengan bukti; temuan fungsi/tampilan diselesaikan atau gap dinyatakan jujur; tanpa merge/deploy                    |
+### 4.1 Jejak phase awal
 
-UI primitives/dialog diperiksa sejak P1 dan dipakai setiap paket; P9 memastikan tidak ada renderer legacy atau state tersembunyi tertinggal. Halaman bersama seperti Panduan, questionnaire dan jadwal otomatis berdampak ke dua role dan harus diperiksa pada keduanya saat paketnya berjalan.
+- **Phase 01 — Audit & Discovery:** [audit/inventaris](UI_REDESIGN_AUDIT.md), rencana dan checklist ini menjadi baseline historis; tidak diaudit ulang dalam penyelarasan scope.
+- **Phase 02 — Calm Productivity Design System:** [design system](UI_DESIGN_SYSTEM.md) menjadi fondasi identitas visual yang disetujui.
+- **Phase 03 — Application Shell** dan **Phase 04 — Student Dashboard:** masing-masing tetap phase tersendiri, dengan bukti pada [laporan bersama Phase 03 & 04](UI_REDESIGN_PHASE_03_04.md).
+- **Phase 05 — Visual Refinement & Design Approval:** bukti pada [laporan Phase 05](UI_REDESIGN_PHASE_05.md).
+- **Phase 06 — Public Pages & Authentication Redesign:** bukti pada [laporan Phase 06](UI_REDESIGN_PHASE_06.md), dengan mekanisme autentikasi existing dipertahankan.
+- **Phase 07 — Student Workspace Redesign:** bukti pada [laporan Phase 07](UI_REDESIGN_PHASE_07.md); refinement yang diminta ditangani di Phase 07.1.
+
+### 4.2 Phase saat ini sampai penyerahan akhir
+
+| Phase (tetap terpisah) | Cakupan dan deliverable | Gate / status |
+| --- | --- | --- |
+| **Phase 07.1 — Student Workspace UX Refinement** | Refinement sebelas workspace siswa sesuai hasil review, termasuk draft, state data dan perlindungan akses/cache frontend; [laporan dan screenshot existing](UI_REDESIGN_PHASE_07_1.md) menjadi bukti. | **Verifikasi teknis diterima; final visual approval masih menunggu.** Tidak mengulang pengujian tanpa alasan teknis. Pekerjaan berhenti di sini. |
+| **Phase 08 — Teacher & Admin Workspace** | Redesign seluruh 13 tujuan guru BK dan delapan halaman admin existing: dashboard, kelas, inbox/detail/balasan, jadwal dan pengingat manual, shared/follow-up, tips/questions, kedua rekap, akun; sekolah, materi, laporan, audit dan checklist admin. Gunakan shared components existing. | **Belum dimulai.** Memerlukan persetujuan melanjutkan setelah final visual approval 07.1. Semua CRUD/unduhan existing, scope sekolah/topik, sourceKey/read-only, consent, revision, self-protection, null KPI dan metadata privat tetap; review visual serta regresi relevan per role. |
+| **Phase 09 — UI Components & Interaction** | Konsolidasi penggunaan buttons, fields, tables/lists, tabs, dialogs, notices dan loading/empty/error/unavailable/success di halaman existing. Selesaikan inkonsistensi interaksi, validasi kontekstual, focus restoration dan keyboard tanpa membangun library/arsitektur baru. | Setelah review Phase 08; seluruh aksi dan destination tetap, dialog/fokus/draft/busy/error diperiksa dengan test relevan. Tidak digabung dengan Phase 10 atau 11. |
+| **Phase 10 — Responsive & Accessibility** | Pemeriksaan dan perbaikan lintas halaman/peran pada desktop, tablet dan mobile: reflow, teks panjang/ID–EN/zoom, safe area, bottom nav, scroll, touch target, kontras, semantik, keyboard, pembaca layar dan reduced motion. Gunakan bukti viewport dan perangkat yang benar-benar diuji. | Setelah review Phase 09; laporkan ukuran/perangkat/metode aktual, temuan dan gap aksesibilitas. Tidak mengklaim uji perangkat fisik/pembaca layar dari emulasi viewport saja. |
+| **Phase 11 — Quality Assurance** | Regresi menyeluruh seluruh route/fitur/role dan state data sesuai checklist; unit/browser/exporter yang relevan, production build dan local release check; verifikasi parity serta penutupan temuan. Integrasi server hanya pada lingkungan terisolasi yang diotorisasi. | Setelah review Phase 10; hasil aktual, bukti, risiko dan blocker tercatat. Jangan melemahkan assertion. Pengujian teknis tidak menggantikan validasi ahli atau uji pengguna akademik. |
+| **Phase 12 — Final Release & Academic Handover** | Kandidat final untuk review pemilik, preview terpisah, release notes, panduan penggunaan, source/atribusi dan paket penyerahan existing; register perbedaan proposal–implementasi, hasil teknis, status/bukti evaluasi akademik, keterbatasan, serta rollback runbook yang siap sebelum release. | Setelah QA dan review seluruh hasil redesign. Ikuti release policy: **visual approval bukan production release approval**; deployment production hanya atas persetujuan eksplisit pemilik. Evaluasi akademik yang belum dilakukan tetap dilaporkan belum dilakukan. |
+
+Phase 08–12 tetap merupakan rencana mendatang. Responsivitas, aksesibilitas dan regression check tetap diperhatikan pada setiap perubahan relevan; pemeriksaan awal tersebut tidak menghapus phase khusus 09, 10 atau 11. Halaman bersama seperti Panduan, questionnaire dan jadwal harus diperiksa pada semua role yang terdampak, tanpa redesign ulang halaman yang sudah disetujui kecuali ada temuan konkret.
 
 ## 5. Spesifikasi per keluarga halaman
 
@@ -168,8 +180,8 @@ UI primitives/dialog diperiksa sejak P1 dan dipakai setiap paket; P9 memastikan 
 
 1. Periksa diff sebelum menjalankan: hanya `frontend/`, perubahan UI yang relevan, tidak ada handler/payload/role/storage key berubah.
 2. Jalankan `npm.cmd test` dan `npm.cmd run build` pada checkpoint yang mengubah komponen bersama atau keluarga fitur selesai. Jangan menjalankan ulang tanpa perubahan/alasan baru.
-3. Jalankan suite browser frontend pada P2/pilot dan paket fitur yang bermakna. Untuk perubahan satu area, gunakan subset test relevan; suite penuh pada P9. Tambahkan pengujian perilaku hanya untuk gap penting: Menu/semua tujuan, draft jaringan lambat, fokus dialog, timer, dan izin.
-4. Simpan screenshot desktop 1440, tablet 768, mobile 390 pada `test-results/redesign-<paket>/`; sertakan role, view, bahasa, data source, dan state. Screenshot review font final perlu memakai font berhasil dimuat serta satu pemeriksaan fallback.
+3. Jalankan suite browser frontend pada checkpoint fitur yang bermakna. Untuk perubahan satu area, gunakan subset test relevan; suite penuh menjadi bagian Phase 11. Tambahkan pengujian perilaku hanya untuk gap penting: Menu/semua tujuan, draft jaringan lambat, fokus dialog, timer, dan izin. Hasil teknis Phase 07.1 yang diterima tetap menjadi bukti; jangan mengulangnya tanpa perubahan, regresi atau alasan teknis baru.
+4. Simpan screenshot desktop 1440, tablet 768, mobile 390 sesuai direktori bukti masing-masing phase; sertakan role, view, bahasa, data source, dan state. Bukti yang sudah ada tetap dipertahankan. Screenshot review font final perlu memakai font berhasil dimuat serta satu pemeriksaan fallback.
 5. Catat acceptance pass/fail/blocked, command/exit/count, screenshot/path, dan batas bukti; jangan menandai server integration lulus dari fixture.
 
 ### 6.2 Strategi backend nyata dalam batas pengguna
@@ -187,21 +199,34 @@ Validasi tahap ini dan implementasi frontend dapat memakai fixture pengujian exi
 - Daftar fitur yang tetap tersedia, serta bukti nyata bila pengujian integrasi diizinkan.
 - Temuan usability siswa/guru bila sudah dilakukan; tidak mengisi hasil manusia dengan asumsi.
 
+### 6.4 Pemisahan bukti teknis dan evaluasi akademik
+
+Gunakan [paket pengujian dan penilaian existing](pengujian/README.md) serta [panduan penyerahan](penyerahan/README.md), tanpa membuat dokumen evaluasi paralel.
+
+| Jenis bukti | Tujuan dan pelaksana | Batas klaim / catatan yang disimpan |
+| --- | --- | --- |
+| Pengujian teknis | Pengembang/penguji memeriksa fungsi, regresi, build, akses, kompatibilitas, responsivitas dan aksesibilitas teknis | Perintah, versi, tanggal, lingkungan, hasil aktual dan keterbatasan. Fixture tidak membuktikan integrasi server atau efektivitas belajar. |
+| Validasi ahli materi | Ahli BK menilai kesesuaian materi, bahasa, etika dan strategi belajar dengan proposal/instrumen yang disetujui | Identitas/peran penilai sesuai ketentuan penelitian, instrumen, penilaian nyata, komentar dan tindak lanjut; bukan hasil build atau penilaian pengembang. |
+| Validasi ahli media | Ahli media menilai tampilan, navigasi, keterbacaan dan kelayakan media | Formulir/hasil penilaian nyata dan revisi; visual approval pemilik tidak otomatis menjadi validasi ahli media. |
+| Uji pengguna akademik | Peserta didik SMA serta pendamping sesuai rancangan penelitian mencoba aplikasi melalui prosedur dan persetujuan yang berlaku | Respons/observasi nyata, konteks/perangkat, metode dan keterbatasan; screenshot otomatis bukan respons pengguna. |
+
+Status evaluasi akademik mengikuti bukti pelaksanaan pada dokumen existing. Formulir kosong, alat analisis dan rencana uji bukan hasil evaluasi. Jangan membuat skor, respons, persetujuan, kategori kelayakan atau klaim efektivitas yang belum diperoleh. Kegiatan yang belum dilakukan dicatat **belum dilaksanakan/belum tersedia buktinya** pada penyerahan; build lulus tidak menutup kewajiban akademik tersebut. Penyelarasan ini tidak melakukan evaluasi akademik baru.
+
 ## 7. Kendali risiko dan urutan rollback
 
-- Risiko utama R01–R14 pada audit menjadi daftar review wajib; P1/P2 terutama melindungi auth selector, lifecycle render/dialog, timer, dan reachability.
+- Risiko utama R01–R14 pada audit menjadi daftar review wajib; fondasi dan shell terutama melindungi auth selector, lifecycle render/dialog, timer, dan reachability. Gunakan audit yang sudah ada, tanpa mengulang discovery menyeluruh.
 - Sebelum memindahkan field ke dialog baru, pastikan query ID, FormData name, busy handling, dan focus/error tetap; jangan memisahkan visual dari callback secara serentak dalam satu rewrite besar.
-- Untuk draft/filter hilang, reproduksi dengan transport tertunda terlebih dahulu. Solusi yang dapat diterima adalah menjaga nilai UI sementara pada akun/view yang tepat, membersihkannya saat logout/akun berganti, tanpa localStorage baru atau perubahan cache layanan.
+- Untuk draft/filter hilang, reproduksi dengan transport tertunda terlebih dahulu. Pertahankan kebijakan akses/cache yang sudah diverifikasi pada Phase 07.1: data sementara hanya untuk konteks akun/role aktif dan kegagalan sementara yang diizinkan; denial/resource tidak tersedia membersihkan data terkait. Jangan mengembalikan snapshot akun lama atau menambah penyimpanan privat baru untuk kebutuhan visual.
 - Hindari menggandakan render seluruh shell atau memasang ulang reminder/global listener. Buka Menu memakai state/overlay UI, bukan route baru.
 - Jika paket memicu regresi, hentikan penyebaran ke halaman lain, koreksi diff paket tersebut, lalu ulangi cek relevan. Jangan reset repo/database atau menimpa perubahan pengguna. Revert hanya perubahan milik paket melalui patch terarah.
 - Penghapusan palette/kelas legacy dilakukan setelah parity halaman; jangan menghapus konten/fitur karena dianggap tidak cocok visual.
 
 ## 8. Titik review yang diminta
 
-1. **Sekarang:** review rekomendasi arsitektur ES modules + shared presentation, grouping seluruh role, prioritas masalah, dan urutan paket.
-2. **Sesudah P2:** review satu pilot dashboard siswa beserta shell desktop/mobile dan contoh form/dialog sebelum penerapan luas.
-3. **Sesudah P9:** review parity, hasil pengujian, gap integrasi/aksesibilitas/usability, serta konsistensi seluruh layar.
+1. **Sekarang:** konfirmasi scope/roadmap melalui pembaruan dokumentasi ini, lalu berhenti menunggu **final visual approval Phase 07.1**. Verifikasi teknis telah diterima; tidak ada alasan teknis baru untuk mengulang pengujian pada tugas dokumentasi ini.
+2. **Berikutnya, setelah persetujuan melanjutkan:** jalankan Phase 08, 09, 10 dan 11 secara terpisah sesuai roadmap, dengan bukti dan review masing-masing. Persetujuan roadmap ini sendiri tidak memulai Phase 08.
+3. **Phase 12:** review kandidat final, kelengkapan penyerahan akademik, gap yang dinyatakan jujur, preview dan kesiapan rollback. Production release hanya setelah persetujuan eksplisit pemilik atas seluruh hasil redesign dan release; tanpa itu tidak ada deployment production.
 
 Usulan font/ikon tidak membutuhkan pergantian framework atau dependency runtime. Keputusan tentang metode penelitian, klasifikasi urgensi, auto-reminder, reset password email, atau fitur domain baru tidak masuk redesign ini.
 
-Tahap 1 berakhir pada dokumentasi dan ringkasan review. Tidak ada source aplikasi yang diubah oleh rencana ini.
+Pembaruan scope/roadmap ini hanya dokumentasi dan berakhir pada titik tunggu final visual approval Phase 07.1. Tidak ada perubahan source, audit menyeluruh ulang, pengujian ulang atau tindakan Git/release pada tugas ini.

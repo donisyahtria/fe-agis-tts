@@ -1,6 +1,6 @@
 # Checklist Pengujian & Acceptance Criteria — Calm Productivity
 
-Tanggal baseline: 7 Desember 2026. Status: **Tahap 1 selesai; checklist hasil redesign belum dijalankan**.
+Tanggal baseline: 7 Desember 2026. Penyelarasan scope: **8 Desember 2026**. Status: **verifikasi teknis Phase 07.1 diterima; final visual approval masih menunggu. Phase 08 belum dimulai**.
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.md), [rencana implementasi](UI_REDESIGN_IMPLEMENTATION_PLAN.md).
 
@@ -10,6 +10,9 @@ Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.m
 - Semua butir redesign dimulai `[ ]`. Saat dilaksanakan catat **Lulus / Gagal / Belum diuji / Terblokir**, tanggal, role, view, viewport, bahasa, sumber data, dan path bukti. Tidak tersedianya lingkungan tidak dihitung lulus.
 - Browser fixture membuktikan perilaku frontend terisolasi; browser/API dengan server nyata diperlukan untuk klaim integrasi server. Jangan menyamakan keduanya.
 - Semua aksi destruktif/persistensi nyata hanya diuji di sistem uji terisolasi yang mutasinya diizinkan. Selama larangan perubahan database berlaku, jangan menjalankan suite backend E2E, bootstrap, migrasi, reset, atau pengujian CRUD terhadap database.
+- Bagian 2 menyimpan baseline historis Phase 01. Bukti phase berikutnya dirujuk melalui laporan masing-masing; checkbox kosong di matriks lintas aplikasi bukan pernyataan bahwa pengujian phase yang tercatat belum dijalankan. Jangan menandai penerimaan seluruh aplikasi dari hasil satu phase.
+- [Laporan Phase 07.1](UI_REDESIGN_PHASE_07_1.md) menyimpan hasil teknis yang telah diterima: 165/165 browser tests (termasuk 22/22 kasus akses/cache), 8 unit tests, 2 exporter tests, production build dan local release check lulus. Ini rujukan hasil sebelumnya, **bukan pengujian baru pada pembaruan dokumen ini**. Jangan mengulang pengujian tanpa alasan teknis atau perubahan relevan.
+- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Checklist ini tidak mengizinkan mulai Phase 08 atau production release.
 
 Template catatan eksekusi:
 
@@ -45,6 +48,10 @@ Tidak ada script lint/typecheck existing. `npm.cmd run format` menulis banyak fi
 - [ ] S07 — Semua ID input/name/DOM hooks yang dibaca handler tetap kompatibel; data pengguna tetap di-escape, URL tetap divalidasi.
 - [ ] S08 — Tidak ada tombol, tab, filter, statistik, badge completion, pengaturan atau menu yang tidak mempunyai perilaku nyata.
 - [ ] S09 — Tidak ada perubahan instrumen, scoring, threshold, kepemilikan, default persetujuan, atau cakupan penghapusan.
+- [ ] S10 — Tujuan tetap prototipe media digital BK strategi belajar efektif untuk peserta didik SMA dalam tugas akademik; Calm Productivity tetap identitas visual final dan seluruh halaman existing diselesaikan.
+- [ ] S11 — Tidak ada fitur di luar kebutuhan proposal tanpa persetujuan, penghapusan sepihak, pembangunan ulang backend, pergantian framework atau refactoring besar tanpa kebutuhan teknis jelas. Usability, stabilitas, aksesibilitas, keamanan data dan kesesuaian akademik diprioritaskan; refinement berulang memerlukan temuan konkret.
+- [ ] S12 — Proposal asli dan HTML original menjadi acuan kesesuaian; perbedaan dengan aplikasi aktual dicatat pada [register kebutuhan existing](status-kebutuhan.md), tanpa menjadikan gap sebagai izin fitur baru atau menghapus fitur yang sudah tersedia.
+- [ ] S13 — `main` production dan `backup/ui-live-v1` dipertahankan; tidak checkout/commit/push/merge ke `main`, menghapus backup, force push, rewrite history atau mengubah konfigurasi deployment production. [Release policy](UI_REDESIGN_RELEASE_POLICY.md), [preview terpisah](UI_REDESIGN_PREVIEW_DEPLOYMENT.md) dan [rollback runbook](UI_REDESIGN_ROLLBACK.md) tetap berlaku; release memerlukan persetujuan eksplisit pemilik setelah seluruh hasil redesign disetujui.
 
 ## 4. Acceptance criteria yang dapat diperiksa
 
@@ -206,7 +213,7 @@ Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing,
 
 ## 11. Perintah validasi pada checkpoint
 
-Dijalankan dari `frontend/`. Tidak perlu memasang ulang dependency yang tersedia.
+Perintah berikut digunakan pada checkpoint teknis yang relevan dari `frontend/`, **bukan dijalankan pada pembaruan dokumentasi scope ini**. Tidak perlu memasang ulang dependency yang tersedia. Hasil Phase 07.1 yang telah diterima tidak diulang tanpa alasan teknis; Phase 11 tetap memiliki QA menyeluruh terhadap kandidat saat itu.
 
 ```powershell
 npm.cmd test
@@ -233,5 +240,22 @@ Jika struktur Menu/label berubah, locator boleh disesuaikan agar tetap memeriksa
 - [ ] Temuan existing dan gap di luar UI (auto-reminder blok/janji, metode penelitian, urgent classification, reset email) tidak disembunyikan atau diklaim telah dibuat.
 - [ ] Pemeriksa manusia menerima pilot dan konsistensi desain akhir untuk siswa/guru/admin.
 - [ ] Laporan akhir menyebut frontend-only diff, fitur tetap, hasil pengujian, keterbatasan, dan tidak ada merge main/deploy.
+- [ ] Seluruh phase 07.1–12 tetap terpisah dan memiliki status, bukti serta keputusan review; tidak ada phase yang dianggap selesai hanya karena pemeriksaan parsial di phase lain.
+- [ ] Paket penyerahan memuat register perbedaan proposal–implementasi, hasil/batas pengujian teknis dan status evaluasi akademik secara terpisah; hasil yang belum diperoleh tidak dikarang.
+- [ ] Preview terpisah dan rollback runbook siap sebelum final release; visual approval tidak dianggap persetujuan production release. Release hanya dengan persetujuan eksplisit pemilik setelah seluruh redesign disetujui.
 
-**Status saat dokumen dibuat:** hanya baseline audit pada bagian 2 yang sudah selesai. Seluruh acceptance redesign, pengujian integrasi nyata setelah perubahan, dan penilaian pengguna masih menunggu implementasi/eksekusi yang sesuai batas pekerjaan.
+## 13. Bukti akademik dan batas klaim
+
+Time to Study adalah prototipe akademik. Gunakan [proposal asli](<references/New_Revisi_Proposal_ASYURA NUR AGISHA_UTS_PTBK.pdf>), [HTML original](references/time-to-study.html), [status kebutuhan](status-kebutuhan.md), serta [paket penilaian existing](pengujian/README.md). Catat setiap jenis bukti secara terpisah pada dokumen/formulir yang sudah tersedia:
+
+| Jenis | Yang dapat dibuktikan | Yang tidak boleh diasumsikan |
+| --- | --- | --- |
+| Pengujian teknis | Fungsi/regresi/akses/build dan perilaku pada lingkungan yang benar-benar diuji | Validasi materi, kelayakan media oleh ahli, respons siswa atau efektivitas belajar |
+| Validasi ahli materi BK | Penilaian nyata atas isi, bahasa, etika dan kesesuaian strategi belajar | Lulus karena build/test teknis lulus |
+| Validasi ahli media | Penilaian nyata atas tampilan, navigasi, keterbacaan dan kelayakan media | Lulus karena screenshot tersedia atau visual disetujui pemilik |
+| Uji pengguna akademik | Respons dan observasi nyata peserta sesuai rancangan/instrumen serta persetujuan penelitian | Hasil pengguna dari fixture, demo otomatis atau asumsi pengembang |
+
+- [ ] Catatan akademik menyertakan instrumen, pelaksana, tanggal, hasil nyata, revisi dan keterbatasan sesuai ketentuan penelitian; jangan mengarang skor/respons/approval.
+- [ ] Kegiatan yang belum dilaksanakan atau belum ada buktinya diberi status demikian, termasuk dalam penyerahan Phase 12. Formulir kosong dan alat analisis tidak dicatat sebagai hasil evaluasi.
+
+**Titik berhenti saat ini:** hasil verifikasi teknis Phase 07.1 telah diterima; menunggu final visual approval pemilik. Penyelarasan scope ini hanya memperbarui dokumen, tanpa audit ulang, perubahan source, pengujian ulang, mulai Phase 08, commit, push, merge atau deployment.
