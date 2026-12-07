@@ -14,6 +14,7 @@ import { bindAction } from '../../lib/events.js';
 import { savePreference } from '../../lib/preferences.js';
 import { localDate } from '../../lib/study.js';
 import { saveChanges } from '../../services/sync.js';
+import { studentDialog, button as uiButton, L } from '../../components/student-workspace.js';
 /**
  * Buat nada dengan Web Audio oscillator/gain; tidak mengunduh file suara. Browser dapat membatasi audio sebelum ada interaksi pengguna; kegagalan ditangkap.
  */
@@ -81,6 +82,14 @@ function triggerSystemAlert(title, body, soundType = 'bell') {
         body,
       });
     } catch (e) {}
+  }
+  if (appState.user?.role === 'siswa') {
+    studentDialog(
+      title,
+      `<p class="sw-alarm-message">${escapeHtml(body)}</p>`,
+      uiButton({ label: L('OK, Mengerti', 'OK, understood'), onClick: closeModal }),
+    );
+    return;
   }
   openModal(
     `<div style="text-align:center"><div style="font-size:2.6rem">⏰🔔</div><h3 style="margin-top:8px">${escapeHtml(title)}</h3><p class="muted" style="margin:10px 0 18px">${escapeHtml(body)}</p><button class="btn t" ${bindAction(

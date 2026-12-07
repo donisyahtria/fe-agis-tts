@@ -1,3 +1,17 @@
+import {
+  studentPage,
+  section,
+  empty,
+  draft,
+  discardStudentDraft,
+} from '../../components/student-workspace.js';
+import {
+  button as uiButton,
+  input as uiInput,
+  textarea,
+  checkbox,
+  badge,
+} from '../../components/ui/components.js';
 import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Mengelola rangkuman siswa dan pilihan berbagi catatan.
@@ -19,36 +33,22 @@ import { saveChanges } from '../../services/sync.js';
  */
 function renderNotesPage() {
   const m = getCurrentStudent();
-  return appShell(
-    pageHeader(
-      translate('navRangkum'),
-      appState.language === 'id'
-        ? 'Menulis dengan kata sendiri membantu mengingat lebih kuat.'
-        : 'Writing in your own words strengthens memory retention.',
-    ) +
-      `<div class="card">
-      <label style="margin-top:0">${appState.language === 'id' ? 'Mata pelajaran / topik' : 'Subject / topic'}</label><input type="text" id="rt" placeholder="mis. Biologi - Sel">
-      <label>${appState.language === 'id' ? 'Rangkumanmu' : 'Your summary'}</label><textarea id="rb" placeholder="${appState.language === 'id' ? 'Tulis inti bahasan dengan kata-katamu…' : 'Write the core ideas in your own words…'}"></textarea>
-      <label class="ck"><input type="checkbox" id="rs"><span>${appState.language === 'id' ? 'Bagikan ke guru BK' : 'Share with school counselor'}</span></label>
-      <button class="btn" ${bindAction('click', function (event) {
-        addNote();
-      })}>${appState.language === 'id' ? 'Simpan Rangkuman' : 'Save Summary'}</button>
-    </div>
-    <h3 style="margin:24px 0 12px">${appState.language === 'id' ? 'Catatanku' : 'My Notes'}</h3>
-    ${
-      m.notes
-        .map(
-          (n) =>
-            `<div class="item" style="align-items:flex-start"><div class="tt"><b>${escapeHtml(n.t)}</b><p class="muted" style="font-weight:400;margin-top:4px">${escapeHtml(n.b)}</p></div>${n.share ? '<span class="chip t">Dibagikan</span>' : '<span class="chip">Pribadi</span>'}<button class="btn d sm" ${bindAction(
-              'click',
-              function (event) {
-                deleteNote(n.id);
-              },
-            )}>Hapus</button></div>`,
-        )
-        .join('') ||
-      `<p class="muted">${appState.language === 'id' ? 'Belum ada catatan.' : 'No notes yet.'}</p>`
-    }`,
+  const editor = `<div class="sw-fields">${uiInput({ id: 'rt', label: L('Mata pelajaran / topik', 'Subject / topic'), placeholder: L('mis. Biologi — Sel', 'e.g. Biology — Cells') })}${textarea({ id: 'rb', label: L('Rangkumanmu', 'Your summary'), rows: 9, placeholder: L('Tulis inti bahasan dengan kata-katamu…', 'Write the core ideas in your own words…') })}${checkbox({ id: 'rs', label: L('Bagikan ke guru BK', 'Share with school counselor'), help: L('Tetap pribadi jika pilihan ini tidak dicentang.', 'Kept private when this option is not checked.') })}${uiButton({ label: L('Simpan Rangkuman', 'Save Summary'), icon: 'check', onClick: addNote })}</div>`;
+  const notes = m.notes
+    .map(
+      (n) =>
+        `<article class="sw-note"><div class="sw-section-head"><h3>${escapeHtml(n.t)}</h3>${badge({ label: n.share ? L('Dibagikan', 'Shared') : L('Pribadi', 'Private'), tone: n.share ? 'success' : 'neutral', icon: n.share ? 'check' : 'shield-check' })}</div><p>${escapeHtml(n.b)}</p>${uiButton({ label: L('Hapus', 'Delete'), variant: 'ghost', icon: 'trash-2', onClick: () => deleteNote(n.id) })}</article>`,
+    )
+    .join('');
+  return studentPage(
+    translate('navRangkum'),
+    L(
+      'Tulis dengan kata sendiri. Baca kembali saat kamu membutuhkannya.',
+      'Write in your own words. Revisit whenever you need to.',
+    ),
+    `<div class="sw-layout">${section(L('Ruang menulis', 'Your writing space'), draft(editor, 'notes'))}${section(L('Catatanku', 'My Notes'), notes || empty(L('Catatan pertamamu dimulai di sini', 'Your first note starts here'), L('Simpan topik dan rangkuman, lalu baca kembali dari daftar ini.', 'Save a topic and summary, then revisit it in this list.')), { description: `${m.notes.length} ${L('rangkuman tersimpan', 'saved summaries')}` })}</div>`,
+    '',
+    'notes',
   );
 }
 /**
@@ -73,6 +73,7 @@ function addNote() {
       text: tx + ': ' + b,
     });
   saveChanges();
+  discardStudentDraft('notes');
   renderApp();
   toast('Tersimpan 📝');
 }

@@ -1,3 +1,10 @@
+import {
+  studentPage,
+  section,
+  draft,
+  discardStudentDraft,
+} from '../../components/student-workspace.js';
+import { checkbox, badge, button as uiButton } from '../../components/ui/components.js';
 import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Mengelola refleksi siswa serta menampilkan entri yang dibagikan kepada guru.
@@ -31,24 +38,17 @@ const reflectionQuestionsEn = [
  */
 function renderReflectionPage() {
   if (appState.capabilities.questionnairesV2) return renderQuestionnaire('reflection');
-  const m = getCurrentStudent();
-  const r = m.refl || {
-    a: ['', '', ''],
-    share: false,
-  };
-  const RQ = appState.language === 'id' ? reflectionQuestionsId : reflectionQuestionsEn;
-  return appShell(
-    pageHeader(
-      translate('navRefleksi'),
-      appState.language === 'id'
-        ? 'Evaluasi diri singkat untuk menentukan perbaikan pekan depan.'
-        : 'Short self-evaluation to plan improvements for next week.',
-    ) +
-      `<div class="card">${RQ.map((q, i) => `<label style="${i ? '' : 'margin-top:0'}">${i + 1}. ${q}</label><textarea id="r${i}">${escapeHtml(r.a[i])}</textarea>`).join('')}
-    <label class="ck"><input type="checkbox" id="rsh" ${r.share ? 'checked' : ''}><span>${appState.language === 'id' ? 'Bagikan refleksi ini ke guru BK (tanpa nama lengkap)' : 'Share this reflection with school counselor (anonymously)'}</span></label>
-    <button class="btn" ${bindAction('click', function (event) {
-      saveReflection();
-    })}>${appState.language === 'id' ? 'Simpan Refleksi' : 'Save Reflection'}</button></div>`,
+  const r = getCurrentStudent().refl || { a: ['', '', ''], share: false };
+  const questions = appState.language === 'id' ? reflectionQuestionsId : reflectionQuestionsEn;
+  return studentPage(
+    translate('navRefleksi'),
+    L(
+      'Ambil jeda. Lihat yang berhasil, lalu pilih satu langkah berikutnya.',
+      'Pause. Notice what worked, then choose your next small step.',
+    ),
+    `<div class="sw-read">${section(L('Jurnal pekan ini', 'This week’s journal'), draft(questions.map((question, i) => `<div class="sw-journal"><label for="r${i}">${i + 1}. ${question}</label><textarea id="r${i}" rows="5">${escapeHtml(r.a[i])}</textarea></div>`).join('') + `<div class="sw-consent">${badge({ label: !getCurrentStudent().refl ? L('Belum ada refleksi tersimpan', 'No saved reflection yet') : r.share ? L('Tersimpan sebagai dibagikan', 'Saved as shared') : L('Tersimpan sebagai pribadi', 'Saved as private'), icon: 'shield-check' })}${checkbox({ id: 'rsh', label: L('Bagikan refleksi ini ke guru BK (tanpa nama lengkap)', 'Share this reflection with school counselor (without full name)'), checked: r.share })}<p class="ds-help">${L('Pilihan berlaku setelah disimpan. Nama disamarkan; kelas dan isi tulisan masih mungkin dikenali. Lampiran refleksi pada pesan sebelumnya tidak ikut berubah.', 'Your choice applies after saving. Names are hidden; class and writing may still identify you. Reflection attachments in earlier messages remain unchanged.')}</p></div><div class="sw-spaced">${uiButton({ label: L('Simpan Refleksi', 'Save Reflection'), onClick: saveReflection })}</div>`, 'reflection'))}</div>`,
+    '',
+    'reflection',
   );
 }
 /**
@@ -64,6 +64,7 @@ function saveReflection() {
     share: query('#rsh').checked,
   };
   saveChanges();
+  discardStudentDraft('reflection');
   renderApp();
   toast(L('Refleksi diperbarui.', 'Reflection queued for saving.'));
 }

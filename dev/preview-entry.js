@@ -4,11 +4,16 @@ const { createPreviewApi } = await import('./preview-api.js');
 const role = new URL(location.href).searchParams.get('role') || 'admin';
 const scenario = new URL(location.href).searchParams.get('scenario');
 const handle =
-  role === 'siswa' && ['calm', 'empty'].includes(scenario)
-    ? (await import('./redesign-fixture.js')).createDashboardPreview({
-        empty: scenario === 'empty',
+  role === 'siswa' && ['workspace', 'workspace-empty', 'workspace-legacy'].includes(scenario)
+    ? (await import('./student-workspace-fixture.js')).createStudentWorkspacePreview({
+        empty: scenario === 'workspace-empty',
+        legacy: scenario === 'workspace-legacy',
       })
-    : createPreviewApi(['admin', 'guru', 'siswa'].includes(role) ? role : null);
+    : role === 'siswa' && ['calm', 'empty'].includes(scenario)
+      ? (await import('./redesign-fixture.js')).createDashboardPreview({
+          empty: scenario === 'empty',
+        })
+      : createPreviewApi(['admin', 'guru', 'siswa'].includes(role) ? role : null);
 // Seluruh request API ditangani lokal di memori. Tidak ada fallback ke backend asli.
 window.fetch = async (url, options = {}) => {
   if (!new URL(String(url), location.href).pathname.startsWith('/api/'))
@@ -43,7 +48,24 @@ const publicViews = [
   'tentang-karya',
   'ketentuan-penggunaan',
 ];
-if (publicViews.includes(parameters.get('view'))) {
+const studentViews = [
+  'beranda',
+  'panduan',
+  'kenali',
+  'rencana',
+  'target-harian',
+  'fokus',
+  'capaian',
+  'rangkum',
+  'refleksi',
+  'hubungi',
+  'privasi',
+  'jadwal-bk',
+];
+if (
+  publicViews.includes(parameters.get('view')) ||
+  (role === 'siswa' && studentViews.includes(parameters.get('view')))
+) {
   await firstRender;
   const { authTabs } = await import('../src/app/state.js');
   if (parameters.get('mode') === 'register') authTabs.s = 'daftar';

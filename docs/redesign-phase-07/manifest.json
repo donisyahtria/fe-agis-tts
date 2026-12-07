@@ -1,0 +1,336 @@
+[
+  {
+    "name": "rencana-desktop",
+    "view": "rencana",
+    "width": 1440,
+    "height": 900,
+    "file": "rencana-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "rencana-mobile",
+    "view": "rencana",
+    "width": 390,
+    "height": 844,
+    "file": "rencana-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "target-harian-desktop",
+    "view": "target-harian",
+    "width": 1440,
+    "height": 900,
+    "file": "target-harian-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "target-harian-mobile",
+    "view": "target-harian",
+    "width": 390,
+    "height": 844,
+    "file": "target-harian-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "fokus-desktop",
+    "view": "fokus",
+    "width": 1440,
+    "height": 900,
+    "file": "fokus-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "fokus-mobile",
+    "view": "fokus",
+    "width": 390,
+    "height": 844,
+    "file": "fokus-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "rangkum-desktop",
+    "view": "rangkum",
+    "width": 1440,
+    "height": 900,
+    "file": "rangkum-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "rangkum-mobile",
+    "view": "rangkum",
+    "width": 390,
+    "height": 844,
+    "file": "rangkum-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "kenali-desktop",
+    "view": "kenali",
+    "width": 1440,
+    "height": 900,
+    "file": "kenali-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "kenali-mobile",
+    "view": "kenali",
+    "width": 390,
+    "height": 844,
+    "file": "kenali-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "capaian-desktop",
+    "view": "capaian",
+    "width": 1440,
+    "height": 900,
+    "file": "capaian-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "capaian-mobile",
+    "view": "capaian",
+    "width": 390,
+    "height": 844,
+    "file": "capaian-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "refleksi-desktop",
+    "view": "refleksi",
+    "width": 1440,
+    "height": 900,
+    "file": "refleksi-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "refleksi-mobile",
+    "view": "refleksi",
+    "width": 390,
+    "height": 844,
+    "file": "refleksi-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "panduan-desktop",
+    "view": "panduan",
+    "width": 1440,
+    "height": 900,
+    "file": "panduan-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "panduan-mobile",
+    "view": "panduan",
+    "width": 390,
+    "height": 844,
+    "file": "panduan-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "hubungi-desktop",
+    "view": "hubungi",
+    "width": 1440,
+    "height": 900,
+    "file": "hubungi-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "hubungi-mobile",
+    "view": "hubungi",
+    "width": 390,
+    "height": 844,
+    "file": "hubungi-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "jadwal-bk-desktop",
+    "view": "jadwal-bk",
+    "width": 1440,
+    "height": 900,
+    "file": "jadwal-bk-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "jadwal-bk-mobile",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "file": "jadwal-bk-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "privasi-desktop",
+    "view": "privasi",
+    "width": 1440,
+    "height": 900,
+    "file": "privasi-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "privasi-mobile",
+    "view": "privasi",
+    "width": 390,
+    "height": 844,
+    "file": "privasi-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-tablet",
+    "view": "rencana",
+    "width": 768,
+    "height": 1024,
+    "file": "planner-tablet.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "focus-wide",
+    "view": "fokus",
+    "width": 1920,
+    "height": 1080,
+    "file": "focus-wide.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "daily-compact",
+    "view": "target-harian",
+    "width": 1280,
+    "height": 800,
+    "file": "daily-compact.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "reflection-small",
+    "view": "refleksi",
+    "width": 360,
+    "height": 800,
+    "file": "reflection-small.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "progress-empty",
+    "view": "capaian",
+    "width": 390,
+    "height": 844,
+    "empty": true,
+    "file": "progress-empty.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "notes-empty",
+    "view": "rangkum",
+    "width": 1440,
+    "height": 900,
+    "empty": true,
+    "file": "notes-empty.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "daily-validation",
+    "view": "target-harian",
+    "width": 390,
+    "height": 844,
+    "state": "validation",
+    "file": "daily-validation.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "notes-draft",
+    "view": "rangkum",
+    "width": 390,
+    "height": 844,
+    "state": "draft",
+    "file": "notes-draft.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "reflection-privacy",
+    "view": "refleksi",
+    "width": 390,
+    "height": 844,
+    "state": "privacy",
+    "file": "reflection-privacy.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "guides-reader",
+    "view": "panduan",
+    "width": 390,
+    "height": 844,
+    "state": "reader",
+    "file": "guides-reader.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "reflection-legacy",
+    "view": "refleksi",
+    "width": 1440,
+    "height": 900,
+    "legacy": true,
+    "file": "reflection-legacy.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "habits-legacy",
+    "view": "kenali",
+    "width": 390,
+    "height": 844,
+    "legacy": true,
+    "file": "habits-legacy.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "learning-loading",
+    "view": "target-harian",
+    "width": 390,
+    "height": 844,
+    "state": "loading",
+    "file": "learning-loading.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "appointments-error",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "state": "error",
+    "file": "appointments-error.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  }
+]

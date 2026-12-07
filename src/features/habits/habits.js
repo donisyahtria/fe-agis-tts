@@ -1,3 +1,11 @@
+import {
+  studentPage,
+  section,
+  draft,
+  discardStudentDraft,
+} from '../../components/student-workspace.js';
+import { button as uiButton } from '../../components/ui/components.js';
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menyusun enam pertanyaan kebiasaan dan umpan balik berdasarkan jawaban siswa.
  * DIPANGGIL DARI: Router untuk kenali; tombol simpan menjalankan saveHabits().
@@ -34,24 +42,25 @@ const habitQuestionsEn = [
  */
 function renderHabitsPage() {
   if (appState.capabilities.questionnairesV2) return renderQuestionnaire('habit');
-  const m = getCurrentStudent();
-  const h = m.habit;
+  const h = getCurrentStudent().habit;
   const Q = appState.language === 'id' ? habitQuestionsId : habitQuestionsEn;
-  const OPTS =
+  const options =
     appState.language === 'id'
       ? ['Tidak pernah', 'Kadang', 'Sering', 'Selalu']
       : ['Never', 'Sometimes', 'Often', 'Always'];
-  return appShell(
-    pageHeader(
-      translate('navKenali'),
-      appState.language === 'id'
-        ? 'Jawab jujur. Ini bahan refleksi, bukan penilaian atau label.'
-        : 'Answer honestly. This is for self-reflection, not grading or labeling.',
-    ) +
-      `<div class="card">${Q.map((q, i) => `<div style="margin-bottom:16px"><b>${i + 1}. ${q}</b><div class="opt" style="margin-top:8px">${OPTS.map((o, j) => `<label><input type="radio" name="h${i}" value="${j + 1}" ${h && h[i] == j + 1 ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div></div>`).join('')}
-    <button class="btn" ${bindAction('click', function (event) {
-      saveHabits();
-    })}>${appState.language === 'id' ? 'Lihat Hasil Refleksi' : 'View Reflection Result'}</button></div>${h ? habitFeedback(h) : ''}`,
+  const questions = Q.map(
+    (q, i) =>
+      `<div class="sw-question"><fieldset><legend>${i + 1}. ${q}</legend><div class="opt">${options.map((text, j) => `<label><input type="radio" name="h${i}" value="${j + 1}" ${h && h[i] == j + 1 ? 'checked' : ''}><span>${text}</span></label>`).join('')}</div></fieldset></div>`,
+  ).join('');
+  return studentPage(
+    translate('navKenali'),
+    L(
+      'Jawab jujur. Ini bahan refleksi, bukan penilaian atau label.',
+      'Answer honestly. This is for self-reflection, not grading or labeling.',
+    ),
+    `<div class="sw-read">${section(L('Kenali ritme belajarmu', 'Understand your study rhythm'), draft(questions + `<div class="sw-spaced">${uiButton({ label: L('Lihat Hasil Refleksi', 'View Reflection Result'), onClick: saveHabits })}</div>`, 'habits'))}${h ? habitFeedback(h) : ''}</div>`,
+    '',
+    'habits',
   );
 }
 /**
@@ -61,9 +70,9 @@ function habitFeedback(h) {
   const Q = appState.language === 'id' ? habitQuestionsId : habitQuestionsEn;
   const good = Q.filter((q, i) => h[i] >= 3),
     imp = Q.filter((q, i) => h[i] < 3);
-  return `<div class="grid g2" style="margin-top:18px">
-    <div class="card" style="background:var(--tl)"><h3>🌱 ${appState.language === 'id' ? 'Yang sudah baik' : 'What is already going well'}</h3><ul style="margin:8px 0 0 18px">${good.map((g) => `<li>${g}</li>`).join('') || `<li>${appState.language === 'id' ? 'Kamu sudah mau mencoba mengenali kebiasaan — itu awal yang bagus!' : 'Recognizing your habits is already a great first step!'}</li>`}</ul></div>
-    <div class="card" style="background:var(--yl)"><h3>🔧 ${appState.language === 'id' ? 'Bisa dicoba perbaiki pelan-pelan' : 'Areas to improve step by step'}</h3><ul style="margin:8px 0 0 18px">${imp.map((g) => `<li>${g}</li>`).join('') || `<li>${appState.language === 'id' ? 'Pertahankan kebiasaanmu!' : 'Keep up your great habits!'}</li>`}</ul><button class="btn o sm" style="margin-top:12px" data-route="rencana" ${bindAction(
+  return `<div class="sw-two sw-spaced">
+    <div class="sw-section"><h3>${appState.language === 'id' ? 'Yang sudah baik' : 'What is already going well'}</h3><ul style="margin:8px 0 0 18px">${good.map((g) => `<li>${g}</li>`).join('') || `<li>${appState.language === 'id' ? 'Kamu sudah mau mencoba mengenali kebiasaan — itu awal yang bagus!' : 'Recognizing your habits is already a great first step!'}</li>`}</ul></div>
+    <div class="sw-section"><h3>${appState.language === 'id' ? 'Bisa dicoba perbaiki pelan-pelan' : 'Areas to improve step by step'}</h3><ul style="margin:8px 0 0 18px">${imp.map((g) => `<li>${g}</li>`).join('') || `<li>${appState.language === 'id' ? 'Pertahankan kebiasaanmu!' : 'Keep up your great habits!'}</li>`}</ul><button class="btn o sm" style="margin-top:12px" data-route="rencana" ${bindAction(
       'click',
       function (event) {
         navigate('rencana');
@@ -89,6 +98,7 @@ function saveHabits() {
   }
   m.habit = a;
   saveChanges();
+  discardStudentDraft('habits');
   renderApp();
   toast(appState.language === 'id' ? 'Hasil refleksi siap ✨' : 'Reflection ready ✨');
 }

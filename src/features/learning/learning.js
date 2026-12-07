@@ -1,3 +1,4 @@
+import { studentPage, section, empty, linkTo, icon } from '../../components/student-workspace.js';
 /**
  * Target harian, evaluasi bertanggal, dan blok jadwal lengkap memakai resource terpisah.
  * Tidak menambahkan field ke User.data lama karena validasi backend lama akan membuang field tersebut.
@@ -148,60 +149,97 @@ export function renderLearningPage() {
   const blocks = [...(data.scheduleBlocks || [])].sort(
     (a, b) => a.day - b.day || a.start.localeCompare(b.start),
   );
-  return appShell(
-    pageHeader(
-      L('Target & Evaluasi Harian', 'Daily Goals & Reflection'),
-      L(
-        'Mulai dengan target kecil, sesuaikan jadwal, lalu tinjau hasil belajarmu.',
-        'Start with a small goal, adjust your schedule, and reflect on your progress.',
-      ),
-      button(L('Perbarui data', 'Refresh data'), () => {
-        invalidateResources();
+  const goalRows = goals
+    .map(
+      (goal) =>
+        `<div class="sw-check-row"><label><input aria-label="${safe(goal.text)}" type="checkbox" ${goal.done ? 'checked' : ''} ${bindAction(
+          'change',
+          async function () {
+            this.disabled = true;
+            try {
+              await writeResource('/student/goals/' + encodeURIComponent(goal.id), 'PATCH', {
+                done: this.checked,
+                revision: goal.revision ?? 0,
+              });
+              renderApp();
+            } catch (e) {
+              this.checked = !this.checked;
+              this.disabled = false;
+              toast(e.message);
+            }
+          },
+        )}><span>${safe(goal.text)}</span></label><div class="sw-actions">${button(L('Edit', 'Edit'), () => editGoal(goal))}${button(L('Hapus', 'Delete'), () => remove('/student/goals/' + encodeURIComponent(goal.id), goal.revision ?? 0), 'd')}</div></div>`,
+    )
+    .join('');
+  const date = `<label class="sw-date-filter" for="learning-date">${L('Tanggal', 'Date')}</label><input id="learning-date" type="date" value="${safe(selectedDate)}" ${bindAction(
+    'change',
+    function () {
+      if (this.value) {
+        selectedDate = this.value;
         renderApp();
-      }),
-    ) +
-      resourceStatus(r) +
-      `<section class="card"><div class="row" style="justify-content:space-between"><h2>${L('Target pada tanggal pilihan', 'Goals for the selected date')}</h2>${button(L('Tambah target', 'Add goal'), () => editGoal(), 't', ready ? '' : 'disabled')}</div><label class="date-filter">${L('Tanggal', 'Date')}<input type="date" value="${safe(selectedDate)}" ${bindAction(
-        'change',
-        function () {
-          if (this.value) {
-            selectedDate = this.value;
-            renderApp();
-          }
+      }
+    },
+  )}>`;
+  const schedule = blocks.length
+    ? `<table class="sw-block-table" role="table"><thead><tr>${[L('Hari', 'Day'), L('Waktu', 'Time'), L('Kegiatan', 'Activity'), L('Aksi', 'Actions')].map((text) => `<th scope="col">${text}</th>`).join('')}</tr></thead><tbody>${blocks.map((b) => `<tr role="row"><td role="cell" data-label="${L('Hari', 'Day')}">${safe(days()[b.day - 1])}</td><td role="cell" data-label="${L('Waktu', 'Time')}">${safe(b.start)}–${safe(b.end)}</td><td role="cell" data-label="${L('Kegiatan', 'Activity')}"><strong>${safe(b.text)}</strong><p class="ds-muted">${safe(activities().find(([value]) => value === b.activity)?.[1] || b.activity)}</p></td><td role="cell" data-label="${L('Aksi', 'Actions')}"><div class="sw-actions">${button(L('Edit', 'Edit'), () => editBlock(b))}${button(L('Hapus', 'Delete'), () => remove('/student/schedule-blocks/' + encodeURIComponent(b.id), b.revision ?? 0), 'd')}</div></td></tr>`).join('')}</tbody></table>`
+    : empty(
+        L('Jadwalmu masih terbuka', 'Your schedule is open'),
+        L(
+          'Tambahkan blok waktu untuk salah satu dari tujuh hari.',
+          'Add a time block for any of the seven days.',
+        ),
+      );
+  const history = evaluations
+    .map(
+      (e) =>
+        `<details class="sw-evaluation"><summary>${safe(e.date)} · ${safe(e.worked)}</summary><dl class="sw-details-list"><div><dt>${L('Hambatan', 'Obstacles')}</dt><dd>${safe(e.obstacle || '—')}</dd></div><div><dt>${L('Langkah berikutnya', 'Next step')}</dt><dd>${safe(e.next)}</dd></div></dl>${button(L('Edit evaluasi', 'Edit reflection'), () => editEvaluation(e))}</details>`,
+    )
+    .join('');
+  return studentPage(
+    L('Target & Evaluasi Harian', 'Daily Goals & Reflection'),
+    L(
+      'Mulai dengan target kecil, sesuaikan jadwal, lalu tinjau hasil belajarmu.',
+      'Start with a small goal, adjust your schedule, and reflect on your progress.',
+    ),
+    resourceStatus(r) +
+      `<div class="sw-layout"><div>${section(L('Target pada tanggal pilihan', 'Goals for the selected date'), date + (ready ? (goals.length ? `<p class="sw-spaced ds-muted">${goals.filter((g) => g.done).length} / ${goals.length} ${L('target selesai', 'goals completed')}</p>${goalRows}` : empty(L('Belum ada target pada tanggal ini.', 'No goals for this date.'), L('Pilih satu langkah kecil yang ingin kamu kerjakan.', 'Choose one small step you want to work on.'))) : ''), { actions: button(L('Tambah target', 'Add goal'), () => editGoal(), 't', ready ? '' : 'disabled') })}</div><aside>${section(L('Satu hari, satu kesempatan', 'One day, one opportunity'), `<p>${L('Target dan evaluasi disimpan berdasarkan tanggal. Arsip hari lain tetap tersedia saat kamu berpindah tanggal.', 'Goals and reflections are saved by date. Other days remain available when you switch dates.')}</p><div class="sw-hint sw-spaced">${icon('info')}<p>${L('Model ini terpisah dari tugas dan alarm di Perencana & Alarm.', 'This model is separate from tasks and reminders in Planner & Alarms.')}</p></div>${linkTo('rencana', L('Buka perencana & alarm', 'Open planner & alarms'))}`)}</aside></div>` +
+      section(L('Jadwal mingguan fleksibel', 'Flexible weekly schedule'), ready ? schedule : '', {
+        description: L(
+          'Tujuh hari, dengan waktu belajar dan istirahat pilihanmu. Pengingat tugas diatur pada Perencana & Alarm.',
+          'Seven days with your own study and break times. Task reminders are set in Planner & Alarms.',
+        ),
+        actions: button(
+          L('Tambah blok waktu', 'Add time block'),
+          () => editBlock(),
+          't',
+          ready ? '' : 'disabled',
+        ),
+      }) +
+      section(
+        L('Riwayat evaluasi harian', 'Daily reflection history'),
+        ready
+          ? history ||
+              empty(
+                L('Evaluasi tersimpan akan muncul di sini', 'Saved reflections will appear here'),
+                L(
+                  'Catat yang berhasil, hambatan, dan langkah berikutnya menurut tanggal.',
+                  'Record what worked, obstacles, and your next step by date.',
+                ),
+              )
+          : '',
+        {
+          actions: button(
+            L('Isi evaluasi', 'Write reflection'),
+            () => editEvaluation(evaluations.find((e) => e.date === selectedDate)),
+            't',
+            ready ? '' : 'disabled',
+          ),
         },
-      )}></label>${
-        goals
-          .map(
-            (goal) =>
-              `<div class="check-row"><input aria-label="${safe(goal.text)}" type="checkbox" ${goal.done ? 'checked' : ''} ${bindAction(
-                'change',
-                async function () {
-                  this.disabled = true;
-                  try {
-                    await writeResource('/student/goals/' + encodeURIComponent(goal.id), 'PATCH', {
-                      done: this.checked,
-                      revision: goal.revision ?? 0,
-                    });
-                    renderApp();
-                  } catch (e) {
-                    this.checked = !this.checked;
-                    this.disabled = false;
-                    toast(e.message);
-                  }
-                },
-              )}><div><b>${safe(goal.text)}</b></div>${button(L('Edit', 'Edit'), () => editGoal(goal))}${button(L('Hapus', 'Delete'), () => remove('/student/goals/' + encodeURIComponent(goal.id), goal.revision ?? 0), 'd')}</div>`,
-          )
-          .join('') || notice(L('Belum ada target pada tanggal ini.', 'No goals for this date.'))
-      }</section>` +
-      `<section class="card section-gap"><div class="row" style="justify-content:space-between"><h2>${L('Jadwal mingguan fleksibel', 'Flexible weekly schedule')}</h2>${button(L('Tambah blok waktu', 'Add time block'), () => editBlock(), 't', ready ? '' : 'disabled')}</div><p class="muted">${L('Tujuh hari dengan jam bebas, termasuk kegiatan dan istirahat. Pengingat tugas diatur pada Perencana & Alarm.', 'All seven days with flexible times, activities, and breaks. Task reminders are set in Planner & Alarms.')}</p>${table(
-        [L('Hari', 'Day'), L('Waktu', 'Time'), L('Kegiatan', 'Activity'), L('Aksi', 'Actions')],
-        blocks.map((b) => [
-          safe(days()[b.day - 1]),
-          `${safe(b.start)}–${safe(b.end)}`,
-          `${safe(activities().find(([v]) => v === b.activity)?.[1] || b.activity)}: ${safe(b.text)}`,
-          `<div class="page-tools">${button(L('Edit', 'Edit'), () => editBlock(b))}${button(L('Hapus', 'Delete'), () => remove('/student/schedule-blocks/' + encodeURIComponent(b.id), b.revision ?? 0), 'd')}</div>`,
-        ]),
-      )}</section>` +
-      `<section class="card section-gap"><div class="row" style="justify-content:space-between"><h2>${L('Riwayat evaluasi harian', 'Daily reflection history')}</h2>${button(L('Isi evaluasi', 'Write reflection'), () => editEvaluation(evaluations.find((e) => e.date === selectedDate)), 't', ready ? '' : 'disabled')}</div>${evaluations.length ? evaluations.map((e) => `<details class="section-gap"><summary>${safe(e.date)} · ${safe(e.worked)}</summary><dl class="details-list"><dt>${L('Hambatan', 'Obstacles')}</dt><dd>${safe(e.obstacle || '—')}</dd><dt>${L('Langkah berikutnya', 'Next step')}</dt><dd>${safe(e.next)}</dd></dl>${button(L('Edit evaluasi', 'Edit reflection'), () => editEvaluation(e))}</details>`).join('') : notice(L('Evaluasi yang disimpan akan muncul di sini menurut tanggal.', 'Saved reflections will appear here by date.'))}</section>`,
+      ),
+    button(L('Perbarui data', 'Refresh data'), () => {
+      invalidateResources();
+      renderApp();
+    }),
+    'daily',
   );
 }

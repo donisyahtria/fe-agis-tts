@@ -1,3 +1,4 @@
+import { studentPage, section } from '../../components/student-workspace.js';
 /**
  * TUJUAN: Mengatur timer fokus/istirahat dan checklist gangguan/lingkungan belajar.
  * DIPANGGIL DARI: Router untuk fokus; tombol timer dan checkbox memakai callback di file ini.
@@ -31,72 +32,39 @@ const optionEnglish = {
  * Susun tampilan menit:detik dan checklist berdasarkan focusTimer serta data siswa; tombol kontrol mengarah ke fungsi timer di bawah.
  */
 function renderFocusPage() {
-  const m = getCurrentStudent();
-  const tot = focusTimer.mode === 'fokus' ? 1500 : 300;
-  return appShell(
-    pageHeader(
-      translate('navFokus'),
-      appState.language === 'id'
-        ? 'Belajar 25 menit, istirahat 5 menit dengan alarm suara otomatis saat waktu belajar/istirahat selesai.'
-        : 'Study 25 minutes, rest 5 minutes with automatic sound alarms when study or break ends.',
-    ) +
-      `<div class="grid g2">
-      <div class="card" style="text-align:center">
-        <div class="opt" style="justify-content:center;margin-bottom:16px">
-          <label><input type="radio" name="md" ${focusTimer.mode === 'fokus' ? 'checked' : ''} ${bindAction(
-            'click',
-            function (event) {
-              setFocusMode('fokus');
+  const m = getCurrentStudent(),
+    tot = focusTimer.mode === 'fokus' ? 1500 : 300;
+  const choices = `<div class="opt">${[
+    ['fokus', L('Belajar 25′', 'Study 25′')],
+    ['rehat', L('Istirahat 5′', 'Break 5′')],
+  ]
+    .map(
+      ([mode, label]) =>
+        `<label><input type="radio" name="md" ${focusTimer.mode === mode ? 'checked' : ''} ${bindAction('click', () => setFocusMode(mode))}><span>${label}</span></label>`,
+    )
+    .join('')}</div>`;
+  const stage = `<section class="sw-focus-stage" aria-label="${L('Timer fokus', 'Focus timer')}">${choices}<div class="ring" id="ring" style="--deg:${(1 - focusTimer.left / tot) * 360}deg"><div><div class="timer" id="tm" aria-label="${L('Waktu tersisa', 'Time remaining')}" role="timer" aria-live="off">${formatTime(focusTimer.left)}</div><span>${focusTimer.mode === 'fokus' ? L('Waktunya belajar', 'Time to study') : L('Waktunya istirahat', 'Time to rest')}</span></div></div><div class="sw-actions"><button class="btn" id="tg" ${bindAction('click', toggleTimer)}>${focusTimer.run ? L('⏸ Jeda', '⏸ Pause') : L('▶ Mulai', '▶ Start')}</button><button class="btn sw-focus-reset" ${bindAction('click', resetTimer)}>${L('Ulang', 'Reset')}</button></div><p class="sw-focus-caption">${L('Total fokusmu:', 'Total focus:')} <b id="fm">${m.focus}</b> ${L('menit · kumulatif', 'minutes · cumulative')}</p></section>`;
+  const check = (options, key) =>
+    options
+      .map(
+        (value) =>
+          `<label class="ck"><input type="checkbox" value="${value}" ${(m[key] || []).includes(value) ? 'checked' : ''} ${bindAction(
+            'change',
+            function () {
+              saveFocusCheck(key, this);
             },
-          )}><span>${appState.language === 'id' ? 'Belajar 25′' : 'Study 25′'}</span></label>
-          <label><input type="radio" name="md" ${focusTimer.mode === 'rehat' ? 'checked' : ''} ${bindAction(
-            'click',
-            function (event) {
-              setFocusMode('rehat');
-            },
-          )}><span>${appState.language === 'id' ? 'Istirahat 5′' : 'Break 5′'}</span></label>
-        </div>
-        <div class="ring" id="ring" style="--deg:${(1 - focusTimer.left / tot) * 360}deg">
-          <div>
-            <div class="timer" id="tm">${formatTime(focusTimer.left)}</div>
-            <span class="chip ${focusTimer.mode === 'fokus' ? '' : 't'}">${focusTimer.mode === 'fokus' ? (appState.language === 'id' ? 'Waktunya belajar' : 'Time to study') : appState.language === 'id' ? 'Waktunya istirahat' : 'Time to rest'}</span>
-          </div>
-        </div>
-        <div class="row" style="justify-content:center;margin-top:18px">
-          <button class="btn" id="tg" ${bindAction('click', function (event) {
-            toggleTimer();
-          })}>${focusTimer.run ? (appState.language === 'id' ? '⏸ Jeda' : '⏸ Pause') : appState.language === 'id' ? '▶ Mulai' : '▶ Start'}</button>
-          <button class="btn g" ${bindAction('click', function (event) {
-            resetTimer();
-          })}>↺ ${appState.language === 'id' ? 'Ulang' : 'Reset'}</button>
-        </div>
-        <p class="muted" style="margin-top:12px">${appState.language === 'id' ? 'Total fokusmu:' : 'Total focus:'} <b id="fm">${m.focus}</b> ${appState.language === 'id' ? 'menit' : 'mins'}</p>
-      </div>
-      <div>
-        <div class="card"><h3>📵 ${appState.language === 'id' ? 'Gangguan yang dijauhkan' : 'Distractions kept away'}</h3><div class="opt" style="margin-top:10px">${distractionOptions
-          .map(
-            (d) =>
-              `<label><input type="checkbox" value="${d}" ${(m.distractions || []).includes(d) ? 'checked' : ''} ${bindAction(
-                'change',
-                function (event) {
-                  saveFocusCheck('distractions', this);
-                },
-              )}><span>${L(d, optionEnglish[d])}</span></label>`,
-          )
-          .join('')}</div></div>
-        <div class="card" style="margin-top:18px"><h3>🪑 ${appState.language === 'id' ? 'Cek tempat belajar nyaman?' : 'Comfortable study space check'}</h3><div style="margin-top:10px">${environmentOptions
-          .map(
-            (c) =>
-              `<label class="ck" style="margin:6px 0"><input type="checkbox" value="${c}" ${(m.environment || []).includes(c) ? 'checked' : ''} ${bindAction(
-                'change',
-                function (event) {
-                  saveFocusCheck('environment', this);
-                },
-              )}><span>${L(c, optionEnglish[c])}</span></label>`,
-          )
-          .join('')}</div></div>
-      </div>
-    </div>`,
+          )}><span>${L(value, optionEnglish[value])}</span></label>`,
+      )
+      .join('');
+  return studentPage(
+    translate('navFokus'),
+    L(
+      'Satu sesi belajar. Lalu, beri ruang untuk istirahat.',
+      'One study session. Then, make room for a break.',
+    ),
+    `<div class="sw-layout">${stage}<div class="sw-stack sw-focus-checks">${section(L('Gangguan yang dijauhkan', 'Distractions kept away'), check(distractionOptions, 'distractions'), { description: L('Tandai yang sudah kamu siapkan. Perangkat tidak dikunci atau diblokir.', 'Check what you have prepared. Devices are not locked or blocked.') })}${section(L('Tempat yang nyaman', 'A comfortable space'), check(environmentOptions, 'environment'))}<p class="ds-help">${L('Timer berjalan di tab ini. Berpindah halaman menjeda sesi; menutup atau memuat ulang tab tidak menyimpan sisa timer. Suara mengikuti izin browser.', 'The timer runs in this tab. Switching pages pauses the session; closing or reloading the tab does not save the remaining timer. Sound depends on browser permissions.')}</p></div></div>`,
+    '',
+    'focus',
   );
 }
 /**

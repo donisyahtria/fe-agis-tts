@@ -8,10 +8,12 @@ import { escapeHtml as safe } from '../../lib/dom.js';
 import { studyGuides } from './guide-content.js';
 import { guideMaterials, downloadWorksheet } from './guide-materials.js';
 import { guideAsset } from './guide-exercises.js';
-export function openPublicGuide(index) {
+import { studentDialog } from '../../components/student-workspace.js';
+export function openPublicGuide(index, { student = false } = {}) {
   const guide = studyGuides[index];
   const attachments = appState.db.guideAttachments[index] || [];
-  publicDialog(
+  const show = student ? studentDialog : publicDialog;
+  show(
     text(guide.id, guide.en),
     `<article class="cp-guide-reader">${badge({ label: `${text('Panduan', 'Guide')} ${index + 1}` })}<p class="cp-guide-intro">${text(guide.bodyId, guide.bodyEn)}</p><figure class="guide-visual"><img src="${guideAsset(index, appState.language, 'visual')}" width="960" height="430" alt="${safe(text('Tiga langkah latihan: ' + guide.id, 'Three practice steps: ' + guide.en))}"><figcaption>${text('Ringkasan visual; langkah lengkap tersedia di bawah.', 'Visual summary; the full steps are listed below.')}</figcaption></figure><p><a class="ds-button ds-button--secondary" href="${guideAsset(index, appState.language, 'latihan')}" download>${icon('download')}${text('Unduh lembar latihan PDF', 'Download PDF worksheet')}</a></p><section class="cp-guide-steps"><h3>${text('Coba langkah berikut', 'Try these steps')}</h3><ol class="guide-steps">${text(
       guideMaterials[index].id,

@@ -20,6 +20,7 @@ import {
 } from '../../services/resources.js';
 import { toast } from '../../components/feedback.js';
 import { localDate } from '../../lib/study.js';
+import { studentPage, section, empty, badge, linkTo } from '../../components/student-workspace.js';
 const names = () => ({
   pending: L('Menunggu persetujuan', 'Awaiting confirmation'),
   confirmed: L('Disepakati', 'Confirmed'),
@@ -92,6 +93,7 @@ export function renderAppointmentsPage() {
   const r = resource('/appointments', { freshOnEnter: true }),
     data = r.data || {},
     teacher = appState.user.role === 'guru';
+  if (!teacher) return renderStudentAppointments(r, data);
   const rows = (data.items || []).map((item) => [
     `${safe(item.date)}<br>${safe(item.time)}`,
     `${safe(teacher ? item.studentName : item.teacherName)}<p class="muted">${safe(item.topic)}</p>`,
@@ -121,5 +123,30 @@ export function renderAppointmentsPage() {
         ),
       ) +
       `<section class="card"><p class="muted">${safe(data.timezone || 'Asia/Jakarta')}</p>${table([L('Tanggal / jam', 'Date / time'), teacher ? L('Siswa / topik', 'Student / topic') : L('Guru / topik', 'Counselor / topic'), L('Status', 'Status'), L('Pertemuan', 'Meeting'), L('Aksi', 'Actions')], rows)}</section>`,
+  );
+}
+
+/** Student agenda uses the same participant, revision and status handlers as the shared view. */
+function renderStudentAppointments(r, data) {
+  const ready = r.status === 'ready';
+  const items = (data.items || [])
+    .map(
+      (item) =>
+        `<article class="sw-appointment"><time datetime="${safe(item.date)}T${safe(item.time)}">${safe(item.date)}<strong>${safe(item.time)}</strong></time><div><div class="sw-section-head"><div><h3>${safe(item.topic)}</h3><p class="ds-muted">${safe(item.teacherName)}</p></div>${badge({ label: names()[item.status] || item.status, tone: item.status === 'confirmed' ? 'success' : item.status === 'cancelled' ? 'warning' : 'neutral' })}</div>${item.meetingUrl && /^https?:\/\//i.test(item.meetingUrl) ? `<a class="ds-button ds-button--secondary" href="${safe(item.meetingUrl)}" target="_blank" rel="noopener noreferrer">${L('Buka pertemuan', 'Open meeting')}</a>` : `<p class="ds-help">${L('Belum ada tautan pertemuan.', 'No meeting link provided.')}</p>`}<div class="sw-actions">${['pending', 'confirmed'].includes(item.status) ? button(L('Ubah jadwal', 'Reschedule'), () => editor(data, item)) + button(L('Batalkan', 'Cancel'), () => setStatus(item, 'cancelled'), 'd') : ''}</div></div></article>`,
+    )
+    .join('');
+  return studentPage(
+    L('Jadwal BK Bersama', 'Counseling Appointments'),
+    L(
+      'Ajukan waktu, tunggu persetujuan, dan pantau perubahan jadwal.',
+      'Request a time, wait for confirmation, and track changes.',
+    ),
+    resourceStatus(r) +
+      `<div class="sw-layout"><div>${section(L('Agenda konseling', 'Counseling agenda'), ready ? items || empty(L('Belum ada jadwal bersama', 'No shared appointments yet'), L('Ajukan waktu untuk berdiskusi dengan guru BK.', 'Request a time to talk with your counselor.')) : '', { description: `${L('Zona waktu', 'Timezone')}: ${safe(data.timezone || 'Asia/Jakarta')}` })}</div><aside>${section(L('Sebelum bertemu', 'Before you meet'), `<p>${L('Waktu mengikuti zona sekolah yang ditampilkan layanan. Perubahan jadwal kembali menunggu persetujuan.', 'Times follow the school timezone provided by the service. Rescheduled appointments require confirmation again.')}</p><p class="sw-spaced ds-help">${L('Halaman ini tidak membuat alarm otomatis. Catat pengingat pribadi pada halaman konsultasi; notifikasi memerlukan izin dan tab terbuka.', 'This page does not create automatic alarms. Record a personal reminder on the consultation page; notifications require permission and an open tab.')}</p>${linkTo('hubungi', L('Buka konsultasi & pengingat', 'Open consultations & reminders'))}`)}</aside></div>`,
+    `<div class="sw-actions">${button(L('Perbarui data', 'Refresh data'), () => {
+      invalidateResources();
+      renderApp();
+    })}${button(L('Ajukan jadwal', 'Request appointment'), () => editor(data), 't', ready ? '' : 'disabled')}</div>`,
+    'appointments',
   );
 }

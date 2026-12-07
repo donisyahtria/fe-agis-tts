@@ -33,6 +33,8 @@ Instruksi ini menjadi acuan untuk membaca dokumentasi phase dan panduan deployme
 
 Ref remote-tracking adalah snapshot lokal, bukan pembacaan remote terbaru. SHA `main` di atas bukan bukti commit yang sedang live dan tidak boleh digunakan sebagai dasar membuat ulang backup. Jangan membuat, menghapus, atau menunjuk ulang backup berdasarkan asumsi. Keberadaan serta target backup harus diverifikasi sebelum release bersama bukti deployment live.
 
+Pembaruan pemeriksaan lokal pada Phase 07 (7 Desember 2026): `refs/heads/backup/ui-live-v1` kini tersedia dan menunjuk `16264ffb4992637bf07178f15ebcfa13d020cf2e`, sama dengan ref lokal `main`. Agen tidak membuat atau mengubah ref tersebut. Snapshot sebelumnya di atas dipertahankan sebagai catatan historis. Keadaan remote terbaru dan deployment yang benar-benar live tetap belum diverifikasi. Lihat [laporan Phase 07](UI_REDESIGN_PHASE_07.md).
+
 ## Gerbang final release
 
 Semua butir berikut harus terpenuhi sebelum meminta persetujuan final release:

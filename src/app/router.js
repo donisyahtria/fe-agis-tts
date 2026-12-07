@@ -55,6 +55,7 @@ import { mountEvents, resetBindings } from '../lib/events.js';
 import { renderHomePage } from '../pages/home.js';
 import { capturePublicDraft, mountPublicUI } from '../components/public-shell.js';
 import { mountAppShell } from '../components/app-shell.js';
+import { mountStudentWorkspace } from '../components/student-workspace.js';
 import { mountFeedback } from '../components/feedback.js';
 import { renderWorkFooter } from '../components/work-footer.js';
 import { renderAboutWork, renderWorkTerms } from '../pages/work-info.js';
@@ -111,6 +112,7 @@ function renderCurrentPage() {
   query('#root').innerHTML = pages[appState.view]() + renderWorkFooter();
   mountEvents(query('#root'));
   mountAppShell(query('#root'));
+  mountStudentWorkspace(query('#root'));
   mountPublicUI(query('#root'));
   mountFeedback();
 }

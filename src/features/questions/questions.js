@@ -1,3 +1,11 @@
+import {
+  studentPage,
+  section,
+  empty,
+  draft,
+  discardStudentDraft,
+} from '../../components/student-workspace.js';
+import { badge } from '../../components/ui/components.js';
 /** Guru mengelola pertanyaan berversi; siswa menjawab versi yang diterima dari layanan questionnaire. */
 import { appState } from '../../app/state.js';
 import { renderApp } from '../../app/navigation.js';
@@ -111,79 +119,95 @@ export function renderQuestionsPage() {
 export function renderQuestionnaire(kind) {
   const r = resource('/questionnaires?kind=' + kind),
     set = r.data;
+  const title =
+    kind === 'habit'
+      ? L('Kenali Kebiasaan Belajar', 'Understand Your Study Habits')
+      : L('Refleksi dan Evaluasi', 'Reflection and Evaluation');
   if (r.status !== 'ready')
-    return appShell(
-      pageHeader(
-        kind === 'habit'
-          ? L('Kenali Kebiasaan', 'Study Habits')
-          : L('Refleksi Mingguan', 'Weekly Reflection'),
-        '',
-      ) + resourceStatus(r),
+    return studentPage(
+      title,
+      L(
+        'Jawabanmu menjadi bahan refleksi, bukan diagnosis atau peringkat.',
+        'Your answers support reflection, not diagnosis or rankings.',
+      ),
+      resourceStatus(r),
+      '',
+      kind,
     );
   const questions = set.questions || [],
     answers = set.answers || [];
   const feedback =
     kind === 'habit' && answers.length
-      ? `<section class="card section-gap"><h2>${L('Satu kebiasaan yang bisa dilatih', 'One habit to practice')}</h2><ul class="guide-steps">${
-          questions
-            .filter((q) => Number(answers.find((a) => a.questionId === q.id)?.value) < 3)
-            .map((q) => `<li>${safe(questionText(q))}</li>`)
-            .join('') ||
-          `<li>${L('Pertahankan kebiasaan yang sudah membantu dan sesuaikan bila keadaan berubah.', 'Keep the habits that help you and adjust when circumstances change.')}</li>`
-        }</ul><p>${L('Pilih satu langkah kecil untuk target harianmu. Ini saran refleksi, bukan penilaian kemampuan.', 'Choose one small step for your daily goal. This is a reflection prompt, not an assessment of ability.')}</p></section>`
+      ? section(
+          L('Satu kebiasaan yang bisa dilatih', 'One habit to practice'),
+          `<ul class="guide-steps">${
+            questions
+              .filter((q) => Number(answers.find((a) => a.questionId === q.id)?.value) < 3)
+              .map((q) => `<li>${safe(questionText(q))}</li>`)
+              .join('') ||
+            `<li>${L('Pertahankan kebiasaan yang sudah membantu dan sesuaikan bila keadaan berubah.', 'Keep the habits that help you and adjust when circumstances change.')}</li>`
+          }</ul><p>${L('Pilih satu langkah kecil untuk target harianmu. Ini saran refleksi, bukan penilaian kemampuan.', 'Choose one small step for your daily goal. This is a reflection prompt, not an assessment of ability.')}</p>`,
+        )
       : '';
-  return appShell(
-    pageHeader(
-      kind === 'habit'
-        ? L('Kenali Kebiasaan Belajar', 'Understand Your Study Habits')
-        : L('Refleksi dan Evaluasi', 'Reflection and Evaluation'),
-      L(
-        'Jawabanmu menjadi bahan refleksi, bukan diagnosis atau peringkat.',
-        'Your answers support reflection, not diagnosis or rankings.',
-      ),
-    ) +
-      (set.previousResponse
-        ? `<section class="card section-gap">${notice(L('Pertanyaan sudah berubah. Isi jawaban untuk versi terbaru; jawaban sebelumnya ditampilkan dengan teks aslinya di bawah.', 'The questions have changed. Answer the latest version; your previous answers are shown below with their original wording.'))}<details><summary>${L('Jawaban versi sebelumnya', 'Previous response')} (${safe(set.previousResponse.version)})</summary><dl class="details-list">${set.previousResponse.answers.map((a) => `<dt>${safe(questionText(a))}</dt><dd>${safe(a.value)}</dd>`).join('')}</dl></details></section>`
-        : '') +
-      (!questions.length
-        ? notice(L('Belum ada pertanyaan aktif.', 'No active questions yet.'))
-        : `<form class="card" ${bindAction('submit', async function (event) {
-            event.preventDefault();
-            const submit = this.querySelector('[type=submit]');
-            if (submit.disabled) return;
-            submit.disabled = true;
-            const form = new FormData(this),
-              payload = {
-                version: set.version,
-                revision: set.revision ?? 0,
-                answers: questions.map((q) => ({
-                  questionId: q.id,
-                  value:
-                    kind === 'habit' ? Number(form.get(q.id)) : String(form.get(q.id) || '').trim(),
-                })),
-                share: form.get('share') === 'on',
-                allowAggregate: form.get('allowAggregate') === 'on',
-              };
-            try {
-              await writeResource('/student/questionnaires/' + kind, 'PUT', payload);
-              renderApp();
-              toast(L('Jawaban tersimpan.', 'Responses saved.'));
-            } catch (e) {
-              this.querySelector('[role=alert]').textContent = e.message;
-              submit.disabled = false;
-            }
-          })}>${questions
-            .map((q, i) => {
-              const answer = answers.find((a) => a.questionId === q.id)?.value;
-              return `<div class="question-card"><fieldset><legend>${i + 1}. ${safe(questionText(q))}</legend>${kind === 'habit' ? `<div class="opt">${[L('Tidak pernah', 'Never'), L('Kadang', 'Sometimes'), L('Sering', 'Often'), L('Selalu', 'Always')].map((text, index) => `<label><input type="radio" name="${safe(q.id)}" value="${index + 1}" ${Number(answer) === index + 1 ? 'checked' : ''} required><span>${text}</span></label>`).join('')}</div>` : `<textarea name="${safe(q.id)}" maxlength="5000" aria-label="${safe(questionText(q))}" ${q.required ? 'required' : ''}>${safe(answer)}</textarea>`}</fieldset></div>`;
-            })
-            .join(
-              '',
-            )}<div class="section-gap">${kind === 'reflection' ? `<label class="ck"><input type="checkbox" name="share" ${set.share ? 'checked' : ''}> ${L('Bagikan jawaban refleksi ini kepada guru BK.', 'Share these reflection answers with your counselor.')}</label>` : ''}<label class="ck"><input type="checkbox" name="allowAggregate" ${set.allowAggregate ? 'checked' : ''}> ${L('Izinkan jawaban digunakan dalam rekap kelas tanpa identitas.', 'Allow answers to contribute to class summaries without identifying me.')}</label></div><p class="note">${L('Rekap kelas hanya ditampilkan jika jumlah respons memenuhi batas kerahasiaan.', 'Class summaries are displayed only when the response count meets the privacy threshold.')}</p><p class="field-error" role="alert"></p><button class="btn section-gap" type="submit">${L('Simpan jawaban', 'Save answers')}</button></form>`) +
-      feedback,
+  const previous = set.previousResponse
+    ? section(
+        L('Jawaban versi sebelumnya', 'Previous response'),
+        `${notice(L('Pertanyaan sudah berubah. Isi jawaban untuk versi terbaru; jawaban sebelumnya ditampilkan dengan teks aslinya di bawah.', 'The questions have changed. Answer the latest version; your previous answers are shown below with their original wording.'))}<details><summary>${L('Jawaban versi sebelumnya', 'Previous response')} (${safe(set.previousResponse.version)})</summary><dl class="sw-details-list">${set.previousResponse.answers.map((a) => `<div><dt>${safe(questionText(a))}</dt><dd>${safe(a.value)}</dd></div>`).join('')}</dl></details>`,
+      )
+    : '';
+  const form = !questions.length
+    ? empty(
+        L('Belum ada pertanyaan aktif.', 'No active questions yet.'),
+        L(
+          'Pertanyaan yang disediakan guru akan muncul di sini.',
+          'Questions provided by your counselor will appear here.',
+        ),
+      )
+    : `<form ${bindAction('submit', async function (event) {
+        event.preventDefault();
+        const submit = this.querySelector('[type=submit]');
+        if (submit.disabled) return;
+        submit.disabled = true;
+        const form = new FormData(this),
+          payload = {
+            version: set.version,
+            revision: set.revision ?? 0,
+            answers: questions.map((q) => ({
+              questionId: q.id,
+              value:
+                kind === 'habit' ? Number(form.get(q.id)) : String(form.get(q.id) || '').trim(),
+            })),
+            share: form.get('share') === 'on',
+            allowAggregate: form.get('allowAggregate') === 'on',
+          };
+        try {
+          await writeResource('/student/questionnaires/' + kind, 'PUT', payload);
+          discardStudentDraft('questionnaire-' + kind);
+          renderApp();
+          toast(L('Jawaban tersimpan.', 'Responses saved.'));
+        } catch (e) {
+          this.querySelector('[role=alert]').textContent = e.message;
+          submit.disabled = false;
+        }
+      })}>${questions
+        .map((q, i) => {
+          const answer = answers.find((a) => a.questionId === q.id)?.value;
+          return `<div class="question-card sw-question"><fieldset><legend>${i + 1}. ${safe(questionText(q))}</legend>${kind === 'habit' ? `<div class="opt">${[L('Tidak pernah', 'Never'), L('Kadang', 'Sometimes'), L('Sering', 'Often'), L('Selalu', 'Always')].map((text, index) => `<label><input type="radio" name="${safe(q.id)}" value="${index + 1}" ${Number(answer) === index + 1 ? 'checked' : ''} required><span>${text}</span></label>`).join('')}</div>` : `<textarea name="${safe(q.id)}" rows="5" maxlength="5000" aria-label="${safe(questionText(q))}" ${q.required ? 'required' : ''}>${safe(answer)}</textarea>`}</fieldset></div>`;
+        })
+        .join(
+          '',
+        )}<div class="sw-consent">${kind === 'reflection' ? `${badge({ label: answers.length ? (set.share ? L('Tersimpan sebagai dibagikan', 'Saved as shared') : L('Tersimpan sebagai pribadi', 'Saved as private')) : L('Belum ada jawaban tersimpan', 'No saved responses'), icon: 'shield-check' })}<label class="ck"><input type="checkbox" name="share" ${set.share ? 'checked' : ''}>${L('Bagikan jawaban refleksi ini kepada guru BK.', 'Share these reflection answers with your counselor.')}</label><p class="ds-help">${L('Pilihan berbagi berlaku setelah disimpan. Nama disamarkan; kelas atau tulisan masih mungkin dikenali.', 'Sharing applies after saving. Names are hidden; class or writing may still identify you.')}</p>` : ''}<label class="ck"><input type="checkbox" name="allowAggregate" ${set.allowAggregate ? 'checked' : ''}>${L('Izinkan jawaban digunakan dalam rekap kelas tanpa identitas.', 'Allow answers to contribute to class summaries without identifying me.')}</label><p class="ds-help">${L('Rekap kelas hanya ditampilkan jika jumlah respons memenuhi batas kerahasiaan.', 'Class summaries are displayed only when the response count meets the privacy threshold.')}</p></div><p class="field-error" role="alert"></p><button class="btn section-gap" type="submit">${L('Simpan jawaban', 'Save answers')}</button></form>`;
+  return studentPage(
+    title,
+    L(
+      'Jawabanmu menjadi bahan refleksi, bukan diagnosis atau peringkat.',
+      'Your answers support reflection, not diagnosis or rankings.',
+    ),
+    `<div class="sw-read">${previous}${section(kind === 'habit' ? L('Kenali ritme belajarmu', 'Understand your study rhythm') : L('Ruang refleksi pribadi', 'Your reflection space'), draft(form, 'questionnaire-' + kind + ':' + set.version + ':' + (set.revision ?? 0)), { description: `${questions.length} ${L('pertanyaan · versi', 'questions · version')} ${set.version}` })}${feedback}</div>`,
+    '',
+    kind,
   );
 }
-
 let needsClass = '',
   needsFrom = '',
   needsTo = '';

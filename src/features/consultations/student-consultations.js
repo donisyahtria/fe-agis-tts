@@ -1,3 +1,20 @@
+import {
+  studentPage,
+  section,
+  empty,
+  draft,
+  linkTo,
+  discardStudentDraft,
+  icon,
+} from '../../components/student-workspace.js';
+import {
+  button as uiButton,
+  input as uiInput,
+  select as uiSelect,
+  textarea,
+  checkbox,
+  badge,
+} from '../../components/ui/components.js';
 import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menampilkan konsultasi, balasan, dan pengingat BK pribadi siswa.
@@ -23,68 +40,52 @@ import { flushChanges, refreshData, saveChanges } from '../../services/sync.js';
  */
 function renderStudentConsultations() {
   const m = getCurrentStudent();
-  return appShell(
-    pageHeader(
-      translate('navHubungi'),
-      appState.language === 'id'
-        ? 'Kirim pesan konsultasi dan atur pengingat jadwal BK daringmu sendiri.'
-        : 'Send consultation messages and set personal reminders for your online counseling sessions.',
-    ) +
-      `<div class="grid g2">
-      <div class="card">
-        <h3>✉️ ${appState.language === 'id' ? 'Kirim Pesan ke Guru BK' : 'Message School Counselor'}</h3>
-        <label>${appState.language === 'id' ? 'Topik' : 'Topic'}</label>
-        <select id="tp">${['Membagi waktu', 'Sulit fokus / HP', 'Memulai belajar', 'Mengulang materi', 'Jadwal BK Daring', 'Lainnya'].map((o) => `<option>${o}</option>`).join('')}</select>
-        <label>${appState.language === 'id' ? 'Pesanmu' : 'Your message'}</label>
-        <textarea id="pm" placeholder="${appState.language === 'id' ? 'Tulis pesan atau ajukan jadwal konseling daring…' : 'Write your message or request an online counseling time…'}"></textarea>
-        <label class="ck"><input type="checkbox" id="bs"><span>${appState.language === 'id' ? 'Bagikan refleksi mingguan saya' : 'Attach my weekly reflection'}</span></label>
-        <button class="btn t" ${bindAction('click', function (event) {
-          sendMessage();
-        })}>${appState.language === 'id' ? 'Kirim Pesan' : 'Send Message'}</button>
-        <p class="note">${appState.language === 'id' ? 'Guru hanya melihat pesan dan refleksi yang kamu kirim.' : 'Your counselor only sees messages and reflections you choose to send.'}</p>
-      </div>
-
-      <div>
-        <div class="card" style="background:var(--pl)">
-          <div class="row" style="justify-content:space-between">
-            <h3>📅 ${appState.language === 'id' ? 'Pengingat Jadwal BK Daring' : 'Online Counseling Reminders'}</h3>
-            <button class="btn sm" ${bindAction('click', function (event) {
-              enableNotifications();
-            })}>🔔</button>
-          </div>
-          <p class="muted" style="font-size:.82rem;margin-top:4px">${appState.language === 'id' ? 'Catat janji konseling daring agar kamu mendapat pengingat tepat waktu.' : 'Log your agreed online counseling appointment for timely reminders.'}</p>
-          <input type="text" id="sbk-top" placeholder="${appState.language === 'id' ? 'Topik / Link Konseling Daring' : 'Online Session Topic / Link'}" style="margin-top:10px">
-          <div class="grid g3" style="gap:8px;margin-top:8px">
-
-            <input type="date" id="sbk-date" value="${localDate()}">
-            <input type="time" id="sbk-time" value="15:30">
-          </div>
-          <button class="btn sm" style="margin-top:10px" ${bindAction('click', function (event) {
-            addStudentReminder();
-          })}>+ ${appState.language === 'id' ? 'Tambah Pengingat BK' : 'Add Counseling Reminder'}</button>
-          <div style="margin-top:12px">
-            ${(m.bkReminders || [])
-              .map(
-                (r) => `
-              <div class="item">
-                <div class="tt">
-                  <div>${escapeHtml(r.topic)}</div>
-                  <div class="muted" style="font-size:.78rem">🗓 ${escapeHtml(displayDay(r.day, appState.language))}, ${escapeHtml(r.date)} • ⏰ ${escapeHtml(r.time)}</div>
-                </div>
-                <button class="btn d sm" ${bindAction('click', function (event) {
-                  deleteStudentReminder(r.id);
-                })}>✕</button>
-              </div>
-            `,
-              )
-              .join('')}
-          </div>
-        </div>
-
-        <h3 style="margin:18px 0 10px">${appState.language === 'id' ? 'Riwayat Pesanku' : 'My Messages'}</h3>
-        ${m.outbox.map((o) => `<div class="msg"><span class="chip">${escapeHtml(o.topic)}</span><p style="margin-top:6px">${escapeHtml(o.text)}</p>${o.reply ? `<p style="margin-top:8px;padding:10px;background:var(--tl);border-radius:12px">💬 <b>${appState.language === 'id' ? 'Balasan guru:' : 'Counselor reply:'}</b> ${escapeHtml(o.reply)}</p>` : `<p class="muted" style="font-size:.8rem;margin-top:6px">${appState.language === 'id' ? 'Menunggu balasan…' : 'Awaiting reply…'}</p>`}</div>`).join('') || `<p class="muted">${appState.language === 'id' ? 'Belum ada pesan.' : 'No messages yet.'}</p>`}
-      </div>
-    </div>`,
+  const topics = [
+    'Membagi waktu',
+    'Sulit fokus / HP',
+    'Memulai belajar',
+    'Mengulang materi',
+    'Jadwal BK Daring',
+    'Lainnya',
+  ];
+  const english = [
+    'Managing time',
+    'Focus / phone distractions',
+    'Starting to study',
+    'Reviewing material',
+    'Online counseling schedule',
+    'Other',
+  ];
+  const form = `<div class="sw-fields">${uiSelect({ id: 'tp', label: L('Topik', 'Topic'), options: topics.map((t, i) => [t, L(t, english[i])]), value: topics[0] })}${textarea({ id: 'pm', label: L('Pesanmu', 'Your message'), rows: 6, placeholder: L('Tulis pesan atau ajukan jadwal konseling daring…', 'Write your message or request an online counseling time…') })}${checkbox({ id: 'bs', label: L('Bagikan refleksi mingguan saya', 'Attach my weekly reflection'), help: L('Opsional. Lampiran pesan terkait identitas pengirim.', 'Optional. Message attachments are linked to the sender’s identity.') })}${uiButton({ label: L('Kirim Pesan', 'Send Message'), icon: 'mail', onClick: sendMessage })}<p class="ds-help">${L('Guru hanya melihat pesan dan refleksi yang kamu kirim. Konsultasi menampilkan nama dan kelasmu.', 'Your counselor sees messages and reflections you send. Consultations show your name and class.')}</p></div>`;
+  const history = m.outbox
+    .map(
+      (o) =>
+        `<article class="sw-message"><div class="sw-section-head"><h3>${escapeHtml(o.topic)}</h3>${badge({ label: o.reply ? L('Balasan tersedia', 'Reply available') : L('Menunggu balasan…', 'Awaiting reply…'), tone: o.reply ? 'success' : 'neutral' })}</div>${o.status ? `<p class="ds-help">${L('Status', 'Status')}: ${escapeHtml(o.status)}</p>` : ''}<p>${escapeHtml(o.text)}</p>${o.reply ? `<div class="sw-reply"><strong>${L('Balasan guru:', 'Counselor reply:')}</strong><p>${escapeHtml(o.reply)}</p></div>` : `<p class="ds-help">${L('Pesan terkirim. Periksa kembali untuk melihat balasan guru.', 'Message sent. Check back for your counselor’s reply.')}</p>`}</article>`,
+    )
+    .join('');
+  const reminders = (m.bkReminders || [])
+    .map(
+      (r) =>
+        `<div class="sw-task"><div><h3>${escapeHtml(r.topic)}</h3><p class="ds-muted">${escapeHtml(displayDay(r.day, appState.language))}, ${escapeHtml(r.date)} · ${escapeHtml(r.time)}</p></div>${uiButton({ label: L('Hapus pengingat', 'Delete reminder'), variant: 'ghost', icon: 'trash-2', onClick: () => deleteStudentReminder(r.id) })}</div>`,
+    )
+    .join('');
+  const reminderForm = `<div class="sw-fields">${uiInput({ id: 'sbk-top', label: L('Topik / Link Konseling Daring', 'Online Session Topic / Link') })}<div class="sw-two">${uiInput({ id: 'sbk-date', label: L('Tanggal', 'Date'), type: 'date', value: localDate() })}${uiInput({ id: 'sbk-time', label: L('Jam', 'Time'), type: 'time', value: '15:30' })}</div>${uiButton({ label: L('Tambah Pengingat BK', 'Add Counseling Reminder'), variant: 'secondary', icon: 'plus', onClick: addStudentReminder })}</div>`;
+  return studentPage(
+    translate('navHubungi'),
+    L(
+      'Kirim pesan konsultasi. Guru BK dapat membalas saat tersedia.',
+      'Send a consultation message. Your counselor can reply when available.',
+    ),
+    `<div class="sw-hint">${icon('info')}<p>${L('Pesan konsultasi bukan live chat. Gunakan “Perbarui data” untuk memeriksa balasan terbaru.', 'Consultation messages are not live chat. Use “Refresh data” to check for new replies.')}</p></div><div class="sw-layout"><div>${section(L('Riwayat Pesanku', 'My Messages'), history || empty(L('Belum ada pesan.', 'No messages yet.'), L('Saat kamu mengirim konsultasi, pesan dan balasan akan tersedia di sini.', 'Your sent consultations and replies will appear here.')))}</div><div>${section(L('Kirim Pesan ke Guru BK', 'Message School Counselor'), draft(form, 'consultation'))}</div></div>${section(L('Pengingat Jadwal BK Daring', 'Online Counseling Reminders'), `<div class="sw-two"><div>${reminders || empty(L('Belum ada pengingat pribadi', 'No personal reminders yet'), L('Catat jadwal yang telah disepakati agar lebih mudah diingat.', 'Record an agreed time so it is easier to remember.'))}</div>${draft(reminderForm, 'counseling-reminder')}</div><div class="sw-spaced">${linkTo('jadwal-bk', L('Buka jadwal BK bersama', 'Open counseling appointments'))}</div>`, { description: L('Catatan pengingat pribadi, terpisah dari pengajuan janji bersama. Notifikasi memerlukan izin dan tab terbuka.', 'Personal reminders, separate from shared appointment requests. Notifications require permission and an open tab.'), actions: uiButton({ label: L('Aktifkan notifikasi', 'Enable notifications'), variant: 'ghost', icon: 'clock', onClick: enableNotifications }) })}`,
+    uiButton({
+      label: L('Tulis pesan', 'Write a message'),
+      icon: 'mail',
+      onClick: () => {
+        document.getElementById('pm').scrollIntoView({ block: 'center' });
+        document.getElementById('pm').focus({ preventScroll: true });
+      },
+    }),
+    'consultation',
   );
 }
 /**
@@ -106,6 +107,7 @@ function addStudentReminder() {
     fired: false,
   });
   saveChanges();
+  discardStudentDraft('counseling-reminder');
   renderApp();
   toast('Pengingat BK Daring disimpan! 🔔');
 }
@@ -148,6 +150,7 @@ async function sendMessage() {
     });
     pendingMessage = null;
     await refreshData();
+    discardStudentDraft('consultation');
     renderApp();
     toast(L('Pesan terkirim ke guru BK.', 'Message sent to your counselor.'));
   } catch (e) {

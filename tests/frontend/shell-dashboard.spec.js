@@ -320,7 +320,7 @@ test('long agenda remains bounded, missing tips stay empty and English controls 
   );
   await page.getByRole('button', { name: 'Open planner', exact: true }).click();
   await expect(page.locator('#nt')).toBeVisible();
-  await expect(page.locator('.item input[type=checkbox]')).toHaveCount(7);
+  await expect(page.locator('.sw-check-row input[type=checkbox]')).toHaveCount(7);
   expect(errors).toEqual([]);
 });
 test('mobile language + menu/profile preserve unsaved text, selections and sharing without writes', async ({

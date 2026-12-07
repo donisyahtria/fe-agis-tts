@@ -1,3 +1,12 @@
+import {
+  studentPage,
+  section,
+  empty,
+  linkTo,
+  icon,
+  safe,
+} from '../../components/student-workspace.js';
+import { label as L } from '../../components/resource-ui.js';
 /**
  * TUJUAN: Menghitung dan menampilkan persentase tugas selesai dalam tujuh hari terakhir.
  * DIPANGGIL DARI: Router untuk capaian; student-dashboard juga memakai weeklyCompletion().
@@ -22,48 +31,47 @@ function weeklyCompletion(m) {
  * Susun capaian tujuh hari dan saran berdasarkan batas 75%. Menit fokus yang ditampilkan adalah total tersimpan, tidak disaring mingguan.
  */
 function renderProgressPage() {
-  const m = getCurrentStudent();
-  const pct = weeklyCompletion(m);
-  const isMaximal = pct >= 75;
+  const m = getCurrentStudent(),
+    pct = weeklyCompletion(m),
+    isMaximal = pct >= 75;
   const tasks = weeklyTasks(m),
     dn = tasks.filter((x) => x.done).length,
     tot = tasks.length;
-  return appShell(
-    pageHeader(translate('weeklyTitle'), translate('weeklySub')) +
-      `<div class="grid g3">
-      <div class="card" style="background:var(--pl)"><span class="muted">${appState.language === 'id' ? 'Keterlaksanaan Jadwal' : 'Schedule Completion'}</span><h2 style="font-size:2.1rem;margin-top:4px">${pct}%</h2></div>
-      <div class="card" style="background:var(--tl)"><span class="muted">${appState.language === 'id' ? 'Tugas Selesai Minggu Ini' : 'Tasks Completed'}</span><h2 style="font-size:2.1rem;margin-top:4px">${dn} / ${tot}</h2></div>
-      <div class="card" style="background:var(--yl)"><span class="muted">${appState.language === 'id' ? 'Total Waktu Fokus' : 'Total Focus Time'}</span><h2 style="font-size:2.1rem;margin-top:4px">${m.focus} mnt</h2></div>
-    </div>
-
-    <div class="card" style="margin-top:20px;border-width:2px;border-color:${isMaximal ? 'var(--t)' : 'var(--o)'};background:${isMaximal ? 'linear-gradient(135deg,#ECFDF5,#CCFBF1)' : 'linear-gradient(135deg,#FFF7ED,#FFEDD5)'}">
-      <span class="chip ${isMaximal ? 't' : 'o'}">${isMaximal ? (appState.language === 'id' ? 'Evaluasi 1 Minggu: Maksimal' : '7-Day Result: Optimal') : appState.language === 'id' ? 'Evaluasi 1 Minggu: Perlu Penyesuaian' : '7-Day Result: Needs Adjustment'}</span>
-      <h2 style="margin-top:12px">${isMaximal ? translate('weeklyHighTitle') : translate('weeklyLowTitle')}</h2>
-      <p style="margin:10px 0 18px;font-size:1.02rem">${isMaximal ? translate('weeklyHighMsg') : translate('weeklyLowMsg')}</p>
-      <div class="row">
-        ${
-          isMaximal
-            ? `<button class="btn t" data-route="refleksi" ${bindAction('click', function (event) {
-                navigate('refleksi');
-              })}>${translate('weeklyHighCta')}</button><button class="btn g" data-route="rencana" ${bindAction(
-                'click',
-                function (event) {
-                  navigate('rencana');
-                },
-              )}>${appState.language === 'id' ? 'Lihat Jadwal Pekan Depan' : 'View Next Week Plan'}</button>`
-            : `<button class="btn o" data-route="rencana" ${bindAction('click', function (event) {
-                navigate('rencana');
-              })}>${translate('weeklyLowCta')}</button><button class="btn g" data-route="panduan" ${bindAction(
-                'click',
-                function (event) {
-                  navigate('panduan');
-                },
-              )}>${appState.language === 'id' ? 'Baca Tips Mulai Belajar' : 'Read Study Start Tips'}</button>`
-        }
-      </div>
-    </div>
-
-`,
+  const state = !tot
+    ? L('Belum ada aktivitas belajar tercatat', 'No study activity recorded yet')
+    : dn === 0
+      ? L('Siap untuk langkah pertama', 'Ready for your first step')
+      : dn === tot
+        ? L('Seluruh aktivitas selesai', 'All activities completed')
+        : L('Sedang bertumbuh', 'Making progress');
+  const hero = !tot
+    ? empty(
+        state,
+        L(
+          'Saat tugas mulai tercatat, perkembangan tujuh hari terakhirmu akan terlihat di sini.',
+          'Once tasks are recorded, your last seven days of progress will appear here.',
+        ),
+        'rencana',
+        L('Buka perencana', 'Open planner'),
+      )
+    : `<section class="sw-progress-hero"><div><p class="ds-eyebrow">${state}</p><h2 class="sw-stat">${pct}%</h2><label for="weekly-progress">${L('Keterlaksanaan jadwal', 'Schedule completion')}</label><progress id="weekly-progress" max="100" value="${pct}"></progress></div><div><h2>${dn} / ${tot}</h2><p>${L('tugas selesai · hari ini dan enam hari sebelumnya', 'tasks completed · today and the previous six days')}</p><p class="ds-help">${L('Dihitung dari tugas Perencana & Alarm, terpisah dari Target Harian.', 'Calculated from Planner & Alarms tasks, separately from Daily Goals.')}</p></div></section>`;
+  const evaluation = tot
+    ? section(
+        isMaximal ? translate('weeklyHighTitle') : translate('weeklyLowTitle'),
+        `<p>${isMaximal ? translate('weeklyHighMsg') : translate('weeklyLowMsg')}</p><div class="sw-actions sw-spaced">${isMaximal ? linkTo('refleksi', translate('weeklyHighCta')) + linkTo('rencana', L('Lihat Jadwal Pekan Depan', 'View Next Week Plan')) : linkTo('rencana', translate('weeklyLowCta')) + linkTo('panduan', L('Baca Tips Mulai Belajar', 'Read Study Start Tips'))}</div>`,
+        {
+          description: isMaximal
+            ? L('Evaluasi 1 Minggu: Maksimal', '7-Day Result: Optimal')
+            : L('Evaluasi 1 Minggu: Perlu Penyesuaian', '7-Day Result: Needs Adjustment'),
+        },
+      )
+    : '';
+  return studentPage(
+    translate('weeklyTitle'),
+    translate('weeklySub'),
+    `${hero}<div class="sw-layout sw-spaced"><div>${evaluation}${section(L('Aktivitas tujuh hari terakhir', 'Activities in the last seven days'), tasks.map((task) => `<div class="sw-check-row">${icon(task.done ? 'circle-check' : 'clock')}<div><strong>${safe(task.t)}</strong><p class="ds-muted">${safe(task.date || '')} · ${task.done ? L('Selesai', 'Completed') : L('Belum selesai', 'Not completed')}</p></div></div>`).join('') || `<p class="ds-muted">${L('Belum ada tugas dalam periode ini.', 'No tasks in this period.')}</p>`)}</div><div>${section(L('Ruang untuk fokus', 'Room to focus'), `<p class="sw-stat">${m.focus}</p><p>${L('menit fokus kumulatif', 'cumulative focus minutes')}</p><p class="ds-help">${L('Total seluruh sesi yang selesai, bukan statistik mingguan.', 'Total across completed sessions, not a weekly statistic.')}</p>${linkTo('fokus', L('Buka mode fokus', 'Open focus mode'))}`)}</div></div>`,
+    '',
+    'progress',
   );
 }
 export { weeklyCompletion, renderProgressPage };

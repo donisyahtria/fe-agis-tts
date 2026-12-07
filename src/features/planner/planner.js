@@ -1,3 +1,17 @@
+import {
+  studentPage,
+  section,
+  empty,
+  draft,
+  linkTo,
+  discardStudentDraft,
+} from '../../components/student-workspace.js';
+import {
+  button as uiButton,
+  input as uiInput,
+  checkbox as uiCheckbox,
+  badge,
+} from '../../components/ui/components.js';
 /**
  * TUJUAN: Menampilkan tujuan belajar, blok jadwal, dan daftar tugas serta aksi perubahannya.
  * DIPANGGIL DARI: Router untuk rencana; bindAction menghubungkan input/tombol dengan aksi di file ini.
@@ -26,146 +40,85 @@ const weekDays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum'],
  * Susun input tujuan, blok jadwal, form tugas, dan daftar prioritas. Callback mengubah data siswa lalu memanggil saveChanges(); renderer sendiri mengembalikan HTML.
  */
 function renderPlannerPage() {
-  const m = getCurrentStudent();
-  // Salin array sebelum sort agar urutan tasks di state tidak ikut berubah hanya karena dirender.
-  // Skor prioritas = penting * 2 + mendesak: nilai 3, 2, 1, 0 ditampilkan dari terbesar.
-  const ord = sortTasks(m.tasks);
-  const weekly = weeklyTasks(m);
-  // lab mengembalikan pasangan [teks label, kelas warna] untuk tiap kombinasi penting/mendesak.
-  const lab = (tk) =>
-    tk.imp && tk.urg
-      ? [appState.language === 'id' ? 'Kerjakan sekarang' : 'Do now', 'o']
-      : tk.imp
-        ? [appState.language === 'id' ? 'Jadwalkan' : 'Schedule', 't']
-        : tk.urg
-          ? [appState.language === 'id' ? 'Selesaikan cepat' : 'Do soon', 'y']
-          : [appState.language === 'id' ? 'Bisa ditunda' : 'Defer', ''];
-  return appShell(
-    pageHeader(
-      translate('navRencana'),
-      appState.language === 'id'
-        ? 'Susun jadwal yang fleksibel. Pengingat bekerja saat halaman ini terbuka; suara dan notifikasi mengikuti izin browser.'
-        : 'Plan flexible study blocks. Reminders work while this page is open, subject to browser permissions.',
-      `<div class="row">
-        <button class="btn t sm" ${bindAction('click', function (event) {
-          enableNotifications();
-        })}>${appState.remindersEnabled ? translate('notifActive') : translate('notifEnable')}</button>
-        <button class="btn g sm" ${bindAction('click', function (event) {
-          playAlarmSound('bell');
-          toast('🔊 Alarm berbunyi!');
-        })}>${translate('testAlarm')}</button>
-      </div>`,
-    ) +
-      `<p class="notice">${L('Target bertanggal, jadwal tujuh hari, dan arsip evaluasi tersedia pada menu Target Harian.', 'Dated goals, seven-day schedules, and reflection history are in Daily Goals.')} ${button(L('Buka target harian', 'Open daily goals'), () => navigate('target-harian'))}</p><div class="card">
-      <h3>🎯 ${appState.language === 'id' ? 'Tujuan pekan ini' : 'This week’s goal'}</h3>
-      <input type="text" id="goal" value="${escapeHtml(m.goal)}" placeholder="${appState.language === 'id' ? 'mis. belajar 30 menit setiap hari' : 'e.g. study 30 minutes every day'}" style="margin-top:10px" ${bindAction(
-        'change',
-        function (event) {
-          // Event change menyimpan nilai ketika perubahan input dikonfirmasi/kehilangan fokus, bukan tiap ketikan.
+  const m = getCurrentStudent(),
+    ord = sortTasks(m.tasks),
+    weekly = weeklyTasks(m);
+  const priority = (task) =>
+    task.imp && task.urg
+      ? L('Kerjakan sekarang', 'Do now')
+      : task.imp
+        ? L('Jadwalkan', 'Schedule')
+        : task.urg
+          ? L('Selesaikan cepat', 'Do soon')
+          : L('Bisa ditunda', 'Defer');
+  const tasks = ord
+    .map(
+      (tk) =>
+        `<article class="sw-task"><div><h3>${escapeHtml(tk.t)}</h3><div class="sw-task-meta"><span>${escapeHtml(displayDay(tk.day, appState.language))} ${escapeHtml(tk.date || '')} · ${escapeHtml(tk.time || '')}</span>${badge({ label: priority(tk), tone: tk.imp && tk.urg ? 'warning' : 'neutral' })}${tk.remind ? badge({ label: L('Pengingat aktif', 'Reminder on'), icon: 'clock' }) : ''}${tk.done ? badge({ label: L('Selesai', 'Completed'), tone: 'success' }) : ''}</div></div><div class="sw-actions">${uiButton({ label: L('Edit', 'Edit'), variant: 'ghost', icon: 'settings-2', onClick: () => editTask(tk) })}${uiButton({ label: L('Hapus', 'Delete'), variant: 'ghost', icon: 'trash-2', onClick: () => deleteTask(tk.id) })}</div></article>`,
+    )
+    .join('');
+  const form = `<div class="sw-fields">${uiInput({ id: 'nt', label: L('Nama Kegiatan / Tugas', 'Task / Study Activity'), placeholder: L('mis. Latihan Soal Fisika Bab 3', 'e.g. Physics Chapter 3 Practice') })}<div class="sw-two">${uiInput({ id: 'ndate', type: 'date', label: L('Tanggal', 'Date'), value: localDate() })}${uiInput({ id: 'ntime', type: 'time', label: L('Jam', 'Time'), value: '19:00' })}</div><div>${uiCheckbox({ id: 'ni', label: L('Penting', 'Important'), checked: true })}${uiCheckbox({ id: 'nu', label: L('Mendesak', 'Urgent') })}${uiCheckbox({ id: 'nrem', label: L('Aktifkan Alarm & Notifikasi HP', 'Enable Mobile Alarm & Notification'), checked: true })}</div>${uiButton({ label: L('Simpan & Pasang Pengingat', 'Save & Set Reminder'), icon: 'plus', onClick: addTask })}</div>`;
+  const checklist = weekly
+    .map(
+      (tk) =>
+        `<div class="sw-check-row" data-done="${Boolean(tk.done)}"><label><input type="checkbox" ${tk.done ? 'checked' : ''} ${bindAction('change', () => toggleTask(tk.id))}><span>${escapeHtml(tk.t)}</span></label></div>`,
+    )
+    .join('');
+  const schedule = `<div class="sw-week">${weekDays
+    .map(
+      (d) =>
+        `<div class="sw-day"><h3>${L(d, { Sen: 'Mon', Sel: 'Tue', Rab: 'Wed', Kam: 'Thu', Jum: 'Fri' }[d])}</h3>${dayPeriods
+          .map(
+            (period) =>
+              `<label>${L(period, period === 'Sore' ? 'Afternoon' : 'Evening')}<select ${bindAction(
+                'change',
+                function () {
+                  setScheduleBlock(d + period, this.value);
+                },
+              )}>${activityTypes.map((type) => `<option value="${escapeHtml(type)}" ${m.plan[d + period] === type ? 'selected' : ''}>${L(type, { '—': '—', Belajar: 'Study', Tugas: 'Assignment', Istirahat: 'Break' }[type])}</option>`).join('')}</select></label>`,
+          )
+          .join('')}</div>`,
+    )
+    .join('')}</div>`;
+  return studentPage(
+    translate('navRencana'),
+    L(
+      'Susun satu langkah, beri waktu, dan jalani dengan ritmemu.',
+      'Plan one step, make time for it, and find your rhythm.',
+    ),
+    `<div class="sw-layout"><div class="sw-stack">${section(L('Daftar Prioritas & Pengingat', 'Priority & Reminder List'), tasks || empty(L('Mulai dari satu kegiatan', 'Start with one activity'), L('Tambahkan tugas melalui formulir di halaman ini.', 'Add a task using the form on this page.')), { description: L('Penting/mendesak diutamakan; prioritas sama diurutkan berdasarkan tenggat.', 'Important/urgent tasks come first; equal priorities follow the nearest deadline.') })}${section(L('Checklist Belajar Minggu Ini', 'Weekly Study Checklist'), checklist || empty(L('Belum ada aktivitas belajar tercatat', 'No study activity recorded yet'), L('Checklist memakai tugas hari ini dan enam hari sebelumnya.', 'This checklist uses tasks from today and the previous six days.')), { description: weekly.length ? `${weekly.filter((t) => t.done).length} ${L('dari', 'of')} ${weekly.length} ${L('selesai · tujuh hari terakhir', 'completed · last seven days')}` : '' })}</div><div class="sw-stack">${section(L('Tambah tugas', 'Add a task'), draft(form, 'planner-task'), { description: L('Tetap buka aplikasi untuk pengingat; browser dapat menunda alarm di latar belakang.', 'Keep the app open for reminders; background tabs may delay alarms.') })}${section(
+      L('Tujuan pekan ini', 'This week’s goal'),
+      uiInput({
+        id: 'goal',
+        label: L('Tujuan belajar', 'Study goal'),
+        value: m.goal,
+        placeholder: L('mis. belajar 30 menit setiap hari', 'e.g. study 30 minutes every day'),
+        onChange: function () {
           getCurrentStudent().goal = this.value;
           saveChanges();
           toast(L('Tujuan tersimpan', 'Goal queued for saving'));
         },
-      )}>
-    </div>
-
-    <div class="card" style="margin-top:18px">
-      <h3>⏰ ${appState.language === 'id' ? 'Tambah Tugas & Pengingat Alarm HP' : 'Add Task & Mobile Alarm Reminder'}</h3>
-      <p class="muted" style="font-size:.85rem">${appState.language === 'id' ? 'Atur tanggal dan jam. Tetap buka halaman ini agar pengingat bisa diperiksa. Browser dapat menunda alarm di latar belakang.' : 'Set a date and time. Keep this page open for reminders; background tabs may be delayed by the browser.'}</p>
-      <div class="grid g2" style="margin-top:10px">
-        <div>
-          <label style="margin-top:0">${appState.language === 'id' ? 'Nama Kegiatan / Tugas' : 'Task / Study Activity'}</label>
-          <input type="text" id="nt" placeholder="${appState.language === 'id' ? 'mis. Latihan Soal Fisika Bab 3' : 'e.g. Physics Chapter 3 Practice'}">
-        </div>
-        <div class="grid g2" style="gap:8px">
-          <div>
-            <label style="margin-top:0">${appState.language === 'id' ? 'Tanggal' : 'Date'}</label>
-            <input type="date" id="ndate" value="${localDate()}">
-          </div>
-          <div>
-            <label style="margin-top:0">${appState.language === 'id' ? 'Jam' : 'Time'}</label>
-            <input type="time" id="ntime" value="19:00">
-          </div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <label class="row" style="margin:0"><input type="checkbox" id="ni" checked> ${appState.language === 'id' ? 'Penting' : 'Important'}</label>
-        <label class="row" style="margin:0"><input type="checkbox" id="nu"> ${appState.language === 'id' ? 'Mendesak' : 'Urgent'}</label>
-        <label class="row" style="margin:0"><input type="checkbox" id="nrem" checked> 🔔 ${appState.language === 'id' ? 'Aktifkan Alarm & Notifikasi HP' : 'Enable Mobile Alarm & Notification'}</label>
-        <button class="btn sm" ${bindAction('click', function (event) {
-          addTask();
-        })}>+ ${appState.language === 'id' ? 'Simpan & Pasang Pengingat' : 'Save & Set Reminder'}</button>
-      </div>
-    </div>
-
-    <div class="grid g2" style="margin-top:18px">
-      <div class="card">
-        <h3>📋 ${appState.language === 'id' ? 'Daftar Prioritas & Pengingat' : 'Priority & Reminder List'}</h3>
-        <p class="muted">${L('Penting/mendesak diutamakan; pada prioritas yang sama, tenggat lebih dekat tampil lebih dulu.', 'Important/urgent tasks come first; equal priorities are ordered by the nearest deadline.')}</p>
-        <div style="margin-top:12px">
-          ${
-            ord
-              .map(
-                (tk) => `
-            <div class="item" style="align-items:flex-start">
-              <div class="tt">
-                <div>${escapeHtml(tk.t)}</div>
-                <div class="muted" style="font-size:.78rem;margin-top:2px">
-                  🗓 ${escapeHtml(displayDay(tk.day, appState.language))} ${escapeHtml(tk.date || '')} • ⏰ ${escapeHtml(tk.time || '')}
-                  ${tk.remind ? `<span class="chip t" style="margin-left:4px">🔔 Alarm ON</span>` : ''}
-                </div>
-              </div>
-              <span class="chip ${lab(tk)[1]}">${lab(tk)[0]}</span>
-              ${button(L('Edit', 'Edit'), () => editTask(tk))}
-              <button class="btn d sm" ${bindAction('click', function (event) {
-                deleteTask(tk.id);
-              })}>✕</button>
-            </div>
-          `,
-              )
-              .join('') ||
-            `<p class="muted">${appState.language === 'id' ? 'Belum ada tugas.' : 'No tasks yet.'}</p>`
-          }
-        </div>
-      </div>
-      <div class="card">
-        <h3>✅ ${appState.language === 'id' ? 'Checklist Belajar Minggu Ini' : 'Weekly Study Checklist'}</h3>
-        <div style="margin-top:12px">
-          ${weekly
-            .map(
-              (tk) =>
-                `<div class="item ${tk.done ? 'done' : ''}"><input type="checkbox" ${tk.done ? 'checked' : ''} ${bindAction(
-                  'change',
-                  function (event) {
-                    toggleTask(tk.id);
-                  },
-                )}><span class="tt">${escapeHtml(tk.t)}</span></div>`,
-            )
-            .join('')}
-        </div>
-        <p class="muted" style="font-size:.85rem">${weekly.filter((x) => x.done).length} ${appState.language === 'id' ? 'dari' : 'of'} ${weekly.length} ${appState.language === 'id' ? 'selesai' : 'completed'}</p>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:18px;overflow:auto">
-      <h3>🗓 ${appState.language === 'id' ? 'Jadwal Blok Waktu Mingguan' : 'Weekly Time-Block Schedule'}</h3>
-      <table class="sched" style="margin-top:10px">
-        <tr><th></th>${weekDays.map((d) => `<th>${appState.language === 'id' ? d : { Sen: 'Mon', Sel: 'Tue', Rab: 'Wed', Kam: 'Thu', Jum: 'Fri' }[d]}</th>`).join('')}</tr>
-        ${dayPeriods
-          .map(
-            (s) =>
-              `<tr><td><b>${L(s, s === 'Sore' ? 'Afternoon' : 'Evening')}</b></td>${weekDays
-                .map(
-                  (d) =>
-                    `<td><select ${bindAction('change', function (event) {
-                      setScheduleBlock(`${d}${s}`, this.value);
-                    })}>${activityTypes.map((ty) => `<option value="${ty}" ${m.plan[d + s] === ty ? 'selected' : ''}>${appState.language === 'id' ? ty : { '?': '?', Belajar: 'Study', Tugas: 'Assignment', Istirahat: 'Break' }[ty]}</option>`).join('')}</select></td>`,
-                )
-                .join('')}</tr>`,
-          )
-          .join('')}
-      </table>
-    </div>`,
+      }) +
+        `<p class="ds-help">${L('Perubahan tujuan masuk antrean simpan ketika kamu meninggalkan isian.', 'Goal changes are queued for saving when you leave the field.')}</p>`,
+    )}</div></div>${section(L('Jadwal Blok Waktu Mingguan', 'Weekly Time-Block Schedule'), schedule, { description: L('Lima hari, dua periode. Target bertanggal dan jadwal tujuh hari tetap berada di workspace terpisah.', 'Five days, two periods. Dated goals and seven-day schedules remain in a separate workspace.'), actions: linkTo('target-harian', L('Buka target harian', 'Open daily goals')) })}`,
+    `<div class="sw-actions">${uiButton({
+      label: L('Tambah tugas', 'Add task'),
+      icon: 'plus',
+      onClick: () => {
+        document.getElementById('nt').scrollIntoView({ block: 'center' });
+        document.getElementById('nt').focus({ preventScroll: true });
+      },
+    })}${uiButton({ label: appState.remindersEnabled ? L('Pengingat aktif', 'Reminders enabled') : L('Aktifkan pengingat', 'Enable reminders'), variant: 'secondary', icon: 'clock', onClick: enableNotifications })}${uiButton(
+      {
+        label: L('Tes Suara Alarm', 'Test Alarm Sound'),
+        variant: 'ghost',
+        onClick: () => {
+          playAlarmSound('bell');
+          toast(L('Alarm berbunyi!', 'Alarm played!'));
+        },
+      },
+    )}</div>`,
+    'planner',
   );
 }
 /**
@@ -200,6 +153,7 @@ function addTask() {
     done: false,
   });
   saveChanges();
+  discardStudentDraft('planner-task');
   renderApp();
   toast(
     appState.language === 'id'

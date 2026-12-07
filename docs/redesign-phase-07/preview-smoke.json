@@ -1,0 +1,122 @@
+[
+  {
+    "view": "beranda",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=beranda",
+    "heading": "Hai, Siswa Pratinjau",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "rencana",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=rencana",
+    "heading": "Perencana & Alarm",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "target-harian",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=target-harian",
+    "heading": "Target & Evaluasi Harian",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "fokus",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=fokus",
+    "heading": "Mode Fokus",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "rangkum",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=rangkum",
+    "heading": "Rangkum & Ulang",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "kenali",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=kenali",
+    "heading": "Kenali Kebiasaan Belajar",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "capaian",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=capaian",
+    "heading": "Pencapaian Mingguan (Siklus 7 Hari)",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "refleksi",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=refleksi",
+    "heading": "Refleksi dan Evaluasi",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "panduan",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=panduan",
+    "heading": "Topik Strategi Belajar Efektif",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "hubungi",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=hubungi",
+    "heading": "Hubungi Guru BK",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "jadwal-bk",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=jadwal-bk",
+    "heading": "Jadwal BK Bersama",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "privasi",
+    "scenario": "workspace",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace&view=privasi",
+    "heading": "Privasi Saya",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "kenali",
+    "scenario": "workspace-legacy",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace-legacy&view=kenali",
+    "heading": "Kenali Kebiasaan",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "refleksi",
+    "scenario": "workspace-legacy",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace-legacy&view=refleksi",
+    "heading": "Refleksi Mingguan",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  },
+  {
+    "view": "capaian",
+    "scenario": "workspace-empty",
+    "url": "http://127.0.0.1:5174/preview.html?role=siswa&scenario=workspace-empty&view=capaian",
+    "heading": "Pencapaian Mingguan (Siklus 7 Hari)",
+    "pageErrors": [],
+    "networkAPIRequests": 0
+  }
+]

@@ -10,13 +10,20 @@ import { mountEvents } from '../lib/events.js';
 import { closeActiveDialog } from './ui/interactions.js';
 let returnFocus = null;
 let savedOverflow;
+let inertRoot = null;
+let savedInert = false;
+let restoreMainFocus = false;
 /**
  * Buat overlay di document.body, isi kartu dengan HTML h, lalu mountEvents untuk aksi di dalamnya. Klik latar overlay menutup dialog.
  */
-function openModal(h, { className = '', lockScroll = false, initialFocus } = {}) {
+function openModal(
+  h,
+  { className = '', lockScroll = false, inertBackground = false, initialFocus } = {},
+) {
   closeActiveDialog();
   closeModal();
   returnFocus = document.activeElement;
+  restoreMainFocus = inertBackground;
   const m = document.createElement('div');
   m.className = `modal ${className}`.trim();
   if (lockScroll) {
@@ -24,6 +31,11 @@ function openModal(h, { className = '', lockScroll = false, initialFocus } = {})
     document.body.style.overflow = 'hidden';
   }
   m.id = 'md';
+  if (inertBackground) {
+    inertRoot = document.getElementById('root');
+    savedInert = inertRoot?.inert || false;
+    if (inertRoot) inertRoot.inert = true;
+  }
   m.onclick = (e) => {
     if (e.target === m) closeModal();
   };
@@ -76,11 +88,21 @@ function openModal(h, { className = '', lockScroll = false, initialFocus } = {})
  */
 function closeModal() {
   query('#md')?.remove();
+  if (inertRoot) inertRoot.inert = savedInert;
+  inertRoot = null;
   if (savedOverflow !== undefined) {
     document.body.style.overflow = savedOverflow;
     savedOverflow = undefined;
   }
   if (returnFocus?.isConnected) returnFocus.focus();
+  else if (restoreMainFocus) {
+    const fallback = query('.cp-main h1') || query('.cp-main');
+    if (fallback) {
+      fallback.tabIndex = -1;
+      fallback.focus({ preventScroll: true });
+    }
+  }
+  restoreMainFocus = false;
   returnFocus = null;
 }
 export { openModal, closeModal };

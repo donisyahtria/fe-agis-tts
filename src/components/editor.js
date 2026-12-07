@@ -4,11 +4,15 @@ import { bindAction } from '../lib/events.js';
 import { safe, label, button } from './resource-ui.js';
 import { renderApp } from '../app/navigation.js';
 import { toast } from './feedback.js';
+import { appState } from '../app/state.js';
+import { studentDialog } from './student-workspace.js';
 
 /** save menerima FormData terstruktur. Validasi HTML dijalankan sebelum event submit. */
 export function openEditor(title, fields, save) {
-  openModal(
-    `<div class="form-dialog"><h2>${safe(title)}</h2><form id="resource-form" ${bindAction(
+  const student = appState.user?.role === 'siswa';
+  const show = student ? (body) => studentDialog(title, body) : openModal;
+  show(
+    `<div class="form-dialog">${student ? '' : `<h2>${safe(title)}</h2>`}<form id="resource-form" ${bindAction(
       'submit',
       async function (event) {
         event.preventDefault();
