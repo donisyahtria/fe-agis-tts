@@ -1,4 +1,9 @@
 import {
+  reflectionPrivacy,
+  reviewReflectionButton,
+} from '../../components/student-interactions.js';
+import { presentLegacyValidation } from '../../components/student-validation.js';
+import {
   studentPage,
   section,
   draft,
@@ -46,8 +51,8 @@ function renderReflectionPage() {
       'Ambil jeda. Lihat yang berhasil, lalu pilih satu langkah berikutnya.',
       'Pause. Notice what worked, then choose your next small step.',
     ),
-    `<div class="sw-read">${section(L('Jurnal pekan ini', 'This week’s journal'), draft(questions.map((question, i) => `<div class="sw-journal"><label for="r${i}">${i + 1}. ${question}</label><textarea id="r${i}" rows="5">${escapeHtml(r.a[i])}</textarea></div>`).join('') + `<div class="sw-consent">${badge({ label: !getCurrentStudent().refl ? L('Belum ada refleksi tersimpan', 'No saved reflection yet') : r.share ? L('Tersimpan sebagai dibagikan', 'Saved as shared') : L('Tersimpan sebagai pribadi', 'Saved as private'), icon: 'shield-check' })}${checkbox({ id: 'rsh', label: L('Bagikan refleksi ini ke guru BK (tanpa nama lengkap)', 'Share this reflection with school counselor (without full name)'), checked: r.share })}<p class="ds-help">${L('Pilihan berlaku setelah disimpan. Nama disamarkan; kelas dan isi tulisan masih mungkin dikenali. Lampiran refleksi pada pesan sebelumnya tidak ikut berubah.', 'Your choice applies after saving. Names are hidden; class and writing may still identify you. Reflection attachments in earlier messages remain unchanged.')}</p></div><div class="sw-spaced">${uiButton({ label: L('Simpan Refleksi', 'Save Reflection'), onClick: saveReflection })}</div>`, 'reflection'))}</div>`,
-    '',
+    `<div class="sw-read">${reflectionPrivacy()}${section(L('Jurnal pekan ini', 'This week’s journal'), draft(questions.map((question, i) => `<div class="sw-journal"><label for="r${i}">${i + 1}. ${question}</label><textarea id="r${i}" rows="5">${escapeHtml(r.a[i])}</textarea></div>`).join('') + `<div class="sw-consent">${badge({ label: !getCurrentStudent().refl ? L('Belum ada refleksi tersimpan', 'No saved reflection yet') : r.share ? L('Tersimpan sebagai dibagikan', 'Saved as shared') : L('Tersimpan sebagai pribadi', 'Saved as private'), icon: 'shield-check' })}${checkbox({ id: 'rsh', label: L('Bagikan refleksi ini ke guru BK (tanpa nama lengkap)', 'Share this reflection with school counselor (without full name)'), checked: r.share })}<p class="ds-help">${L('Pilihan berlaku setelah disimpan. Nama disamarkan; kelas dan isi tulisan masih mungkin dikenali. Lampiran refleksi pada pesan sebelumnya tidak ikut berubah.', 'Your choice applies after saving. Names are hidden; class and writing may still identify you. Reflection attachments in earlier messages remain unchanged.')}</p></div><div class="sw-spaced">${uiButton({ label: L('Simpan Refleksi', 'Save Reflection'), onClick: presentLegacyValidation(saveReflection, [{ messages: ['Isi minimal satu jawaban.', 'Enter at least one answer.'], fields: ['r0', 'r1', 'r2'] }]) })}</div>`, 'reflection'))}</div>`,
+    reviewReflectionButton(),
     'reflection',
   );
 }

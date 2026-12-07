@@ -1,0 +1,372 @@
+[
+  {
+    "name": "planner-desktop",
+    "view": "rencana",
+    "width": 1440,
+    "height": 900,
+    "state": "normal",
+    "file": "planner-desktop.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-wide",
+    "view": "rencana",
+    "width": 1920,
+    "height": 1080,
+    "state": "normal",
+    "file": "planner-wide.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-tablet",
+    "view": "rencana",
+    "width": 768,
+    "height": 1024,
+    "state": "normal",
+    "file": "planner-tablet.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-landscape",
+    "view": "rencana",
+    "width": 1024,
+    "height": 768,
+    "state": "normal",
+    "file": "planner-landscape.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-mobile",
+    "view": "rencana",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "planner-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-small",
+    "view": "rencana",
+    "width": 360,
+    "height": 800,
+    "state": "normal",
+    "file": "planner-small.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-narrow",
+    "view": "rencana",
+    "width": 320,
+    "height": 740,
+    "state": "normal",
+    "file": "planner-narrow.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-composer",
+    "view": "rencana",
+    "width": 390,
+    "height": 844,
+    "state": "composer",
+    "file": "planner-composer.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-schedule",
+    "view": "rencana",
+    "width": 768,
+    "height": 1024,
+    "state": "schedule",
+    "file": "planner-schedule.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-goal",
+    "view": "rencana",
+    "width": 390,
+    "height": 844,
+    "state": "goal",
+    "file": "planner-goal.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-filter",
+    "view": "rencana",
+    "width": 390,
+    "height": 844,
+    "state": "filter",
+    "file": "planner-filter.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "daily-mobile",
+    "view": "target-harian",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "daily-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "focus-running",
+    "view": "fokus",
+    "width": 390,
+    "height": 844,
+    "state": "running",
+    "file": "focus-running.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "focus-paused",
+    "view": "fokus",
+    "width": 1440,
+    "height": 900,
+    "state": "paused",
+    "file": "focus-paused.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "notes-write",
+    "view": "rangkum",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "notes-write.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "notes-library",
+    "view": "rangkum",
+    "width": 390,
+    "height": 844,
+    "state": "library",
+    "file": "notes-library.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "habits-mobile",
+    "view": "kenali",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "habits-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "progress-mobile",
+    "view": "capaian",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "progress-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "reflection-mobile",
+    "view": "refleksi",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "reflection-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "reflection-legacy",
+    "view": "refleksi",
+    "width": 360,
+    "height": 800,
+    "state": "legacy",
+    "file": "reflection-legacy.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "reflection-consent",
+    "view": "refleksi",
+    "width": 390,
+    "height": 844,
+    "state": "consent",
+    "file": "reflection-consent.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "guides-mobile",
+    "view": "panduan",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "guides-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "guide-reader",
+    "view": "panduan",
+    "width": 390,
+    "height": 844,
+    "state": "reader",
+    "file": "guide-reader.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "guide-zoom",
+    "view": "panduan",
+    "width": 390,
+    "height": 844,
+    "state": "zoom",
+    "file": "guide-zoom.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "consultation-write",
+    "view": "hubungi",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "consultation-write.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "consultation-history",
+    "view": "hubungi",
+    "width": 390,
+    "height": 844,
+    "state": "history",
+    "file": "consultation-history.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "appointments-mobile",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "appointments-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "appointments-error",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "state": "error",
+    "file": "appointments-error.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "appointments-retry",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "state": "retry",
+    "file": "appointments-retry.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "privacy-mobile",
+    "view": "privasi",
+    "width": 390,
+    "height": 844,
+    "state": "normal",
+    "file": "privacy-mobile.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "privacy-sharing",
+    "view": "privasi",
+    "width": 390,
+    "height": 844,
+    "state": "sharing",
+    "file": "privacy-sharing.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "validation-time",
+    "view": "target-harian",
+    "width": 390,
+    "height": 844,
+    "state": "validation",
+    "file": "validation-time.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "notes-draft",
+    "view": "rangkum",
+    "width": 390,
+    "height": 844,
+    "state": "draft",
+    "file": "notes-draft.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "empty-state",
+    "view": "capaian",
+    "width": 390,
+    "height": 844,
+    "state": "empty",
+    "file": "empty-state.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "loading-state",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "state": "loading",
+    "file": "loading-state.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "planner-agenda",
+    "view": "rencana",
+    "width": 390,
+    "height": 844,
+    "state": "reading",
+    "file": "planner-agenda.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  },
+  {
+    "name": "appointments-stale",
+    "view": "jadwal-bk",
+    "width": 390,
+    "height": 844,
+    "state": "stale",
+    "file": "appointments-stale.png",
+    "source": "isolated synthetic fixture",
+    "pageErrors": []
+  }
+]

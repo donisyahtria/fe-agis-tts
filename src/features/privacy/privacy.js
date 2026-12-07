@@ -1,3 +1,4 @@
+import { icon } from '../../components/ui/icons.js';
 import {
   studentPage,
   section,
@@ -22,7 +23,58 @@ function renderPrivacyPage() {
   const m = getCurrentStudent(),
     r = appState.capabilities.privacyV2 ? resource('/student/privacy') : null;
   const cascade = appState.capabilities.privacyCascade === true;
-  const access = `<ul class="guide-steps"><li>${L('Rencana, jawaban kebiasaan, dan catatan pribadi tersedia untuk akunmu. Guru menerima konten yang kamu bagikan dan ringkasan kelas yang diizinkan.', 'Plans, habit answers, and private notes belong to your account. Counselors receive what you share and permitted class summaries.')}</li><li>${L('Pesan konsultasi menampilkan nama dan kelas. Refleksi yang dilampirkan ke pesan juga terkait identitas pengirim.', 'Consultation messages show your name and class. Attached reflections are also linked to the sender.')}</li><li>${L('Refleksi dari halaman refleksi menyamarkan nama; kelas dan isi tulisan masih dapat mengenalkanmu.', 'Reflections shared from the reflection page hide your name; the class and writing may still identify you.')}</li><li>${L('Persetujuan rekap kelas terpisah dari izin berbagi isi refleksi. Admin mengelola akun dan ringkasan layanan; pengelola teknis memiliki akses administrasi penyimpanan.', 'Consent for class summaries is separate from sharing reflection content. Administrators manage accounts and service totals; technical operators administer storage.')}</li></ul>`;
+
+  const topics = [
+    [
+      'user',
+      L('Data pribadi', 'Personal data'),
+      L(
+        'Rencana, jawaban kebiasaan, dan catatan pribadi tersedia untuk akunmu.',
+        'Plans, habit answers, and private notes belong to your account.',
+      ),
+    ],
+    [
+      'book-open',
+      L('Data yang dibagikan', 'Shared data'),
+      L(
+        'Guru menerima konten yang kamu bagikan dan ringkasan kelas yang diizinkan. Pilihan berbagi berada pada setiap fitur.',
+        'Counselors receive what you share and permitted class summaries. Sharing choices are available in each feature.',
+      ),
+    ],
+    [
+      'mail',
+      L('Pesan konsultasi', 'Consultation messages'),
+      L(
+        'Pesan konsultasi menampilkan nama dan kelas. Refleksi yang dilampirkan ke pesan juga terkait identitas pengirim.',
+        'Consultation messages show your name and class. Attached reflections are also linked to the sender.',
+      ),
+    ],
+    [
+      'shield-check',
+      L('Refleksi mingguan', 'Weekly reflection'),
+      L(
+        'Refleksi dari halaman refleksi menyamarkan nama; kelas dan isi tulisan masih dapat mengenalkanmu.',
+        'Reflections shared from the reflection page hide your name; the class and writing may still identify you.',
+      ),
+    ],
+    [
+      'circle-check',
+      L('Persetujuan rekap kelas', 'Class summary consent'),
+      L(
+        'Persetujuan rekap kelas terpisah dari izin berbagi isi refleksi.',
+        'Consent for class summaries is separate from sharing reflection content.',
+      ),
+    ],
+    [
+      'settings-2',
+      L('Akses administrator dan pengelola teknis', 'Administrator and technical access'),
+      L(
+        'Admin mengelola akun dan ringkasan layanan; pengelola teknis memiliki akses administrasi penyimpanan.',
+        'Administrators manage accounts and service totals; technical operators administer storage.',
+      ),
+    ],
+  ];
+  const access = `<div class="sw-privacy-topics">${topics.map(([glyph, title, description]) => `<section class="sw-privacy-topic"><h3>${icon(glyph)}${title}</h3><p>${description}</p></section>`).join('')}</div>`;
   const consent = r
     ? section(
         L('Riwayat persetujuan', 'Consent history'),

@@ -1,3 +1,9 @@
+import {
+  naturalDate,
+  studentResourceStatus,
+  studentData,
+  refreshButton,
+} from '../../components/student-interactions.js';
 /** Jadwal bersama siswa–guru; resource terpisah dari catatan pengingat manual lama. */
 import { appState } from '../../app/state.js';
 import { renderApp } from '../../app/navigation.js';
@@ -128,11 +134,13 @@ export function renderAppointmentsPage() {
 
 /** Student agenda uses the same participant, revision and status handlers as the shared view. */
 function renderStudentAppointments(r, data) {
-  const ready = r.status === 'ready';
+  data = studentData(r) || data;
+  const ready = r.status === 'ready',
+    loaded = ready || Boolean(Object.keys(data).length);
   const items = (data.items || [])
     .map(
       (item) =>
-        `<article class="sw-appointment"><time datetime="${safe(item.date)}T${safe(item.time)}">${safe(item.date)}<strong>${safe(item.time)}</strong></time><div><div class="sw-section-head"><div><h3>${safe(item.topic)}</h3><p class="ds-muted">${safe(item.teacherName)}</p></div>${badge({ label: names()[item.status] || item.status, tone: item.status === 'confirmed' ? 'success' : item.status === 'cancelled' ? 'warning' : 'neutral' })}</div>${item.meetingUrl && /^https?:\/\//i.test(item.meetingUrl) ? `<a class="ds-button ds-button--secondary" href="${safe(item.meetingUrl)}" target="_blank" rel="noopener noreferrer">${L('Buka pertemuan', 'Open meeting')}</a>` : `<p class="ds-help">${L('Belum ada tautan pertemuan.', 'No meeting link provided.')}</p>`}<div class="sw-actions">${['pending', 'confirmed'].includes(item.status) ? button(L('Ubah jadwal', 'Reschedule'), () => editor(data, item)) + button(L('Batalkan', 'Cancel'), () => setStatus(item, 'cancelled'), 'd') : ''}</div></div></article>`,
+        `<article class="sw-appointment"><time datetime="${safe(item.date)}T${safe(item.time)}">${safe(naturalDate(item.date))}<strong>${safe(item.time)}</strong></time><div><div class="sw-section-head"><div><h3>${safe(item.topic)}</h3><p class="ds-muted">${safe(item.teacherName)}</p></div>${badge({ label: names()[item.status] || item.status, tone: item.status === 'confirmed' || item.status === 'completed' ? 'success' : item.status === 'cancelled' ? 'danger' : 'warning' })}</div>${item.meetingUrl && /^https?:\/\//i.test(item.meetingUrl) ? `<a class="ds-button ds-button--secondary" href="${safe(item.meetingUrl)}" target="_blank" rel="noopener noreferrer">${L('Buka pertemuan', 'Open meeting')}</a>` : `<p class="ds-help">${L('Belum ada tautan pertemuan.', 'No meeting link provided.')}</p>`}<div class="sw-actions">${ready && ['pending', 'confirmed'].includes(item.status) ? button(L('Ubah jadwal', 'Reschedule'), () => editor(data, item)) + button(L('Batalkan', 'Cancel'), () => setStatus(item, 'cancelled'), 'd') : ''}</div></div></article>`,
     )
     .join('');
   return studentPage(
@@ -141,9 +149,9 @@ function renderStudentAppointments(r, data) {
       'Ajukan waktu, tunggu persetujuan, dan pantau perubahan jadwal.',
       'Request a time, wait for confirmation, and track changes.',
     ),
-    resourceStatus(r) +
-      `<div class="sw-layout"><div>${section(L('Agenda konseling', 'Counseling agenda'), ready ? items || empty(L('Belum ada jadwal bersama', 'No shared appointments yet'), L('Ajukan waktu untuk berdiskusi dengan guru BK.', 'Request a time to talk with your counselor.')) : '', { description: `${L('Zona waktu', 'Timezone')}: ${safe(data.timezone || 'Asia/Jakarta')}` })}</div><aside>${section(L('Sebelum bertemu', 'Before you meet'), `<p>${L('Waktu mengikuti zona sekolah yang ditampilkan layanan. Perubahan jadwal kembali menunggu persetujuan.', 'Times follow the school timezone provided by the service. Rescheduled appointments require confirmation again.')}</p><p class="sw-spaced ds-help">${L('Halaman ini tidak membuat alarm otomatis. Catat pengingat pribadi pada halaman konsultasi; notifikasi memerlukan izin dan tab terbuka.', 'This page does not create automatic alarms. Record a personal reminder on the consultation page; notifications require permission and an open tab.')}</p>${linkTo('hubungi', L('Buka konsultasi & pengingat', 'Open consultations & reminders'))}`)}</aside></div>`,
-    `<div class="sw-actions">${button(L('Perbarui data', 'Refresh data'), () => {
+    studentResourceStatus(r) +
+      `<div class="sw-layout"><div>${section(L('Agenda konseling', 'Counseling agenda'), loaded ? items || empty(L('Belum ada jadwal bersama', 'No shared appointments yet'), L('Ajukan waktu untuk berdiskusi dengan guru BK.', 'Request a time to talk with your counselor.')) : '', { description: `${L('Zona waktu', 'Timezone')}: ${safe(data.timezone || L('Belum tersedia', 'Not available'))}` })}</div><aside>${section(L('Sebelum bertemu', 'Before you meet'), `<p>${L('Waktu mengikuti zona sekolah yang ditampilkan layanan. Perubahan jadwal kembali menunggu persetujuan.', 'Times follow the school timezone provided by the service. Rescheduled appointments require confirmation again.')}</p><p class="sw-spaced ds-help">${L('Halaman ini tidak membuat alarm otomatis. Catat pengingat pribadi pada halaman konsultasi; notifikasi memerlukan izin dan tab terbuka.', 'This page does not create automatic alarms. Record a personal reminder on the consultation page; notifications require permission and an open tab.')}</p>${linkTo('hubungi', L('Buka konsultasi & pengingat', 'Open consultations & reminders'))}`)}</aside></div>`,
+    `<div class="sw-actions">${refreshButton(() => {
       invalidateResources();
       renderApp();
     })}${button(L('Ajukan jadwal', 'Request appointment'), () => editor(data), 't', ready ? '' : 'disabled')}</div>`,

@@ -1,3 +1,10 @@
+import {
+  naturalDate,
+  studentData,
+  studentResourceStatus,
+  refreshButton,
+} from '../../components/student-interactions.js';
+import { button as uiButton } from '../../components/ui/components.js';
 import { studentPage, section, empty, linkTo, icon } from '../../components/student-workspace.js';
 /**
  * Target harian, evaluasi bertanggal, dan blok jadwal lengkap memakai resource terpisah.
@@ -107,7 +114,7 @@ function editBlock(block = {}) {
       days().map((d, i) => [i + 1, d]),
       block.day || 1,
     ) +
-      `<div class="grid g2">${input('start', L('Mulai', 'Start'), block.start || '19:00', 'time', 'required')}${input('end', L('Selesai', 'End'), block.end || '19:30', 'time', 'required')}</div>` +
+      `<div class="grid g2" data-validation-range>${input('start', L('Mulai', 'Start'), block.start || '19:00', 'time', 'required')}${input('end', L('Selesai', 'End'), block.end || '19:30', 'time', 'required')}</div>` +
       select('activity', L('Kegiatan', 'Activity'), activities(), block.activity || 'study') +
       input(
         'text',
@@ -142,8 +149,9 @@ async function remove(path, revision) {
 /** Arsip tidak ditimpa: tanggal adalah identitas evaluasi; target dan blok memiliki ID sendiri. */
 export function renderLearningPage() {
   const r = resource('/student/learning'),
-    data = r.data || {},
-    ready = r.status === 'ready';
+    data = studentData(r) || {},
+    ready = r.status === 'ready',
+    loaded = ready || Boolean(Object.keys(data).length);
   const goals = (data.goals || []).filter((g) => g.date === selectedDate);
   const evaluations = [...(data.evaluations || [])].sort((a, b) => b.date.localeCompare(a.date));
   const blocks = [...(data.scheduleBlocks || [])].sort(
@@ -152,7 +160,7 @@ export function renderLearningPage() {
   const goalRows = goals
     .map(
       (goal) =>
-        `<div class="sw-check-row"><label><input aria-label="${safe(goal.text)}" type="checkbox" ${goal.done ? 'checked' : ''} ${bindAction(
+        `<div class="sw-check-row"><label><input aria-label="${safe(goal.text)}" type="checkbox" ${ready ? '' : 'disabled'} ${goal.done ? 'checked' : ''} ${bindAction(
           'change',
           async function () {
             this.disabled = true;
@@ -168,7 +176,7 @@ export function renderLearningPage() {
               toast(e.message);
             }
           },
-        )}><span>${safe(goal.text)}</span></label><div class="sw-actions">${button(L('Edit', 'Edit'), () => editGoal(goal))}${button(L('Hapus', 'Delete'), () => remove('/student/goals/' + encodeURIComponent(goal.id), goal.revision ?? 0), 'd')}</div></div>`,
+        )}><span>${safe(goal.text)}</span></label><div class="sw-actions">${ready ? uiButton({ label: L('Edit', 'Edit'), icon: 'settings-2', iconOnly: true, variant: 'ghost', onClick: () => editGoal(goal) }) + uiButton({ label: L('Hapus', 'Delete'), icon: 'trash-2', iconOnly: true, variant: 'ghost', onClick: () => remove('/student/goals/' + encodeURIComponent(goal.id), goal.revision ?? 0) }) : ''}</div></div>`,
     )
     .join('');
   const date = `<label class="sw-date-filter" for="learning-date">${L('Tanggal', 'Date')}</label><input id="learning-date" type="date" value="${safe(selectedDate)}" ${bindAction(
@@ -181,7 +189,7 @@ export function renderLearningPage() {
     },
   )}>`;
   const schedule = blocks.length
-    ? `<table class="sw-block-table" role="table"><thead><tr>${[L('Hari', 'Day'), L('Waktu', 'Time'), L('Kegiatan', 'Activity'), L('Aksi', 'Actions')].map((text) => `<th scope="col">${text}</th>`).join('')}</tr></thead><tbody>${blocks.map((b) => `<tr role="row"><td role="cell" data-label="${L('Hari', 'Day')}">${safe(days()[b.day - 1])}</td><td role="cell" data-label="${L('Waktu', 'Time')}">${safe(b.start)}–${safe(b.end)}</td><td role="cell" data-label="${L('Kegiatan', 'Activity')}"><strong>${safe(b.text)}</strong><p class="ds-muted">${safe(activities().find(([value]) => value === b.activity)?.[1] || b.activity)}</p></td><td role="cell" data-label="${L('Aksi', 'Actions')}"><div class="sw-actions">${button(L('Edit', 'Edit'), () => editBlock(b))}${button(L('Hapus', 'Delete'), () => remove('/student/schedule-blocks/' + encodeURIComponent(b.id), b.revision ?? 0), 'd')}</div></td></tr>`).join('')}</tbody></table>`
+    ? `<table class="sw-block-table" role="table"><thead><tr>${[L('Hari', 'Day'), L('Waktu', 'Time'), L('Kegiatan', 'Activity'), L('Aksi', 'Actions')].map((text) => `<th scope="col">${text}</th>`).join('')}</tr></thead><tbody>${blocks.map((b) => `<tr role="row"><td role="cell" data-label="${L('Hari', 'Day')}">${safe(days()[b.day - 1])}</td><td role="cell" data-label="${L('Waktu', 'Time')}">${safe(b.start)}–${safe(b.end)}</td><td role="cell" data-label="${L('Kegiatan', 'Activity')}"><strong>${safe(b.text)}</strong><p class="ds-muted">${safe(activities().find(([value]) => value === b.activity)?.[1] || b.activity)}</p></td><td role="cell" data-label="${L('Aksi', 'Actions')}"><div class="sw-actions">${ready ? button(L('Edit', 'Edit'), () => editBlock(b)) + button(L('Hapus', 'Delete'), () => remove('/student/schedule-blocks/' + encodeURIComponent(b.id), b.revision ?? 0), 'd') : ''}</div></td></tr>`).join('')}</tbody></table>`
     : empty(
         L('Jadwalmu masih terbuka', 'Your schedule is open'),
         L(
@@ -192,7 +200,7 @@ export function renderLearningPage() {
   const history = evaluations
     .map(
       (e) =>
-        `<details class="sw-evaluation"><summary>${safe(e.date)} · ${safe(e.worked)}</summary><dl class="sw-details-list"><div><dt>${L('Hambatan', 'Obstacles')}</dt><dd>${safe(e.obstacle || '—')}</dd></div><div><dt>${L('Langkah berikutnya', 'Next step')}</dt><dd>${safe(e.next)}</dd></div></dl>${button(L('Edit evaluasi', 'Edit reflection'), () => editEvaluation(e))}</details>`,
+        `<details class="sw-evaluation"><summary>${safe(naturalDate(e.date))} · ${safe(e.worked)}</summary><dl class="sw-details-list"><div><dt>${L('Hambatan', 'Obstacles')}</dt><dd>${safe(e.obstacle || '—')}</dd></div><div><dt>${L('Langkah berikutnya', 'Next step')}</dt><dd>${safe(e.next)}</dd></div></dl>${ready ? button(L('Edit evaluasi', 'Edit reflection'), () => editEvaluation(e)) : ''}</details>`,
     )
     .join('');
   return studentPage(
@@ -201,9 +209,9 @@ export function renderLearningPage() {
       'Mulai dengan target kecil, sesuaikan jadwal, lalu tinjau hasil belajarmu.',
       'Start with a small goal, adjust your schedule, and reflect on your progress.',
     ),
-    resourceStatus(r) +
-      `<div class="sw-layout"><div>${section(L('Target pada tanggal pilihan', 'Goals for the selected date'), date + (ready ? (goals.length ? `<p class="sw-spaced ds-muted">${goals.filter((g) => g.done).length} / ${goals.length} ${L('target selesai', 'goals completed')}</p>${goalRows}` : empty(L('Belum ada target pada tanggal ini.', 'No goals for this date.'), L('Pilih satu langkah kecil yang ingin kamu kerjakan.', 'Choose one small step you want to work on.'))) : ''), { actions: button(L('Tambah target', 'Add goal'), () => editGoal(), 't', ready ? '' : 'disabled') })}</div><aside>${section(L('Satu hari, satu kesempatan', 'One day, one opportunity'), `<p>${L('Target dan evaluasi disimpan berdasarkan tanggal. Arsip hari lain tetap tersedia saat kamu berpindah tanggal.', 'Goals and reflections are saved by date. Other days remain available when you switch dates.')}</p><div class="sw-hint sw-spaced">${icon('info')}<p>${L('Model ini terpisah dari tugas dan alarm di Perencana & Alarm.', 'This model is separate from tasks and reminders in Planner & Alarms.')}</p></div>${linkTo('rencana', L('Buka perencana & alarm', 'Open planner & alarms'))}`)}</aside></div>` +
-      section(L('Jadwal mingguan fleksibel', 'Flexible weekly schedule'), ready ? schedule : '', {
+    studentResourceStatus(r) +
+      `<div class="sw-layout"><div>${section(`${L('Target', 'Goals')} · ${naturalDate(selectedDate)}`, `<div class="sw-date-toolbar">${date}</div>` + (loaded ? (goals.length ? `<p class="sw-spaced ds-muted">${goals.filter((g) => g.done).length} / ${goals.length} ${L('target selesai', 'goals completed')}</p>${goalRows}` : empty(L('Belum ada target pada tanggal ini.', 'No goals for this date.'), L('Pilih satu langkah kecil yang ingin kamu kerjakan.', 'Choose one small step you want to work on.'))) : ''), { actions: button(L('Tambah target', 'Add goal'), () => editGoal(), 't', ready ? '' : 'disabled') })}</div><aside>${section(L('Satu hari, satu kesempatan', 'One day, one opportunity'), `<p>${L('Target dan evaluasi disimpan berdasarkan tanggal. Arsip hari lain tetap tersedia saat kamu berpindah tanggal.', 'Goals and reflections are saved by date. Other days remain available when you switch dates.')}</p><div class="sw-hint sw-spaced">${icon('info')}<p>${L('Model ini terpisah dari tugas dan alarm di Perencana & Alarm.', 'This model is separate from tasks and reminders in Planner & Alarms.')}</p></div>${linkTo('rencana', L('Buka perencana & alarm', 'Open planner & alarms'))}`)}</aside></div>` +
+      section(L('Jadwal mingguan fleksibel', 'Flexible weekly schedule'), loaded ? schedule : '', {
         description: L(
           'Tujuh hari, dengan waktu belajar dan istirahat pilihanmu. Pengingat tugas diatur pada Perencana & Alarm.',
           'Seven days with your own study and break times. Task reminders are set in Planner & Alarms.',
@@ -217,7 +225,7 @@ export function renderLearningPage() {
       }) +
       section(
         L('Riwayat evaluasi harian', 'Daily reflection history'),
-        ready
+        loaded
           ? history ||
               empty(
                 L('Evaluasi tersimpan akan muncul di sini', 'Saved reflections will appear here'),
@@ -236,7 +244,7 @@ export function renderLearningPage() {
           ),
         },
       ),
-    button(L('Perbarui data', 'Refresh data'), () => {
+    refreshButton(() => {
       invalidateResources();
       renderApp();
     }),

@@ -1,4 +1,9 @@
 import {
+  reflectionPrivacy,
+  studentResourceStatus,
+  reviewReflectionButton,
+} from '../../components/student-interactions.js';
+import {
   studentPage,
   section,
   empty,
@@ -130,7 +135,7 @@ export function renderQuestionnaire(kind) {
         'Jawabanmu menjadi bahan refleksi, bukan diagnosis atau peringkat.',
         'Your answers support reflection, not diagnosis or rankings.',
       ),
-      resourceStatus(r),
+      studentResourceStatus(r),
       '',
       kind,
     );
@@ -203,8 +208,8 @@ export function renderQuestionnaire(kind) {
       'Jawabanmu menjadi bahan refleksi, bukan diagnosis atau peringkat.',
       'Your answers support reflection, not diagnosis or rankings.',
     ),
-    `<div class="sw-read">${previous}${section(kind === 'habit' ? L('Kenali ritme belajarmu', 'Understand your study rhythm') : L('Ruang refleksi pribadi', 'Your reflection space'), draft(form, 'questionnaire-' + kind + ':' + set.version + ':' + (set.revision ?? 0)), { description: `${questions.length} ${L('pertanyaan · versi', 'questions · version')} ${set.version}` })}${feedback}</div>`,
-    '',
+    `<div class="sw-read">${kind === 'reflection' ? reflectionPrivacy() : ''}${previous}${section(kind === 'habit' ? L('Kenali ritme belajarmu', 'Understand your study rhythm') : L('Ruang refleksi pribadi', 'Your reflection space'), draft(form, 'questionnaire-' + kind + ':' + set.version + ':' + (set.revision ?? 0)), { description: `${questions.length} ${L('pertanyaan · versi', 'questions · version')} ${set.version}` })}${feedback}</div>`,
+    kind === 'reflection' ? reviewReflectionButton() : '',
     kind,
   );
 }

@@ -1,3 +1,4 @@
+import { sessionAccessError } from '../../services/access-state.js';
 /**
  * TUJUAN: Memainkan suara, meminta izin notifikasi, dan memeriksa waktu pengingat di tab browser.
  * DIPANGGIL DARI: main.js memanggil startReminders sekali; dashboard/planner/konsultasi/focus memanggil fungsi suara/notifikasi.
@@ -75,6 +76,7 @@ async function enableNotifications() {
  * Mainkan suara, coba notifikasi sistem bila izin granted, dan buka dialog dalam aplikasi. Pemanggilan fungsi ini bergantung pada tab yang menjalankan JavaScript.
  */
 function triggerSystemAlert(title, body, soundType = 'bell') {
+  if (sessionAccessError()) return;
   playAlarmSound(soundType);
   if ('Notification' in window && Notification.permission === 'granted') {
     try {
@@ -107,7 +109,7 @@ function startReminders() {
   // Pemeriksaan ini tetap berbasis tab aktif, bukan push/service worker. Tab tertutup atau dibatasi browser bisa melewatkan menit yang cocok.
   // Preferensi aktivasi dipakai sebagai syarat; suara tidak berjalan sebelum pengguna mengaktifkannya.
   return setInterval(() => {
-    if (!appState.remindersEnabled) return;
+    if (!appState.remindersEnabled || sessionAccessError()) return;
     const now = new Date();
     const curDate = localDate(now);
     const curTime =

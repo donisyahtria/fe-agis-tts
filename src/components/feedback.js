@@ -6,9 +6,16 @@
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
 import { appState } from '../app/state.js';
+import { currentAccessOwner } from '../services/access-state.js';
 // Simpan referensi karena router mengganti isi #root; status/retry tidak boleh hilang saat render.
 const statusElement = document.getElementById('sync-status');
 let activeToast = null;
+export function clearAccessFeedback() {
+  activeToast?.remove();
+  activeToast = null;
+  statusElement.textContent = '';
+  statusElement.dataset.state = 'ok';
+}
 const pageTarget = () =>
   document.querySelector('.main, .auth .card') || document.getElementById('root');
 
@@ -29,6 +36,7 @@ function mountFeedback() {
  * Tampilkan pesan singkat di dalam halaman/dialog selama 2,5 detik, tanpa overlay atau posisi fixed.
  */
 function toast(m) {
+  currentAccessOwner();
   activeToast?.remove();
   const el = document.createElement('div');
   el.className = 'toast';
@@ -45,6 +53,7 @@ function toast(m) {
  * Perbarui teks dan data-state. Tombol retry tetap berada pada pesan error di halaman.
  */
 function syncStatus(message, state = 'ok', onRetry) {
+  currentAccessOwner();
   const element = statusElement;
   element.dataset.state = state;
   element.textContent = message;

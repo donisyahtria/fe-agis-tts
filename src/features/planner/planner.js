@@ -1,4 +1,11 @@
 import {
+  localSections,
+  localPanel,
+  focusStudentField,
+  naturalDate,
+} from '../../components/student-interactions.js';
+import { presentLegacyValidation } from '../../components/student-validation.js';
+import {
   studentPage,
   section,
   empty,
@@ -43,6 +50,9 @@ function renderPlannerPage() {
   const m = getCurrentStudent(),
     ord = sortTasks(m.tasks),
     weekly = weeklyTasks(m);
+  const first = new Date();
+  first.setDate(first.getDate() - 6);
+  const archiveBefore = localDate(first);
   const priority = (task) =>
     task.imp && task.urg
       ? L('Kerjakan sekarang', 'Do now')
@@ -54,10 +64,23 @@ function renderPlannerPage() {
   const tasks = ord
     .map(
       (tk) =>
-        `<article class="sw-task"><div><h3>${escapeHtml(tk.t)}</h3><div class="sw-task-meta"><span>${escapeHtml(displayDay(tk.day, appState.language))} ${escapeHtml(tk.date || '')} · ${escapeHtml(tk.time || '')}</span>${badge({ label: priority(tk), tone: tk.imp && tk.urg ? 'warning' : 'neutral' })}${tk.remind ? badge({ label: L('Pengingat aktif', 'Reminder on'), icon: 'clock' }) : ''}${tk.done ? badge({ label: L('Selesai', 'Completed'), tone: 'success' }) : ''}</div></div><div class="sw-actions">${uiButton({ label: L('Edit', 'Edit'), variant: 'ghost', icon: 'settings-2', onClick: () => editTask(tk) })}${uiButton({ label: L('Hapus', 'Delete'), variant: 'ghost', icon: 'trash-2', onClick: () => deleteTask(tk.id) })}</div></article>`,
+        `<article class="sw-task" data-task-done="${Boolean(tk.done)}" data-task-archive="${Boolean(tk.date && tk.date < archiveBefore)}"><div><h3>${escapeHtml(tk.t)}</h3><div class="sw-task-meta"><span>${escapeHtml(tk.date ? naturalDate(tk.date) : displayDay(tk.day, appState.language))} · ${escapeHtml(tk.time || '')}</span>${badge({ label: priority(tk), tone: tk.imp && tk.urg ? 'warning' : 'neutral' })}${tk.remind ? badge({ label: L('Pengingat aktif', 'Reminder on'), icon: 'clock' }) : ''}${tk.done ? badge({ label: L('Selesai', 'Completed'), tone: 'success' }) : ''}</div></div><div class="sw-actions sw-task-actions">${uiButton({ label: L('Edit', 'Edit'), variant: 'ghost', icon: 'settings-2', iconOnly: true, onClick: () => editTask(tk) })}${uiButton({ label: L('Hapus', 'Delete'), variant: 'ghost', icon: 'trash-2', iconOnly: true, onClick: () => deleteTask(tk.id) })}</div></article>`,
     )
     .join('');
-  const form = `<div class="sw-fields">${uiInput({ id: 'nt', label: L('Nama Kegiatan / Tugas', 'Task / Study Activity'), placeholder: L('mis. Latihan Soal Fisika Bab 3', 'e.g. Physics Chapter 3 Practice') })}<div class="sw-two">${uiInput({ id: 'ndate', type: 'date', label: L('Tanggal', 'Date'), value: localDate() })}${uiInput({ id: 'ntime', type: 'time', label: L('Jam', 'Time'), value: '19:00' })}</div><div>${uiCheckbox({ id: 'ni', label: L('Penting', 'Important'), checked: true })}${uiCheckbox({ id: 'nu', label: L('Mendesak', 'Urgent') })}${uiCheckbox({ id: 'nrem', label: L('Aktifkan Alarm & Notifikasi HP', 'Enable Mobile Alarm & Notification'), checked: true })}</div>${uiButton({ label: L('Simpan & Pasang Pengingat', 'Save & Set Reminder'), icon: 'plus', onClick: addTask })}</div>`;
+  const filters = `<div class="sw-filter-bar"><label for="task-filter">${L('Tampilkan tugas', 'Show tasks')}</label><select id="task-filter" data-task-filter><option value="all">${L('Semua', 'All')}</option><option value="active">${L('Aktif', 'Active')}</option><option value="done">${L('Selesai', 'Completed')}</option><option value="archive">${L('Arsip tanggal', 'Date archive')}</option></select><span class="ds-help" data-task-filter-count></span></div><details class="sw-filter-help"><summary>${L('Tentang filter tugas', 'About task filters')}</summary><p class="ds-help">${L('Arsip tanggal menampilkan tugas sebelum tujuh hari terakhir. Filter hanya mengubah tampilan; prioritas dan perhitungan tetap.', 'Date archive shows tasks older than the last seven days. Filters only change the view; priority and calculations stay the same.')}</p></details>`;
+  const form = `<div class="sw-fields">${uiInput({ id: 'nt', label: L('Nama Kegiatan / Tugas', 'Task / Study Activity'), placeholder: L('mis. Latihan Soal Fisika Bab 3', 'e.g. Physics Chapter 3 Practice') })}<div class="sw-two">${uiInput({ id: 'ndate', type: 'date', label: L('Tanggal', 'Date'), value: localDate() })}${uiInput({ id: 'ntime', type: 'time', label: L('Jam', 'Time'), value: '19:00' })}</div><div>${uiCheckbox({ id: 'ni', label: L('Penting', 'Important'), checked: true })}${uiCheckbox({ id: 'nu', label: L('Mendesak', 'Urgent') })}${uiCheckbox({ id: 'nrem', label: L('Aktifkan Alarm & Notifikasi HP', 'Enable Mobile Alarm & Notification'), checked: true })}</div>${uiButton(
+    {
+      label: L('Simpan & Pasang Pengingat', 'Save & Set Reminder'),
+      icon: 'plus',
+      onClick: presentLegacyValidation(addTask, [
+        { messages: ['Tulis nama kegiatan dulu', 'Please enter an activity'], fields: ['nt'] },
+        {
+          messages: ['Lengkapi tanggal dan jam.', 'Enter a date and time.'],
+          fields: ['ndate', 'ntime'],
+        },
+      ]),
+    },
+  )}</div>`;
   const checklist = weekly
     .map(
       (tk) =>
@@ -80,35 +103,36 @@ function renderPlannerPage() {
           .join('')}</div>`,
     )
     .join('')}</div>`;
+  const goal =
+    uiInput({
+      id: 'goal',
+      label: L('Tujuan belajar', 'Study goal'),
+      value: m.goal,
+      placeholder: L('mis. belajar 30 menit setiap hari', 'e.g. study 30 minutes every day'),
+      onChange: function () {
+        getCurrentStudent().goal = this.value;
+        saveChanges();
+        toast(L('Tujuan tersimpan', 'Goal queued for saving'));
+      },
+    }) +
+    `<p class="ds-help">${L('Perubahan tujuan masuk antrean simpan ketika kamu meninggalkan isian.', 'Goal changes are queued for saving when you leave the field.')}</p>`;
+  const body = `<div class="sw-planner-layout">${localPanel('tasks', section(L('Daftar Prioritas & Pengingat', 'Priority & Reminder List'), filters + (tasks || empty(L('Mulai dari satu kegiatan', 'Start with one activity'), L('Tambahkan tugas melalui formulir di halaman ini.', 'Add a task using the form on this page.'))) + `<div data-task-filter-empty hidden>${empty(L('Tidak ada tugas pada filter ini', 'No tasks match this filter'), L('Pilih filter lain untuk melihat seluruh kegiatanmu.', 'Choose another filter to see your activities.'))}</div>`, { description: L('Penting/mendesak diutamakan; prioritas sama diurutkan berdasarkan tenggat.', 'Important/urgent tasks come first; equal priorities follow the nearest deadline.') }) + `<details data-compact-disclosure class="sw-checklist" open><summary>${L('Checklist Belajar Minggu Ini', 'Weekly Study Checklist')} ${weekly.length ? `· ${weekly.filter((t) => t.done).length}/${weekly.length}` : ''}</summary>${section(L('Checklist Belajar Minggu Ini', 'Weekly Study Checklist'), checklist || empty(L('Belum ada aktivitas belajar tercatat', 'No study activity recorded yet'), L('Checklist memakai tugas hari ini dan enam hari sebelumnya.', 'This checklist uses tasks from today and the previous six days.')), { description: L('Hari ini dan enam hari sebelumnya.', 'Today and the previous six days.') })}</details>`, 'sw-planner-tasks')}${localPanel('tasks', `<details data-planner-composer data-compact-disclosure class="sw-planner-composer" open><summary>${L('Tambah tugas', 'Add a task')}</summary>${section(L('Tambah tugas', 'Add a task'), draft(form, 'planner-task'), { description: L('Tetap buka aplikasi untuk pengingat; browser dapat menunda alarm di latar belakang.', 'Keep the app open for reminders; background tabs may delay alarms.') })}</details>`, 'sw-planner-compose')}${localPanel('goal', section(L('Tujuan pekan ini', 'This week’s goal'), goal), 'sw-planner-goal')}${localPanel('schedule', section(L('Jadwal Blok Waktu Mingguan', 'Weekly Time-Block Schedule'), schedule, { description: L('Lima hari, dua periode. Target bertanggal dan jadwal tujuh hari tetap berada di workspace terpisah.', 'Five days, two periods. Dated goals and seven-day schedules remain in a separate workspace.'), actions: linkTo('target-harian', L('Buka target harian', 'Open daily goals')) }), 'sw-planner-schedule')}</div>`;
   return studentPage(
     translate('navRencana'),
     L(
       'Susun satu langkah, beri waktu, dan jalani dengan ritmemu.',
       'Plan one step, make time for it, and find your rhythm.',
     ),
-    `<div class="sw-layout"><div class="sw-stack">${section(L('Daftar Prioritas & Pengingat', 'Priority & Reminder List'), tasks || empty(L('Mulai dari satu kegiatan', 'Start with one activity'), L('Tambahkan tugas melalui formulir di halaman ini.', 'Add a task using the form on this page.')), { description: L('Penting/mendesak diutamakan; prioritas sama diurutkan berdasarkan tenggat.', 'Important/urgent tasks come first; equal priorities follow the nearest deadline.') })}${section(L('Checklist Belajar Minggu Ini', 'Weekly Study Checklist'), checklist || empty(L('Belum ada aktivitas belajar tercatat', 'No study activity recorded yet'), L('Checklist memakai tugas hari ini dan enam hari sebelumnya.', 'This checklist uses tasks from today and the previous six days.')), { description: weekly.length ? `${weekly.filter((t) => t.done).length} ${L('dari', 'of')} ${weekly.length} ${L('selesai · tujuh hari terakhir', 'completed · last seven days')}` : '' })}</div><div class="sw-stack">${section(L('Tambah tugas', 'Add a task'), draft(form, 'planner-task'), { description: L('Tetap buka aplikasi untuk pengingat; browser dapat menunda alarm di latar belakang.', 'Keep the app open for reminders; background tabs may delay alarms.') })}${section(
-      L('Tujuan pekan ini', 'This week’s goal'),
-      uiInput({
-        id: 'goal',
-        label: L('Tujuan belajar', 'Study goal'),
-        value: m.goal,
-        placeholder: L('mis. belajar 30 menit setiap hari', 'e.g. study 30 minutes every day'),
-        onChange: function () {
-          getCurrentStudent().goal = this.value;
-          saveChanges();
-          toast(L('Tujuan tersimpan', 'Goal queued for saving'));
-        },
-      }) +
-        `<p class="ds-help">${L('Perubahan tujuan masuk antrean simpan ketika kamu meninggalkan isian.', 'Goal changes are queued for saving when you leave the field.')}</p>`,
-    )}</div></div>${section(L('Jadwal Blok Waktu Mingguan', 'Weekly Time-Block Schedule'), schedule, { description: L('Lima hari, dua periode. Target bertanggal dan jadwal tujuh hari tetap berada di workspace terpisah.', 'Five days, two periods. Dated goals and seven-day schedules remain in a separate workspace.'), actions: linkTo('target-harian', L('Buka target harian', 'Open daily goals')) })}`,
-    `<div class="sw-actions">${uiButton({
-      label: L('Tambah tugas', 'Add task'),
-      icon: 'plus',
-      onClick: () => {
-        document.getElementById('nt').scrollIntoView({ block: 'center' });
-        document.getElementById('nt').focus({ preventScroll: true });
-      },
-    })}${uiButton({ label: appState.remindersEnabled ? L('Pengingat aktif', 'Reminders enabled') : L('Aktifkan pengingat', 'Enable reminders'), variant: 'secondary', icon: 'clock', onClick: enableNotifications })}${uiButton(
+    localSections(
+      'planner',
+      [
+        ['tasks', L('Tugas', 'Tasks')],
+        ['schedule', L('Jadwal', 'Schedule')],
+        ['goal', L('Tujuan', 'Goal')],
+      ],
+      body,
+    ),
+    `<div class="sw-actions">${uiButton({ label: L('Tambah tugas', 'Add task'), icon: 'plus', onClick: () => focusStudentField('nt') })}${uiButton({ label: appState.remindersEnabled ? L('Pengingat aktif', 'Reminders enabled') : L('Aktifkan pengingat', 'Enable reminders'), variant: 'secondary', icon: 'clock', onClick: enableNotifications })}${uiButton(
       {
         label: L('Tes Suara Alarm', 'Test Alarm Sound'),
         variant: 'ghost',

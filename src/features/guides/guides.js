@@ -1,3 +1,4 @@
+import { icon } from '../../components/ui/icons.js';
 /**
  * TUJUAN: Menampilkan sembilan panduan dan lampiran materi dalam mode baca untuk siswa/guru.
  * TERHUBUNG: Home/router → openGuide() → db.guideAttachments dari GET /state.
@@ -48,7 +49,7 @@ function renderGuidesPage() {
       `<div class="sw-guide-grid">${studyGuides
         .map((guide, index) => {
           const count = (appState.db.guideAttachments[index] || []).length;
-          return `<article class="sw-guide"><span class="sw-guide-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><h2>${escapeHtml(appState.language === 'id' ? guide.id : guide.en)}</h2><p class="ds-muted">${escapeHtml(appState.language === 'id' ? guide.dId : guide.dEn)}</p><div class="sw-actions">${uiButton({ label: translate('exploreBtn'), variant: 'secondary', icon: 'book-open', onClick: () => openGuide(index) })}${count ? badge({ label: `${count} ${appState.language === 'id' ? 'lampiran' : 'items'}` }) : ''}</div></article>`;
+          return `<article class="sw-guide"><span class="sw-guide-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}<span class="sw-guide-glyph">${icon('book-open')}</span></span><h2>${escapeHtml(appState.language === 'id' ? guide.id : guide.en)}</h2><p class="ds-muted">${escapeHtml(appState.language === 'id' ? guide.dId : guide.dEn)}</p><div class="sw-actions">${uiButton({ label: translate('exploreBtn'), variant: 'secondary', icon: 'book-open', onClick: () => openGuide(index) })}${count ? badge({ label: `${count} ${appState.language === 'id' ? 'lampiran' : 'items'}` }) : ''}</div></article>`;
         })
         .join('')}</div>`,
       '',

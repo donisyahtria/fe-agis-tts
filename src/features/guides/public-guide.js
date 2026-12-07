@@ -1,3 +1,4 @@
+import { controlIcon } from '../../components/ui/control-icons.js';
 /** Public reader only: existing content, attachment visibility and safe-link rule are retained. */
 import { appState } from '../../app/state.js';
 import { publicDialog, publicText as text } from '../../components/public-shell.js';
@@ -26,4 +27,44 @@ export function openPublicGuide(index, { student = false } = {}) {
     button({ label: text('Tutup', 'Close'), onClick: closeModal }),
   );
   document.getElementById('md').classList.add('cp-guide-modal');
+  if (student) {
+    const modal = document.getElementById('md'),
+      figure = modal.querySelector('.guide-visual');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'ds-button ds-button--ghost sw-guide-zoom';
+    trigger.innerHTML = `${controlIcon('zoom')}<span>${text('Perbesar gambar materi', 'Enlarge material image')}</span>`;
+    figure.append(trigger);
+    trigger.addEventListener('click', () => {
+      const card = modal.firstElementChild,
+        reader = card.firstElementChild;
+      const previousTitle = card.getAttribute('aria-labelledby'),
+        previousScroll = card.scrollTop;
+      const zoom = document.createElement('div');
+      zoom.className = 'sw-image-view';
+      zoom.innerHTML = `<div class="sw-dialog-heading"><h2>${safe(text('Gambar materi', 'Material image'))}</h2><button type="button" class="ds-button ds-button--secondary">${text('Kembali ke materi', 'Back to material')}</button></div><div class="sw-image-scroll" tabindex="0" role="region" aria-label="${safe(text('Gambar dapat digulir horizontal dan vertikal', 'Image can be scrolled horizontally and vertically'))}"><img src="${guideAsset(index, appState.language, 'visual')}" alt="${safe(text(guide.id, guide.en))}" width="960" height="430"></div>`;
+      reader.hidden = true;
+      card.append(zoom);
+      card.scrollTop = 0;
+      zoom.querySelector('h2').id = 'sw-image-title';
+      card.setAttribute('aria-labelledby', 'sw-image-title');
+      const returnButton = zoom.querySelector('button');
+      const close = () => {
+        zoom.remove();
+        reader.hidden = false;
+        card.setAttribute('aria-labelledby', previousTitle);
+        card.scrollTop = previousScroll;
+        trigger.focus({ preventScroll: true });
+      };
+      returnButton.addEventListener('click', close);
+      zoom.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+        }
+      });
+      returnButton.focus();
+    });
+  }
 }

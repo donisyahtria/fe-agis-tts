@@ -6,6 +6,7 @@ import { renderApp } from '../app/navigation.js';
 import { toast } from './feedback.js';
 import { appState } from '../app/state.js';
 import { studentDialog } from './student-workspace.js';
+import { mountStudentValidation, showStudentValidation } from './student-validation.js';
 
 /** save menerima FormData terstruktur. Validasi HTML dijalankan sebelum event submit. */
 export function openEditor(title, fields, save) {
@@ -27,9 +28,11 @@ export function openEditor(title, fields, save) {
           toast(label('Perubahan tersimpan.', 'Changes saved.'));
         } catch (error) {
           this.querySelector('.field-error').textContent = error.message;
+          if (student) showStudentValidation(this, error.message);
           submit.disabled = false;
         }
       },
     )}>${fields}<p class="field-error" role="alert"></p><div class="form-actions"><button class="btn" type="submit">${label('Simpan', 'Save')}</button>${button(label('Batal', 'Cancel'), closeModal)}</div></form></div>`,
   );
+  if (student) mountStudentValidation(document.getElementById('resource-form'));
 }

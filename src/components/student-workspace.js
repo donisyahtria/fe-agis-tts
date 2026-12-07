@@ -7,6 +7,9 @@ import { escapeHtml as safe } from '../lib/dom.js';
 import { pageHeading, button, emptyState, badge } from './ui/components.js';
 import { icon } from './ui/icons.js';
 import { openModal, closeModal } from './modal.js';
+import { mountStudentInteractions } from './student-interactions.js';
+import { mountStudentValidation } from './student-validation.js';
+import { subscribeAccessChanges } from '../services/access-state.js';
 
 export { L, safe, icon, button, badge };
 const families = [
@@ -57,6 +60,13 @@ export function studentDialog(title, body, actions = '') {
 // Unsaved UI values live in this tab only, scoped to account and explicit form/version keys.
 // No storage, network, domain mutation, change dispatch, or timer action occurs here.
 const drafts = new Map();
+subscribeAccessChanges((change) => {
+  if (change.type !== 'resource') drafts.clear();
+  else if (change.path.startsWith('/questionnaires?')) {
+    const kind = new URLSearchParams(change.path.split('?')[1]).get('kind');
+    if (['habit', 'reflection'].includes(kind)) discardStudentDraft('questionnaire-' + kind);
+  }
+});
 let owner = '';
 const identity = () =>
   appState.user?.role === 'siswa'
@@ -83,8 +93,10 @@ const controlKey = (el, index) =>
   el.id || `${el.name}:${el.type}:${el.type === 'radio' ? el.value : index}`;
 export function mountStudentWorkspace(root) {
   checkOwner();
+  mountStudentInteractions(root);
   const workspace = root.querySelector('[data-student-workspace]');
   if (!owner || !workspace) return;
+  mountStudentValidation(workspace);
   for (const group of workspace.querySelectorAll('[data-student-draft]')) {
     const key = group.dataset.studentDraft;
     const fields = controls(group);

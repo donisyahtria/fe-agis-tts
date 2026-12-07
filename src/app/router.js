@@ -56,8 +56,16 @@ import { renderHomePage } from '../pages/home.js';
 import { capturePublicDraft, mountPublicUI } from '../components/public-shell.js';
 import { mountAppShell } from '../components/app-shell.js';
 import { mountStudentWorkspace } from '../components/student-workspace.js';
-import { mountFeedback } from '../components/feedback.js';
+import { mountFeedback, clearAccessFeedback } from '../components/feedback.js';
 import { renderWorkFooter } from '../components/work-footer.js';
+import {
+  currentAccessOwner,
+  sessionAccessError,
+  subscribeAccessChanges,
+} from '../services/access-state.js';
+import { closeModal } from '../components/modal.js';
+import { closeActiveDialog } from '../components/ui/interactions.js';
+import { safe, label as L } from '../components/resource-ui.js';
 import { renderAboutWork, renderWorkTerms } from '../pages/work-info.js';
 // Key di sini harus sama dengan appState.view dan argumen navigate() pada menu/tombol.
 const pages = {
@@ -100,20 +108,45 @@ const pages = {
   'g-rekap': renderNeedsSummary,
   'g-akun': renderAccountPage,
 };
+let accessRenderPending = false;
+let renderingAccess = false;
+subscribeAccessChanges((change) => {
+  closeModal();
+  closeActiveDialog();
+  if (['session', 'identity'].includes(change.type)) clearAccessFeedback();
+  if (
+    ['session', 'resource', 'identity'].includes(change.type) &&
+    !accessRenderPending &&
+    !renderingAccess
+  ) {
+    accessRenderPending = true;
+    setTimeout(() => {
+      accessRenderPending = false;
+      renderCurrentPage();
+    }, 0);
+  }
+});
 /**
  * Periksa peran untuk halaman aktif, pilih fungsi dari pages, ganti isi #root, lalu pasang event. Guard UI membantu navigasi; backend tetap memeriksa akses setiap request.
  */
 function renderCurrentPage() {
+  renderingAccess = true;
+  currentAccessOwner();
+  const accessError = sessionAccessError();
   if (!pages[appState.view] || !canOpen(appState.view, appState.user?.role))
     appState.view = homeForRole(appState.user?.role);
   // Urutannya penting: mulai daftar callback baru → hasilkan HTML → masukkan ke DOM → pasang event.
   capturePublicDraft();
   resetBindings();
-  query('#root').innerHTML = pages[appState.view]() + renderWorkFooter();
+  query('#root').innerHTML =
+    (accessError
+      ? `<main id="app-main" class="main ds-root" data-session-unavailable><section class="ds-card"><h1>${L('Sesi perlu diperiksa kembali', 'Your session needs to be checked')}</h1><p role="alert">${safe(accessError.message)}</p><p>${L('Data terlindungi disembunyikan. Muat ulang untuk memeriksa sesi melalui layanan dan masuk kembali bila diperlukan.', 'Protected data is hidden. Reload to check your session with the service and sign in again if needed.')}</p><a class="ds-button ds-button--primary" href="/">${L('Periksa sesi kembali', 'Check session again')}</a></section></main>`
+      : pages[appState.view]()) + renderWorkFooter();
   mountEvents(query('#root'));
   mountAppShell(query('#root'));
   mountStudentWorkspace(query('#root'));
   mountPublicUI(query('#root'));
   mountFeedback();
+  renderingAccess = false;
 }
 export { renderCurrentPage };

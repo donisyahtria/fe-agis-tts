@@ -1,3 +1,4 @@
+import { naturalDate } from '../../components/student-interactions.js';
 import {
   studentPage,
   section,
@@ -57,8 +58,11 @@ function renderProgressPage() {
     : `<section class="sw-progress-hero"><div><p class="ds-eyebrow">${state}</p><h2 class="sw-stat">${pct}%</h2><label for="weekly-progress">${L('Keterlaksanaan jadwal', 'Schedule completion')}</label><progress id="weekly-progress" max="100" value="${pct}"></progress></div><div><h2>${dn} / ${tot}</h2><p>${L('tugas selesai · hari ini dan enam hari sebelumnya', 'tasks completed · today and the previous six days')}</p><p class="ds-help">${L('Dihitung dari tugas Perencana & Alarm, terpisah dari Target Harian.', 'Calculated from Planner & Alarms tasks, separately from Daily Goals.')}</p></div></section>`;
   const evaluation = tot
     ? section(
-        isMaximal ? translate('weeklyHighTitle') : translate('weeklyLowTitle'),
-        `<p>${isMaximal ? translate('weeklyHighMsg') : translate('weeklyLowMsg')}</p><div class="sw-actions sw-spaced">${isMaximal ? linkTo('refleksi', translate('weeklyHighCta')) + linkTo('rencana', L('Lihat Jadwal Pekan Depan', 'View Next Week Plan')) : linkTo('rencana', translate('weeklyLowCta')) + linkTo('panduan', L('Baca Tips Mulai Belajar', 'Read Study Start Tips'))}</div>`,
+        (isMaximal ? translate('weeklyHighTitle') : translate('weeklyLowTitle')).replace(
+          /^[^\p{L}\p{N}]+/u,
+          '',
+        ),
+        `<p>${isMaximal ? translate('weeklyHighMsg') : translate('weeklyLowMsg')}</p><div class="sw-actions sw-spaced">${isMaximal ? linkTo('refleksi', translate('weeklyHighCta').replace(/^[^\p{L}\p{N}]+/u, '')) + linkTo('rencana', L('Lihat Jadwal Pekan Depan', 'View Next Week Plan')) : linkTo('rencana', translate('weeklyLowCta').replace(/^[^\p{L}\p{N}]+/u, '')) + linkTo('panduan', L('Baca Tips Mulai Belajar', 'Read Study Start Tips'))}</div>`,
         {
           description: isMaximal
             ? L('Evaluasi 1 Minggu: Maksimal', '7-Day Result: Optimal')
@@ -69,7 +73,7 @@ function renderProgressPage() {
   return studentPage(
     translate('weeklyTitle'),
     translate('weeklySub'),
-    `${hero}<div class="sw-layout sw-spaced"><div>${evaluation}${section(L('Aktivitas tujuh hari terakhir', 'Activities in the last seven days'), tasks.map((task) => `<div class="sw-check-row">${icon(task.done ? 'circle-check' : 'clock')}<div><strong>${safe(task.t)}</strong><p class="ds-muted">${safe(task.date || '')} · ${task.done ? L('Selesai', 'Completed') : L('Belum selesai', 'Not completed')}</p></div></div>`).join('') || `<p class="ds-muted">${L('Belum ada tugas dalam periode ini.', 'No tasks in this period.')}</p>`)}</div><div>${section(L('Ruang untuk fokus', 'Room to focus'), `<p class="sw-stat">${m.focus}</p><p>${L('menit fokus kumulatif', 'cumulative focus minutes')}</p><p class="ds-help">${L('Total seluruh sesi yang selesai, bukan statistik mingguan.', 'Total across completed sessions, not a weekly statistic.')}</p>${linkTo('fokus', L('Buka mode fokus', 'Open focus mode'))}`)}</div></div>`,
+    `${hero}<div class="sw-layout sw-spaced"><div>${evaluation}${section(L('Aktivitas tujuh hari terakhir', 'Activities in the last seven days'), tasks.map((task) => `<div class="sw-check-row">${icon(task.done ? 'circle-check' : 'clock')}<div><strong>${safe(task.t)}</strong><p class="ds-muted">${safe(naturalDate(task.date))} · ${task.done ? L('Selesai', 'Completed') : L('Belum selesai', 'Not completed')}</p></div></div>`).join('') || `<p class="ds-muted">${L('Belum ada tugas dalam periode ini.', 'No tasks in this period.')}</p>`)}</div><div>${section(L('Ruang untuk fokus', 'Room to focus'), `<p class="sw-stat">${m.focus}</p><p>${L('menit fokus kumulatif', 'cumulative focus minutes')}</p><p class="ds-help">${L('Total seluruh sesi yang selesai, bukan statistik mingguan.', 'Total across completed sessions, not a weekly statistic.')}</p>${linkTo('fokus', L('Buka mode fokus', 'Open focus mode'))}`)}</div></div>`,
     '',
     'progress',
   );

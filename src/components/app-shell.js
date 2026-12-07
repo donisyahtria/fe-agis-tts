@@ -175,7 +175,7 @@ export function appShell(body) {
       <div class="cp-sidebar-account"><button type="button" class="cp-profile" aria-label="${text('Buka profil', 'Open profile')}" aria-haspopup="dialog" ${bindAction('click', profile)}>${avatar({ name: appState.user.name })}<span class="cp-profile-text"><strong>${safe(appState.user.name)}</strong><small>${safe(roleName())}</small></span>${icon('chevron-right')}</button><button type="button" class="cp-logout" ${bindAction('click', signOut)}>${icon('arrow-right')}<span>${text('Keluar', 'Log out')}</span></button></div>
     </aside>
     <div class="cp-workspace"><header class="cp-header"><div class="cp-context"><span>Time to Study</span><strong>${safe(label(active))}</strong></div><div class="cp-header-tools">
-      ${['hubungi', 'g-masuk', 'g-refl', 'g-dasbor'].includes(appState.view) ? button({ label: text('Perbarui data', 'Refresh data'), variant: 'ghost', icon: 'check', onClick: manualRefresh }) : ''}
+      ${['g-masuk', 'g-refl', 'g-dasbor'].includes(appState.view) ? button({ label: text('Perbarui data', 'Refresh data'), variant: 'ghost', icon: 'check', onClick: manualRefresh }) : ''}
       ${languages()}${role === 'siswa' ? button({ label: text('Pengingat belajar', 'Study reminders'), variant: 'ghost', icon: 'clock', iconOnly: true, onClick: reminders }) : ''}
       <button type="button" class="cp-header-profile" aria-haspopup="dialog" aria-label="${text('Buka profil', 'Open profile')}" ${bindAction('click', profile)}>${avatar({ name: appState.user.name })}</button>
     </div></header>

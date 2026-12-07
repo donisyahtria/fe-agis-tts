@@ -1,0 +1,37 @@
+[
+  {
+    "view": "rencana",
+    "workspace": "rencana",
+    "networkApiRequests": []
+  },
+  {
+    "view": "target-harian",
+    "workspace": "target-harian",
+    "networkApiRequests": []
+  },
+  {
+    "view": "rangkum",
+    "workspace": "rangkum",
+    "networkApiRequests": []
+  },
+  {
+    "view": "refleksi",
+    "workspace": "refleksi",
+    "networkApiRequests": []
+  },
+  {
+    "view": "panduan",
+    "workspace": "panduan",
+    "networkApiRequests": []
+  },
+  {
+    "view": "hubungi",
+    "workspace": "hubungi",
+    "networkApiRequests": []
+  },
+  {
+    "view": "privasi",
+    "workspace": "privasi",
+    "networkApiRequests": []
+  }
+]

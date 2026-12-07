@@ -1,3 +1,4 @@
+import { controlIcon } from '../../components/ui/control-icons.js';
 import { studentPage, section } from '../../components/student-workspace.js';
 /**
  * TUJUAN: Mengatur timer fokus/istirahat dan checklist gangguan/lingkungan belajar.
@@ -43,7 +44,7 @@ function renderFocusPage() {
         `<label><input type="radio" name="md" ${focusTimer.mode === mode ? 'checked' : ''} ${bindAction('click', () => setFocusMode(mode))}><span>${label}</span></label>`,
     )
     .join('')}</div>`;
-  const stage = `<section class="sw-focus-stage" aria-label="${L('Timer fokus', 'Focus timer')}">${choices}<div class="ring" id="ring" style="--deg:${(1 - focusTimer.left / tot) * 360}deg"><div><div class="timer" id="tm" aria-label="${L('Waktu tersisa', 'Time remaining')}" role="timer" aria-live="off">${formatTime(focusTimer.left)}</div><span>${focusTimer.mode === 'fokus' ? L('Waktunya belajar', 'Time to study') : L('Waktunya istirahat', 'Time to rest')}</span></div></div><div class="sw-actions"><button class="btn" id="tg" ${bindAction('click', toggleTimer)}>${focusTimer.run ? L('⏸ Jeda', '⏸ Pause') : L('▶ Mulai', '▶ Start')}</button><button class="btn sw-focus-reset" ${bindAction('click', resetTimer)}>${L('Ulang', 'Reset')}</button></div><p class="sw-focus-caption">${L('Total fokusmu:', 'Total focus:')} <b id="fm">${m.focus}</b> ${L('menit · kumulatif', 'minutes · cumulative')}</p></section>`;
+  const stage = `<section class="sw-focus-stage" aria-label="${L('Timer fokus', 'Focus timer')}">${choices}<div class="ring" id="ring" style="--deg:${(1 - focusTimer.left / tot) * 360}deg"><div><div class="timer" id="tm" aria-label="${L('Waktu tersisa', 'Time remaining')}" role="timer" aria-live="off">${formatTime(focusTimer.left)}</div><span>${focusTimer.mode === 'fokus' ? L('Waktunya belajar', 'Time to study') : L('Waktunya istirahat', 'Time to rest')}</span></div></div><div class="sw-actions"><button class="btn" id="tg" ${bindAction('click', toggleTimer)}>${focusTimer.run ? L('⏸ Jeda', '⏸ Pause') : L('▶ Mulai', '▶ Start')}</button><button class="btn sw-focus-reset" ${bindAction('click', resetTimer)}>${controlIcon('reset')}<span>${L('Ulang', 'Reset')}</span></button></div><p data-timer-status role="status" aria-live="polite" class="sw-timer-status"></p><p class="sw-focus-caption">${L('Total fokusmu:', 'Total focus:')} <b id="fm">${m.focus}</b> ${L('menit · kumulatif', 'minutes · cumulative')}</p></section>`;
   const check = (options, key) =>
     options
       .map(
