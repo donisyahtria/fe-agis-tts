@@ -128,7 +128,8 @@ function menu() {
   overlay = openDialog({
     title: text('Semua menu', 'All navigation'),
     closeLabel: text('Tutup menu', 'Close menu'),
-    body: `<nav aria-label="${text('Navigasi lengkap', 'Full navigation')}">${groups(roleNavigation[role], role)}</nav><div class="cp-menu-tools">${languages()}${button({ label: text('Profil & pengaturan', 'Profile & settings'), variant: 'ghost', icon: 'user', onClick: profile })}${button({ label: text('Keluar', 'Log out'), variant: 'ghost', onClick: signOut })}</div>`,
+    body: `<nav aria-label="${text('Navigasi lengkap', 'Full navigation')}">${groups(roleNavigation[role], role)}</nav>`,
+    actions: `<div class="cp-menu-tools">${languages()}${button({ label: text('Profil & pengaturan', 'Profile & settings'), variant: 'ghost', icon: 'user', onClick: profile })}${button({ label: text('Keluar', 'Log out'), variant: 'ghost', onClick: signOut })}</div>`,
     onClose: () => trigger?.setAttribute('aria-expanded', 'false'),
   });
   overlay.element.classList.add('cp-menu-dialog');

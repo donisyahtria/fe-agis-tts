@@ -3,7 +3,8 @@ import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { createDashboardPreview } from '../dev/redesign-fixture.js';
 const origin = process.env.UI_REVIEW_URL || 'http://127.0.0.1:5174';
-const output = 'docs/redesign-phase-03-04';
+const phase05 = process.argv.includes('--phase05');
+const output = phase05 ? 'docs/redesign-phase-05' : 'docs/redesign-phase-03-04';
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 try {
@@ -12,6 +13,7 @@ try {
     ['dashboard-desktop-1920', 1920, 1080],
     ['dashboard-tablet-768', 768, 1024],
     ['dashboard-mobile-390', 390, 844],
+    ...(phase05 ? [['dashboard-mobile-360', 360, 800]] : []),
     ['dashboard-empty', 1440, 900, true],
   ]) {
     const context = await browser.newContext({
@@ -39,7 +41,7 @@ try {
     await page.locator('.cp-dashboard').waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `${output}/${name}.png`, animations: 'disabled' });
-    if (width === 1440 && !empty)
+    if (width === 1440 && !empty && !phase05)
       await page
         .locator('.cp-sidebar')
         .screenshot({ path: `${output}/sidebar-desktop.png`, animations: 'disabled' });

@@ -12,6 +12,7 @@ import {
   sectionHeading,
 } from '../../components/ui/components.js';
 import { icon } from '../../components/ui/icons.js';
+import { studyIllustration } from '../../components/ui/study-illustration.js';
 import { weeklyCompletion } from '../progress/progress.js';
 import { toggleTask } from '../planner/planner.js';
 import { escapeHtml as safe } from '../../lib/dom.js';
@@ -94,12 +95,23 @@ export function renderStudentDashboard() {
         icon: 'calendar-days',
         actions: link('rencana', 'Tambah tugas', 'Add a task', 'secondary', 'plus'),
       });
+  const weeklyContent = weekly.length
+    ? `<div class="cp-weekly-stat"><strong>${percent}<span>%</span></strong>${icon('circle-check')}</div>${progress({ label: text('Tugas terselesaikan', 'Tasks completed'), value: percent, description: `${done} ${text('dari', 'of')} ${weekly.length} ${text('tugas selesai.', 'tasks completed.')}` })}<p class="cp-weekly-note">${text('Setiap usaha berarti. Ikuti ritmemu.', 'Every effort counts. Go at your own pace.')}</p>${link('capaian', 'Lihat perkembangan', 'View progress')}`
+    : emptyState({
+        title: text('Mulai dari langkah kecil', 'Start with a small step'),
+        description: text(
+          'Belum ada aktivitas belajar tercatat dalam tujuh hari terakhir. Buat rencana saat kamu siap.',
+          'No study activity recorded in the last seven days. Make a plan whenever you are ready.',
+        ),
+        icon: 'leaf',
+        actions: link('rencana', 'Buat rencana belajar', 'Make a study plan', 'secondary', 'plus'),
+      });
   return appShell(`
     <div class="cp-dashboard-heading">${pageHeading({ title: `${text('Hai,', 'Hi,')} ${appState.user.name}`, description: text('Atur ritmemu. Mulai dari satu langkah kecil.', 'Find your rhythm. Start with one small step.') })}<time datetime="${today}">${safe(date)}</time></div>
     <div class="cp-dashboard-grid">
-      <section class="cp-spotlight" aria-labelledby="focus-heading"><div class="cp-spotlight-copy"><p class="cp-overline">${icon('leaf')}${text('RUANG FOKUSMU', 'YOUR FOCUS SPACE')}</p><h2 id="focus-heading">${text('Satu hal dulu.\nBeri ruang untuk fokus.', 'One thing at a time.\nMake room to focus.')}</h2><p>${text('Luangkan 25 menit untuk hal yang ingin kamu selesaikan. Istirahat juga bagian dari proses.', 'Give yourself 25 minutes for what matters. Rest is part of the process, too.')}</p>${link('fokus', 'Mulai sesi fokus', 'Start a focus session', 'honey')}</div><div class="cp-spotlight-foot"><span>${icon('clock')}${student.focus} ${text('menit fokus terkumpul', 'focus minutes so far')}</span>${student.goal ? `<span>${text('Tujuan pekan ini', 'This week’s goal')}: ${safe(student.goal)}</span>` : ''}</div></section>
+      <section class="cp-spotlight" aria-labelledby="focus-heading"><div class="cp-spotlight-main"><div class="cp-spotlight-copy"><p class="cp-overline">${icon('leaf')}${text('RUANG FOKUSMU', 'YOUR FOCUS SPACE')}</p><h2 id="focus-heading">${text('Satu hal dulu.', 'One thing at a time.')}</h2><p>${text('Beri ruang untuk fokus 25 menit. Istirahat juga bagian dari proses.', 'Make room for 25 minutes of focus. Rest is part of the process, too.')}</p>${link('fokus', 'Mulai sesi fokus', 'Start a focus session', 'honey')}</div>${studyIllustration()}</div><div class="cp-spotlight-foot"><span>${icon('clock')}${student.focus} ${text('menit fokus terkumpul', 'focus minutes so far')}</span>${student.goal ? `<span>${text('Tujuan pekan ini', 'This week’s goal')}: ${safe(student.goal)}</span>` : ''}</div></section>
       <section class="cp-agenda" aria-labelledby="agenda-heading"><div class="cp-section-top"><h2 id="agenda-heading">${text('Agenda hari ini', 'Today’s agenda')}</h2>${link('rencana', 'Buka perencana', 'Open planner')}</div>${agenda}</section>
-      <section class="cp-weekly" aria-labelledby="weekly-heading"><p class="ds-eyebrow">${text('LANGKAH KECIL, BERTUMBUH', 'SMALL STEPS, STEADY GROWTH')}</p><h2 id="weekly-heading">${text('Tujuh hari terakhir', 'The last seven days')}</h2><div class="cp-weekly-stat"><strong>${percent}<span>%</span></strong>${icon('circle-check')}</div>${progress({ label: text('Tugas terselesaikan', 'Tasks completed'), value: percent, description: `${done} ${text('dari', 'of')} ${weekly.length} ${text('tugas selesai dalam tujuh hari terakhir.', 'tasks completed in the last seven days.')}` })}<p class="cp-weekly-note">${weekly.length ? text('Setiap usaha berarti. Kamu bisa menyesuaikan rencana dengan ritmemu.', 'Every effort counts. Adjust your plan to your own pace.') : text('Belum ada tugas dalam rentang ini. Mulai kapan pun kamu siap.', 'No tasks in this period yet. Begin whenever you are ready.')}</p>${link('capaian', 'Lihat perkembangan', 'View progress')}</section>
+      <section class="cp-weekly ${weekly.length ? '' : 'cp-weekly--empty'}" aria-labelledby="weekly-heading"><p class="ds-eyebrow">${text('LANGKAH KECIL, BERTUMBUH', 'SMALL STEPS, STEADY GROWTH')}</p><h2 id="weekly-heading">${text('Tujuh hari terakhir', 'The last seven days')}</h2>${weeklyContent}</section>
       <section class="cp-study-schedule" aria-labelledby="schedule-heading"><div class="cp-section-top"><h2 id="schedule-heading">${text('Pola belajar pekan ini', 'This week’s study rhythm')}</h2>${icon('calendar-days')}</div><p class="ds-muted cp-schedule-caption">${text('Blok sore & malam · Senin–Jumat', 'Afternoon & evening blocks · Monday–Friday')}</p>${
         schedule.length
           ? `<ul class="cp-schedule-list">${schedule

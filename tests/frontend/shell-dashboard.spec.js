@@ -84,10 +84,12 @@ const routes = {
   ],
 };
 for (const [width, height] of [
+  [1280, 900],
   [1440, 900],
   [1920, 1080],
   [768, 1024],
   [390, 844],
+  [360, 800],
   [320, 740],
 ]) {
   test(`shell/dashboard ${width}x${height}: responsive composition, visible navigation, touch and local fonts`, async ({
@@ -121,14 +123,12 @@ for (const [width, height] of [
     if (width < 1024) {
       await expect(mobile).toBeVisible();
       await expect(mobile.getByRole('button')).toHaveCount(5);
-      const sizes = await mobile
-        .getByRole('button')
-        .evaluateAll((nodes) =>
-          nodes.map((n) => ({
-            width: n.getBoundingClientRect().width,
-            height: n.getBoundingClientRect().height,
-          })),
-        );
+      const sizes = await mobile.getByRole('button').evaluateAll((nodes) =>
+        nodes.map((n) => ({
+          width: n.getBoundingClientRect().width,
+          height: n.getBoundingClientRect().height,
+        })),
+      );
       for (const size of sizes) {
         expect(size.width).toBeGreaterThanOrEqual(44);
         expect(size.height).toBeGreaterThanOrEqual(44);
@@ -271,7 +271,20 @@ test('empty dashboard stays honest; only published and escaped tips are displaye
     },
   });
   await expect(page.locator('.cp-agenda')).toContainText('Belum ada tugas untuk hari ini');
-  await expect(page.locator('.cp-weekly')).toContainText('0 dari 0 tugas');
+  await expect(page.locator('.cp-weekly')).toContainText('Belum ada aktivitas belajar tercatat');
+  await expect(page.locator('.cp-weekly progress, .cp-weekly-stat')).toHaveCount(0);
+  await expect(page.locator('.cp-weekly')).not.toContainText('0 dari 0');
+  expect(
+    await page.evaluate(async () => {
+      const { getCurrentStudent } = await import('/src/app/state.js');
+      return (await import('/src/features/progress/progress.js')).weeklyCompletion(
+        getCurrentStudent(),
+      );
+    }),
+  ).toBe(0);
+  await expect(
+    page.locator('.cp-weekly').getByRole('button', { name: 'Buat rencana belajar' }),
+  ).toBeVisible();
   await expect(page.locator('.cp-spotlight')).toContainText('0 menit fokus terkumpul');
   await expect(page.locator('.cp-study-schedule')).toContainText('Belum ada blok belajar');
   await expect(page.locator('.cp-tips')).toContainText('<img src=x onerror=alert(1)>');
@@ -459,5 +472,162 @@ test('completed focus session saves exactly 25 minutes through existing student 
   expect(await page.evaluate(async () => (await import('/src/app/state.js')).focusTimer.run)).toBe(
     false,
   );
+  expect(errors).toEqual([]);
+});
+
+// Phase 05: measurable visual requirements, backed by the same isolated transport.
+for (const width of [1280, 1440, 1920]) {
+  test(`desktop refinement ${width}px keeps header and lead panels compact in both languages`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width === 1920 ? 1080 : 900 });
+    const { errors, requests } = await setup(page, 'siswa', { visual: true });
+    await page.evaluate(() => document.fonts.ready);
+    for (const language of ['id', 'en']) {
+      await page.locator(`.cp-header [data-language=${language}]`).click();
+      const header = await page.locator('.cp-header').boundingBox();
+      expect(header.height).toBeGreaterThanOrEqual(64);
+      expect(header.height).toBeLessThanOrEqual(72);
+      for (const panel of ['.cp-spotlight', '.cp-weekly']) {
+        const rect = await page.locator(panel).boundingBox();
+        expect(rect.height).toBeGreaterThanOrEqual(240);
+        expect(rect.height).toBeLessThanOrEqual(280);
+      }
+      const lastTask = await page.locator('.cp-agenda-task').last().boundingBox();
+      expect(lastTask.y + lastTask.height).toBeLessThanOrEqual(page.viewportSize().height);
+      expect((await page.locator('.cp-dashboard').boundingBox()).width).toBeLessThanOrEqual(1440);
+      await expect(page.locator('.cp-study-art')).toHaveAttribute('aria-hidden', 'true');
+      await expect(page.locator('.cp-study-art')).toHaveAttribute('focusable', 'false');
+      await expect(
+        page.locator('.cp-study-art image, .cp-study-art a, .cp-study-art animate'),
+      ).toHaveCount(0);
+      await expect(page.locator('.cp-spotlight')).toContainText('75');
+      await expect(page.locator('.cp-spotlight')).toContainText(
+        'Belajar konsisten, tanpa terburu-buru.',
+      );
+    }
+    expect(requests.filter((request) => request.method !== 'GET')).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+for (const [width, height] of [
+  [360, 800],
+  [390, 844],
+]) {
+  test(`mobile refinement ${width}x${height} shows two complete agenda items above fixed navigation`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    const { errors } = await setup(page, 'siswa', { visual: true });
+    await page.evaluate(() => document.fonts.ready);
+    for (const language of ['id', 'en']) {
+      await page.locator(`.cp-header [data-language=${language}]`).click();
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      expect((await page.locator('.cp-header').boundingBox()).height).toBeLessThanOrEqual(72);
+      const second = await page.locator('.cp-agenda-task').nth(1).boundingBox();
+      const bottom = await page.locator('.cp-bottom-nav').boundingBox();
+      expect(second.y + second.height).toBeLessThanOrEqual(bottom.y);
+      await expect(page.locator('.cp-header .cp-languages')).toBeVisible();
+      await expect(page.locator('.cp-header .ds-button--icon')).toBeVisible();
+      await expect(page.locator('.cp-header-profile')).toBeVisible();
+      const controls = await page
+        .locator('.cp-header button, .cp-spotlight button, .cp-agenda .ds-choice')
+        .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON()));
+      for (const rect of controls) {
+        expect(rect.width).toBeGreaterThanOrEqual(44);
+        expect(rect.height).toBeGreaterThanOrEqual(44);
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+}
+test('menu scrolls independently, keeps account actions visible, locks background and returns focus', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const { errors } = await setup(page, 'siswa', { visual: true });
+  await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+  const position = await page.evaluate(() => scrollY);
+  await page.locator('[data-shell-menu]').click();
+  const dialog = page.getByRole('dialog', { name: 'Semua menu' });
+  const list = dialog.locator('.ds-dialog-body');
+  const footer = dialog.locator('.ds-dialog-actions');
+  const initialFooter = await footer.boundingBox();
+  await expect(footer.getByRole('button', { name: 'Profil & pengaturan' })).toBeInViewport();
+  await expect(footer.getByRole('button', { name: 'Keluar', exact: true })).toBeInViewport();
+  await list.hover();
+  await page.mouse.wheel(0, 2000);
+  await expect.poll(() => list.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => scrollY)).toBe(position);
+  expect((await footer.boundingBox()).y).toBe(initialFooter.y);
+  await expect(dialog.locator('[data-route=privasi]')).toBeInViewport();
+  await page.mouse.move(1, 1);
+  await page.mouse.wheel(0, 1000);
+  expect(await page.evaluate(() => scrollY)).toBe(position);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-shell-menu]')).toBeFocused();
+  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
+  await page.mouse.move(180, 400);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(position);
+  expect(errors).toEqual([]);
+});
+test('empty progress has a working planner CTA in ID/EN while a real zero-completion period still shows 0%', async ({
+  page,
+}) => {
+  const { errors, requests } = await setup(page, 'siswa', { empty: true });
+  for (const language of ['id', 'en']) {
+    await page.locator(`.cp-header [data-language=${language}]`).click();
+    await expect(page.locator('.cp-weekly')).not.toContainText('0%');
+    await expect(page.locator('.cp-weekly')).not.toContainText(/0 (dari|of|\/) 0/);
+    await expect(page.locator('.cp-weekly progress')).toHaveCount(0);
+    await page
+      .locator('.cp-weekly')
+      .getByRole('button', {
+        name: language === 'id' ? 'Buat rencana belajar' : 'Make a study plan',
+      })
+      .click();
+    await expect(page.locator('#nt')).toBeVisible();
+    await nav(page, 'beranda');
+  }
+  expect(requests.filter((request) => request.method !== 'GET')).toEqual([]);
+  await page.locator('.cp-header [data-language=id]').click();
+  await setup(page); // A separate fixture snapshot: one genuine task, no completions.
+  await expect(page.locator('.cp-weekly progress')).toHaveAttribute('value', '0');
+  await expect(page.locator('.cp-weekly-stat')).toHaveText('0%');
+  expect(errors).toEqual([]);
+});
+test('long content and enlarged text expand panels without clipping or losing actions', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { errors } = await setup(page, 'siswa', {
+    visual: true,
+    override: (response, request) => {
+      if (new URL(request.url()).pathname !== '/api/state') return;
+      response.body.user.name = 'Siswa dengan nama lengkap yang cukup panjang untuk diuji';
+      response.body.db.students[response.body.user.email].goal =
+        'Menyelesaikan satu langkah kecil setiap hari dengan tetap menjaga waktu istirahat dan mencatat hal yang ingin ditanyakan kepada guru.';
+    },
+  });
+  await page.addStyleTag({
+    content:
+      '.cp-dashboard :is(h1,h2,h3,p,span,label,time,button) { font-size: 24px !important; line-height: 1.6 !important; }',
+  });
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator('.cp-header [data-language=en]').click();
+    const hero = await page.locator('.cp-spotlight').boundingBox();
+    expect(hero.height).toBeGreaterThan(280);
+    const clipped = await page
+      .locator('.cp-spotlight, .cp-weekly')
+      .evaluateAll((nodes) => nodes.filter((n) => n.scrollHeight > n.clientHeight + 1).length);
+    expect(clipped).toBe(0);
+    await expect(page.locator('.cp-spotlight .ds-button')).toBeVisible();
+    await expect(page.locator('.cp-weekly .ds-button')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
   expect(errors).toEqual([]);
 });
