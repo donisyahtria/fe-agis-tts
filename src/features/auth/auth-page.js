@@ -20,11 +20,15 @@ let registrationSchool = '';
 function registrationContext() {
   if (!appState.capabilities.multiSchool) return null;
   const r = resource('/public/schools');
-  const schools = r.data?.items || [];
+  // Jangan otomatis memilih sekolah yang tidak punya kelas dengan pendaftaran terbuka.
+  const schools = (r.data?.items || []).filter((school) =>
+    school.classes?.some((classroom) => classroom.open),
+  );
   if (!schools.some((s) => s.id === registrationSchool)) registrationSchool = schools[0]?.id || '';
   return { r, schools, school: schools.find((s) => s.id === registrationSchool) };
 }
 function schoolField(context) {
+  const noOpenClasses = context.r.status === 'ready' && context.schools.length === 0;
   return `${resourceStatus(context.r)}<label>${appState.language === 'id' ? 'Sekolah' : 'School'}</label><select id="schoolId" ${context.r.status !== 'ready' ? 'disabled' : ''} ${bindAction(
     'change',
     function () {
@@ -41,7 +45,7 @@ function schoolField(context) {
       const schoolName = document.getElementById('sk');
       if (schoolName) schoolName.value = school?.name || '';
     },
-  )}>${context.schools.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === registrationSchool ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select>`;
+  )}>${context.schools.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === registrationSchool ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select>${noOpenClasses ? `<p class="note">${appState.language === 'id' ? 'Belum ada kelas yang dibuka untuk pendaftaran siswa.' : 'No classes are currently open for student registration.'}</p>` : ''}`;
 }
 /**
  * Ganti tab masuk/daftar siswa, lalu render ulang form. Guru hanya memiliki formulir masuk.
