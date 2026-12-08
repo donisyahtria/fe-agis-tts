@@ -1,0 +1,462 @@
+{
+  "capturedAt": "2026-12-07T19:54:14.474Z",
+  "tool": "Edge / Playwright",
+  "note": "Frontend fixture screenshots; not backend integration, academic evaluation or production user data. Desktop/mobile full-page images retain the footer; modal/menu images use viewport capture.",
+  "screenshots": [
+    {
+      "file": "g-dasbor-desktop.png",
+      "role": "guru",
+      "view": "g-dasbor",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-kelas-desktop.png",
+      "role": "guru",
+      "view": "g-kelas",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-masuk-desktop.png",
+      "role": "guru",
+      "view": "g-masuk",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-jadwal-desktop.png",
+      "role": "guru",
+      "view": "g-jadwal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-pengingat-desktop.png",
+      "role": "guru",
+      "view": "g-pengingat",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-refl-desktop.png",
+      "role": "guru",
+      "view": "g-refl",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-tl-desktop.png",
+      "role": "guru",
+      "view": "g-tl",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-konten-desktop.png",
+      "role": "guru",
+      "view": "g-konten",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-pertanyaan-desktop.png",
+      "role": "guru",
+      "view": "g-pertanyaan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-kebutuhan-desktop.png",
+      "role": "guru",
+      "view": "g-kebutuhan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-rekap-desktop.png",
+      "role": "guru",
+      "view": "g-rekap",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "panduan-desktop.png",
+      "role": "guru",
+      "view": "panduan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-akun-desktop.png",
+      "role": "guru",
+      "view": "g-akun",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-ringkasan-desktop.png",
+      "role": "admin",
+      "view": "a-ringkasan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-siswa-desktop.png",
+      "role": "admin",
+      "view": "a-siswa",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-sekolah-desktop.png",
+      "role": "admin",
+      "view": "a-sekolah",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-pengguna-desktop.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-materi-desktop.png",
+      "role": "admin",
+      "view": "a-materi",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-laporan-desktop.png",
+      "role": "admin",
+      "view": "a-laporan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-audit-desktop.png",
+      "role": "admin",
+      "view": "a-audit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-panduan-desktop.png",
+      "role": "admin",
+      "view": "a-panduan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-dasbor-mobile.png",
+      "role": "guru",
+      "view": "g-dasbor",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-masuk-mobile.png",
+      "role": "guru",
+      "view": "g-masuk",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-jadwal-mobile.png",
+      "role": "guru",
+      "view": "g-jadwal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-konten-mobile.png",
+      "role": "guru",
+      "view": "g-konten",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-refl-mobile.png",
+      "role": "guru",
+      "view": "g-refl",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-ringkasan-mobile.png",
+      "role": "admin",
+      "view": "a-ringkasan",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-pengguna-mobile.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-materi-mobile.png",
+      "role": "admin",
+      "view": "a-materi",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-laporan-mobile.png",
+      "role": "admin",
+      "view": "a-laporan",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-masuk-mobile-detail.png",
+      "role": "guru",
+      "view": "g-masuk",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-kelas-tablet.png",
+      "role": "guru",
+      "view": "g-kelas",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-audit-tablet.png",
+      "role": "admin",
+      "view": "a-audit",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-pengingat-mobile-360.png",
+      "role": "guru",
+      "view": "g-pengingat",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-pengguna-mobile-360.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-dasbor-mobile-menu.png",
+      "role": "guru",
+      "view": "g-dasbor",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "a-ringkasan-mobile-menu.png",
+      "role": "admin",
+      "view": "a-ringkasan",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "a-pengguna-editor.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "g-jadwal-mobile-editor.png",
+      "role": "guru",
+      "view": "g-jadwal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "g-masuk-empty.png",
+      "role": "guru",
+      "view": "g-masuk",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-siswa-empty.png",
+      "role": "admin",
+      "view": "a-siswa",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    }
+  ]
+}

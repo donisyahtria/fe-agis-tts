@@ -9,7 +9,13 @@ import { label as L } from '../../components/resource-ui.js';
 import { renderApp } from '../../app/navigation.js';
 import { appState } from '../../app/state.js';
 import { toast } from '../../components/feedback.js';
-import { appShell, pageHeader } from '../../components/navigation.js';
+import {
+  appShell,
+  pageHeader,
+  staffDraft,
+  discardStaffDraft,
+  staffEmpty,
+} from '../../components/staff-workspace.js';
 import { translate } from '../../i18n/index.js';
 import { escapeHtml, query } from '../../lib/dom.js';
 import { bindAction } from '../../lib/events.js';
@@ -31,38 +37,60 @@ function renderTipsPage() {
       })}>+ ${appState.language === 'id' ? 'Tips baru' : 'New tip'}</button>`,
     ) +
       `<div class="grid g2">
-      <div class="card"><h3>${appState.language === 'id' ? 'Daftar tips' : 'Tips list'}</h3><div style="margin-top:12px">${appState.db.content
-        .map(
-          (c) =>
-            `<div class="item" ${bindAction('click', function (event) {
-              appState.editingTip = c.id;
-              renderApp();
-            })} style="cursor:pointer"><span class="tt">${escapeHtml(c.t)}</span><span class="chip ${c.pub ? 't' : ''}">${c.pub ? 'Terbit' : 'Draf'}</span></div>`,
+      <div class="card"><h3>${appState.language === 'id' ? 'Daftar tips' : 'Tips list'}</h3><div style="margin-top:12px">${
+        appState.db.content
+          .map(
+            (c) =>
+              `<button type="button" class="mw-tip-select" aria-pressed="${appState.editingTip === c.id}" ${bindAction(
+                'click',
+                function (event) {
+                  appState.editingTip = c.id;
+                  renderApp();
+                },
+              )}><span class="chip ${c.pub ? 't' : ''}">${c.pub ? L('Terbit', 'Published') : L('Draf', 'Draft')}</span><strong>${escapeHtml(c.t)}</strong><p class="muted">${escapeHtml(c.b)}</p></button>`,
+          )
+          .join('') ||
+        staffEmpty(
+          L('Belum ada tips', 'No tips yet'),
+          L(
+            'Buat tips singkat untuk mendukung kebiasaan belajar siswa.',
+            'Create a short tip to support student study habits.',
+          ),
         )
-        .join('')}</div></div>
+      }</div></div>
       <div class="card"><h3>${appState.language === 'id' ? 'Editor tips' : 'Tip editor'}</h3>${
         appState.editingTip !== null
-          ? `<label>${appState.language === 'id' ? 'Judul' : 'Title'}</label><input type="text" id="ct" value="${escapeHtml(e ? e.t : '')}"><label>${appState.language === 'id' ? 'Isi tips' : 'Tip content'}</label><textarea id="cb">${escapeHtml(e ? e.b : '')}</textarea><div class="row" style="margin-top:12px"><button class="btn g" ${bindAction(
-              'click',
-              function (event) {
-                saveTip(false);
-              },
-            )}>${appState.language === 'id' ? 'Simpan draf' : 'Save draft'}</button><button class="btn" ${bindAction(
-              'click',
-              function (event) {
-                saveTip(true);
-              },
-            )}>${appState.language === 'id' ? 'Terbitkan' : 'Publish'}</button>${
-              e
-                ? `<button class="btn d" ${bindAction('click', function (event) {
-                    appState.db.content = appState.db.content.filter((c) => c.id !== e.id);
-                    appState.editingTip = null;
-                    saveChanges();
-                    renderApp();
-                  })}>Hapus</button>`
-                : ''
-            }</div>`
-          : '<p class="muted" style="margin-top:8px">Pilih tips atau buat baru.</p>'
+          ? staffDraft(
+              `<label for="ct">${appState.language === 'id' ? 'Judul' : 'Title'}</label><input type="text" id="ct" value="${escapeHtml(e ? e.t : '')}"><label for="cb">${appState.language === 'id' ? 'Isi tips' : 'Tip content'}</label><textarea id="cb">${escapeHtml(e ? e.b : '')}</textarea><div class="form-actions"><button class="btn g" ${bindAction(
+                'click',
+                function (event) {
+                  saveTip(false);
+                },
+              )}>${appState.language === 'id' ? 'Simpan draf' : 'Save draft'}</button><button class="btn" ${bindAction(
+                'click',
+                function (event) {
+                  saveTip(true);
+                },
+              )}>${appState.language === 'id' ? 'Terbitkan' : 'Publish'}</button>${
+                e
+                  ? `<button class="btn d" ${bindAction('click', function (event) {
+                      appState.db.content = appState.db.content.filter((c) => c.id !== e.id);
+                      discardStaffDraft('tip:' + e.id);
+                      appState.editingTip = null;
+                      saveChanges();
+                      renderApp();
+                    })}>${L('Hapus', 'Delete')}</button>`
+                  : ''
+              }</div>`,
+              'tip:' + appState.editingTip,
+            )
+          : staffEmpty(
+              L('Pilih tips atau buat baru', 'Choose a tip or create one'),
+              L(
+                'Tips terbit dapat dibaca siswa. Draf belum ditampilkan kepada siswa.',
+                'Published tips are visible to students. Drafts are not shown to students.',
+              ),
+            )
       }</div>
     </div>`,
   );
@@ -88,7 +116,8 @@ function saveTip(p) {
     });
   appState.editingTip = null;
   saveChanges();
+  discardStaffDraft('tip:' + (e?.id || 0));
   renderApp();
-  toast(p ? 'Diterbitkan 🚀' : 'Draf tersimpan');
+  toast(p ? L('Diterbitkan.', 'Published.') : L('Draf tersimpan.', 'Draft saved.'));
 }
 export { renderTipsPage };

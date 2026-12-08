@@ -6,14 +6,20 @@ import { renderApp } from '../app/navigation.js';
 import { toast } from './feedback.js';
 import { appState } from '../app/state.js';
 import { studentDialog } from './student-workspace.js';
+import { staffDialog } from './staff-workspace.js';
 import { mountStudentValidation, showStudentValidation } from './student-validation.js';
 
 /** save menerima FormData terstruktur. Validasi HTML dijalankan sebelum event submit. */
 export function openEditor(title, fields, save) {
   const student = appState.user?.role === 'siswa';
-  const show = student ? (body) => studentDialog(title, body) : openModal;
+  const staff = ['guru', 'admin'].includes(appState.user?.role);
+  const show = student
+    ? (body) => studentDialog(title, body)
+    : staff
+      ? (body) => staffDialog(title, body)
+      : openModal;
   show(
-    `<div class="form-dialog">${student ? '' : `<h2>${safe(title)}</h2>`}<form id="resource-form" ${bindAction(
+    `<div class="form-dialog">${student || staff ? '' : `<h2>${safe(title)}</h2>`}<form id="resource-form" ${bindAction(
       'submit',
       async function (event) {
         event.preventDefault();

@@ -7,7 +7,7 @@ import {
 /** Jadwal bersama siswa–guru; resource terpisah dari catatan pengingat manual lama. */
 import { appState } from '../../app/state.js';
 import { renderApp } from '../../app/navigation.js';
-import { appShell, pageHeader } from '../../components/navigation.js';
+import { appShell, pageHeader, staffRefresh } from '../../components/staff-workspace.js';
 import { openEditor } from '../../components/editor.js';
 import {
   label as L,
@@ -101,7 +101,7 @@ export function renderAppointmentsPage() {
     teacher = appState.user.role === 'guru';
   if (!teacher) return renderStudentAppointments(r, data);
   const rows = (data.items || []).map((item) => [
-    `${safe(item.date)}<br>${safe(item.time)}`,
+    `<time datetime="${safe(item.date)}T${safe(item.time)}">${safe(naturalDate(item.date))}<br><strong>${safe(item.time)}</strong></time>`,
     `${safe(teacher ? item.studentName : item.teacherName)}<p class="muted">${safe(item.topic)}</p>`,
     `<span class="chip ${item.status === 'confirmed' ? 't' : item.status === 'cancelled' ? 'o' : ''}">${safe(names()[item.status] || item.status)}</span>`,
     item.meetingUrl && /^https?:\/\//i.test(item.meetingUrl)
@@ -116,10 +116,10 @@ export function renderAppointmentsPage() {
         'Ajukan waktu, tunggu persetujuan, dan pantau perubahan jadwal.',
         'Request a time, wait for confirmation, and track changes.',
       ),
-      `<div class="page-tools">${button(L('Perbarui data', 'Refresh data'), () => {
+      `<div class="page-tools">${staffRefresh(() => {
         invalidateResources();
         renderApp();
-      })}${button(L('Ajukan jadwal', 'Request appointment'), () => editor(data), 't', r.status !== 'ready' ? 'disabled' : '')}</div>`,
+      })}${button(L('Ajukan jadwal', 'Request appointment'), () => editor(data), '', r.status !== 'ready' ? 'disabled' : '')}</div>`,
     ) +
       resourceStatus(r) +
       notice(
@@ -128,7 +128,9 @@ export function renderAppointmentsPage() {
           'Times follow the school timezone provided by the service. Rescheduled appointments require confirmation again.',
         ),
       ) +
-      `<section class="card"><p class="muted">${safe(data.timezone || 'Asia/Jakarta')}</p>${table([L('Tanggal / jam', 'Date / time'), teacher ? L('Siswa / topik', 'Student / topic') : L('Guru / topik', 'Counselor / topic'), L('Status', 'Status'), L('Pertemuan', 'Meeting'), L('Aksi', 'Actions')], rows)}</section>`,
+      (r.status === 'ready'
+        ? `<section class="card"><h2>${L('Agenda konseling', 'Counseling agenda')}</h2><p class="muted">${L('Zona waktu', 'Timezone')}: ${safe(data.timezone || L('Belum tersedia', 'Not available'))}</p>${table([L('Tanggal / jam', 'Date / time'), teacher ? L('Siswa / topik', 'Student / topic') : L('Guru / topik', 'Counselor / topic'), L('Status', 'Status'), L('Pertemuan', 'Meeting'), L('Aksi', 'Actions')], rows, L('Belum ada jadwal bersama. Ajukan waktu untuk pendampingan siswa.', 'No shared appointments yet. Request a time to support a student.'))}</section>`
+        : ''),
   );
 }
 

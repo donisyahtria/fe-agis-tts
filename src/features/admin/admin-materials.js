@@ -5,7 +5,7 @@
  */
 import { appState } from '../../app/state.js';
 import { renderApp } from '../../app/navigation.js';
-import { appShell, pageHeader } from '../../components/navigation.js';
+import { appShell, pageHeader, staffRefresh } from '../../components/staff-workspace.js';
 import { openEditor } from '../../components/editor.js';
 import { toast } from '../../components/feedback.js';
 import {
@@ -25,9 +25,16 @@ import {
 } from '../../services/resources.js';
 import { bindAction } from '../../lib/events.js';
 import { studyGuides } from '../guides/guide-content.js';
+import { subscribeAccessChanges } from '../../services/access-state.js';
 
 let selectedSchool = '';
 let selectedTopic = '0';
+subscribeAccessChanges((change) => {
+  if (['identity', 'session'].includes(change.type)) {
+    selectedSchool = '';
+    selectedTopic = '0';
+  }
+});
 const types = () => [
   ['file', L('Dokumen / PDF (tautan)', 'Document / PDF (link)')],
   ['video', L('Video / YouTube (tautan)', 'Video / YouTube (link)')],
@@ -117,7 +124,7 @@ export function renderAdminMaterials() {
         'Kelola lampiran pada sembilan topik untuk tiap sekolah. Guru dan siswa hanya membaca materi.',
         'Manage attachments for nine topics in each school. Counselors and students have read-only access.',
       ),
-      button(L('Perbarui data', 'Refresh data'), () => {
+      staffRefresh(() => {
         invalidateResources();
         renderApp();
       }),
@@ -150,7 +157,7 @@ export function renderAdminMaterials() {
             )
           : '') +
       (data && r.status === 'ready'
-        ? `<section class="card section-gap"><div class="row" style="justify-content:space-between"><h2>${safe(appState.language === 'id' ? studyGuides[Number(selectedTopic)].id : studyGuides[Number(selectedTopic)].en)}</h2>${button(L('Tambah lampiran', 'Add attachment'), () => editAttachment(data, selectedTopic), 't')}</div><p class="muted section-gap">${L('Tambahkan tautan PDF/dokumen, video, atau catatan pendamping.', 'Add document/PDF links, videos, or supporting notes.')}</p>${table(
+        ? `<section class="card section-gap"><div class="row" style="justify-content:space-between"><h2>${safe(appState.language === 'id' ? studyGuides[Number(selectedTopic)].id : studyGuides[Number(selectedTopic)].en)}</h2>${button(L('Tambah lampiran', 'Add attachment'), () => editAttachment(data, selectedTopic), '')}</div><p class="muted section-gap">${L('Tambahkan tautan PDF/dokumen, video, atau catatan pendamping.', 'Add document/PDF links, videos, or supporting notes.')}</p>${table(
             [
               L('Judul', 'Title'),
               L('Jenis', 'Type'),

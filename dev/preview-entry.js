@@ -4,16 +4,20 @@ const { createPreviewApi } = await import('./preview-api.js');
 const role = new URL(location.href).searchParams.get('role') || 'admin';
 const scenario = new URL(location.href).searchParams.get('scenario');
 const handle =
-  role === 'siswa' && ['workspace', 'workspace-empty', 'workspace-legacy'].includes(scenario)
-    ? (await import('./student-workspace-fixture.js')).createStudentWorkspacePreview({
+  ['guru', 'admin'].includes(role) && ['workspace', 'workspace-empty'].includes(scenario)
+    ? (await import('./staff-workspace-fixture.js')).createStaffWorkspacePreview(role, {
         empty: scenario === 'workspace-empty',
-        legacy: scenario === 'workspace-legacy',
       })
-    : role === 'siswa' && ['calm', 'empty'].includes(scenario)
-      ? (await import('./redesign-fixture.js')).createDashboardPreview({
-          empty: scenario === 'empty',
+    : role === 'siswa' && ['workspace', 'workspace-empty', 'workspace-legacy'].includes(scenario)
+      ? (await import('./student-workspace-fixture.js')).createStudentWorkspacePreview({
+          empty: scenario === 'workspace-empty',
+          legacy: scenario === 'workspace-legacy',
         })
-      : createPreviewApi(['admin', 'guru', 'siswa'].includes(role) ? role : null);
+      : role === 'siswa' && ['calm', 'empty'].includes(scenario)
+        ? (await import('./redesign-fixture.js')).createDashboardPreview({
+            empty: scenario === 'empty',
+          })
+        : createPreviewApi(['admin', 'guru', 'siswa'].includes(role) ? role : null);
 // Seluruh request API ditangani lokal di memori. Tidak ada fallback ke backend asli.
 window.fetch = async (url, options = {}) => {
   if (!new URL(String(url), location.href).pathname.startsWith('/api/'))
@@ -64,7 +68,34 @@ const studentViews = [
 ];
 if (
   publicViews.includes(parameters.get('view')) ||
-  (role === 'siswa' && studentViews.includes(parameters.get('view')))
+  (role === 'siswa' && studentViews.includes(parameters.get('view'))) ||
+  (role === 'guru' &&
+    [
+      'g-dasbor',
+      'g-kelas',
+      'g-masuk',
+      'g-jadwal',
+      'g-pengingat',
+      'g-refl',
+      'g-tl',
+      'g-konten',
+      'g-pertanyaan',
+      'g-kebutuhan',
+      'g-rekap',
+      'panduan',
+      'g-akun',
+    ].includes(parameters.get('view'))) ||
+  (role === 'admin' &&
+    [
+      'a-ringkasan',
+      'a-siswa',
+      'a-sekolah',
+      'a-pengguna',
+      'a-materi',
+      'a-laporan',
+      'a-audit',
+      'a-panduan',
+    ].includes(parameters.get('view')))
 ) {
   await firstRender;
   const { authTabs } = await import('../src/app/state.js');

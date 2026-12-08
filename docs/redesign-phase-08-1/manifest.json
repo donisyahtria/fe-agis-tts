@@ -1,0 +1,121 @@
+{
+  "phase": "08.1",
+  "capturedAt": "2026-12-08T02:43:33.321Z",
+  "screenshots": [
+    {
+      "file": "a-pengguna-mobile-360.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-pengguna-filter-open.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "a-pengguna-editor-siswa.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "a-pengguna-editor-guru.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "a-pengguna-editor-admin.png",
+      "role": "admin",
+      "view": "a-pengguna",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "a-ringkasan-mobile.png",
+      "role": "admin",
+      "view": "a-ringkasan",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-kelas-tablet.png",
+      "role": "guru",
+      "view": "g-kelas",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-dasbor-mobile.png",
+      "role": "guru",
+      "view": "g-dasbor",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture"
+    },
+    {
+      "file": "g-masuk-mobile-detail.png",
+      "role": "guru",
+      "view": "g-masuk",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    },
+    {
+      "file": "footer-mobile.png",
+      "role": "guru",
+      "view": "footer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API fixture",
+      "fullPage": false
+    }
+  ]
+}

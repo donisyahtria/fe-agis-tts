@@ -253,7 +253,10 @@ test('daily goals keep selected dates, revision conflicts and separate API model
     name: 'Contoh: mulai membaca selama 10 menit',
     exact: true,
   });
-  await goal.check();
+  // This attempt is deliberately rejected. check() itself requires a checked final state
+  // and races with the immediate 409 rollback; click still exercises the native change.
+  await expect(goal).not.toBeChecked();
+  await goal.click();
   await expect(page.locator('.toast')).toContainText('Target telah berubah.');
   await expect(goal).not.toBeChecked();
   expect(writes(requests).at(-1).body).toMatchObject({ revision: 0, done: true });

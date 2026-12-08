@@ -12,6 +12,7 @@ import './styles/application-shell.css';
 import './styles/student-dashboard.css';
 import './styles/public.css';
 import './styles/student-workspace.css';
+import './styles/staff-workspace.css';
 import { bootstrap } from './app/bootstrap.js';
 import { initializeNavigation } from './app/navigation.js';
 import { renderCurrentPage } from './app/router.js';

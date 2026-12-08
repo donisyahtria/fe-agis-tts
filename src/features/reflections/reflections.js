@@ -21,7 +21,7 @@ import { label as L } from '../../components/resource-ui.js';
 import { renderApp } from '../../app/navigation.js';
 import { appState, getCurrentStudent } from '../../app/state.js';
 import { toast } from '../../components/feedback.js';
-import { appShell, pageHeader } from '../../components/navigation.js';
+import { appShell, pageHeader, staffEmpty } from '../../components/staff-workspace.js';
 import { addFollow } from '../follow-up/follow-up.js';
 import { translate } from '../../i18n/index.js';
 import { escapeHtml, query } from '../../lib/dom.js';
@@ -87,14 +87,21 @@ function renderSharedReflections() {
       (appState.db.shared
         .map(
           (s, i) =>
-            `<div class="card" style="margin-bottom:12px"><span class="chip t">${escapeHtml(s.from)}</span><p style="margin-top:8px;white-space:pre-wrap">${escapeHtml(s.text)}</p><button class="btn g sm" style="margin-top:10px" ${bindAction(
+            `<article class="card mw-shared"><header class="mw-section-head"><h2>${escapeHtml(s.from)}</h2><span class="chip t">${L('Dibagikan kepada guru', 'Shared with counselor')}</span></header><p class="mw-shared-text">${escapeHtml(s.text)}</p><p class="ds-help">${L('Periode tidak disertakan pada entri ini. Izin berbagi kepada guru terpisah dari izin rekap kelas.', 'This entry does not include a period. Sharing with a counselor is separate from class aggregation consent.')}</p><button class="btn g sm" style="margin-top:10px" ${bindAction(
               'click',
               function (event) {
                 addFollow(i);
               },
-            )}>+ ${appState.language === 'id' ? 'Tindak lanjut' : 'Follow up'}</button></div>`,
+            )}>${appState.language === 'id' ? 'Tindak lanjut' : 'Follow up'}</button></article>`,
         )
-        .join('') || '<p class="muted">Belum ada refleksi yang dibagikan.</p>'),
+        .join('') ||
+        staffEmpty(
+          L('Belum ada refleksi yang dibagikan', 'No shared reflections yet'),
+          L(
+            'Hanya entri yang diizinkan siswa dan tersedia melalui layanan yang tampil di sini.',
+            'Only entries permitted by students and provided by the service appear here.',
+          ),
+        )),
   );
 }
 export { renderReflectionPage, renderSharedReflections };

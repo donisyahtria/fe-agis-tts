@@ -14,7 +14,14 @@ import { badge } from '../../components/ui/components.js';
 /** Guru mengelola pertanyaan berversi; siswa menjawab versi yang diterima dari layanan questionnaire. */
 import { appState } from '../../app/state.js';
 import { renderApp } from '../../app/navigation.js';
-import { appShell, pageHeader } from '../../components/navigation.js';
+import {
+  appShell,
+  pageHeader,
+  staffDraft,
+  staffFilters,
+  staffRefresh,
+} from '../../components/staff-workspace.js';
+import { subscribeAccessChanges } from '../../services/access-state.js';
 import { openEditor } from '../../components/editor.js';
 import {
   label as L,
@@ -38,6 +45,14 @@ const kindOptions = () => [
   ['reflection', L('Refleksi', 'Reflection')],
 ];
 let selectedKind = 'habit';
+subscribeAccessChanges((change) => {
+  if (['identity', 'session'].includes(change.type)) {
+    selectedKind = 'habit';
+    needsClass = '';
+    needsFrom = '';
+    needsTo = '';
+  }
+});
 const questionText = (q) => (appState.language === 'en' ? q.textEn || q.textId : q.textId);
 
 /** Perubahan pertanyaan dikirim ke server sebagai versi baru; jawaban lama tidak ditafsir ulang oleh browser. */
@@ -80,7 +95,7 @@ export function renderQuestionsPage() {
       button(
         L('Tambah pertanyaan', 'Add question'),
         () => editQuestion(),
-        't',
+        '',
         r.status !== 'ready' ? 'disabled' : '',
       ),
     ) +
@@ -89,34 +104,37 @@ export function renderQuestionsPage() {
         renderApp();
       })}>${select('kind', L('Kelompok pertanyaan', 'Question group'), kindOptions(), selectedKind)}</form>` +
       resourceStatus(r) +
-      `<div class="card">${table(
-        [
-          L('Urutan', 'Order'),
-          L('Pertanyaan', 'Question'),
-          L('Versi', 'Version'),
-          L('Status', 'Status'),
-          L('Aksi', 'Actions'),
-        ],
-        (r.data?.items || []).map((q) => [
-          safe(q.order),
-          `${safe(questionText(q))}<p class="muted">${safe(appState.language === 'en' ? q.textId : q.textEn)}</p>`,
-          safe(q.version),
-          safe(q.active ? L('Aktif', 'Active') : L('Nonaktif', 'Inactive')),
-          `<div class="page-tools">${button(L('Edit', 'Edit'), () => editQuestion(q))}${button(
-            q.active ? L('Nonaktifkan', 'Deactivate') : L('Aktifkan', 'Activate'),
-            async () => {
-              try {
-                await writeResource('/teacher/questions/' + encodeURIComponent(q.id), 'PATCH', {
-                  active: !q.active,
-                });
-                renderApp();
-              } catch (e) {
-                toast(e.message);
-              }
-            },
-          )}</div>`,
-        ]),
-      )}</div>`,
+      (r.status === 'ready'
+        ? `<div class="card">${table(
+            [
+              L('Urutan', 'Order'),
+              L('Pertanyaan', 'Question'),
+              L('Versi', 'Version'),
+              L('Status', 'Status'),
+              L('Aksi', 'Actions'),
+            ],
+            (r.data?.items || []).map((q) => [
+              safe(q.order),
+              `${safe(questionText(q))}<p class="muted">${safe(appState.language === 'en' ? q.textId : q.textEn)}</p>`,
+              safe(q.version),
+              safe(q.active ? L('Aktif', 'Active') : L('Nonaktif', 'Inactive')),
+              `<div class="page-tools">${button(L('Edit', 'Edit'), () => editQuestion(q))}${button(
+                q.active ? L('Nonaktifkan', 'Deactivate') : L('Aktifkan', 'Activate'),
+                async () => {
+                  try {
+                    await writeResource('/teacher/questions/' + encodeURIComponent(q.id), 'PATCH', {
+                      active: !q.active,
+                    });
+                    renderApp();
+                  } catch (e) {
+                    toast(e.message);
+                  }
+                },
+                q.active ? 'd' : 'g',
+              )}</div>`,
+            ]),
+          )}<p class="ds-help">${L('Pengelolaan berlaku untuk pertanyaan sekolah ini. Versi jawaban terdahulu tetap mengikuti instrumen saat dijawab; tidak ada tindakan hapus pertanyaan.', 'Management applies to this school’s questions. Earlier answers retain the instrument version used at submission; questions cannot be deleted here.')}</p></div>`
+        : ''),
   );
 }
 
@@ -223,14 +241,26 @@ export function needsSummary() {
     new URLSearchParams({ classroom: needsClass, from: needsFrom, to: needsTo });
   const r = resource(path),
     data = r.data || {};
-  return `<form class="filters" ${bindAction('submit', function (event) {
-    event.preventDefault();
-    const f = new FormData(this);
-    needsClass = f.get('classroom');
-    needsFrom = f.get('from');
-    needsTo = f.get('to');
-    renderApp();
-  })}>${select('classroom', L('Kelas', 'Class'), [['', L('Semua kelas', 'All classes')], ...appState.db.classes.map((c) => [c.n, c.n])], needsClass)}${input('from', L('Dari', 'From'), needsFrom, 'date')}${input('to', L('Sampai', 'To'), needsTo, 'date')}<button class="btn sm" type="submit">${L('Tampilkan', 'Show')}</button></form>${resourceStatus(r)}${r.status === 'ready' ? (data.suppressed ? notice(L('Respons belum cukup untuk menampilkan rekap tanpa berisiko mengenali siswa.', 'There are not enough responses to display a summary without risking student identification.')) : `<p class="muted">${safe(data.respondents ?? 0)} ${L('respons dengan izin agregasi', 'responses with aggregation consent')} · ${safe(data.periodLabel || '')}</p>${(data.themes || []).map((theme) => `<div class="hb"><div class="l"><span>${safe(appState.language === 'en' ? theme.labelEn : theme.labelId)}</span><span>${safe(theme.percent)}%</span></div><div class="bar2"><i style="width:${Math.min(100, Math.max(0, Number(theme.percent) || 0))}%"></i></div></div>`).join('') || notice(L('Belum ada tema yang dapat ditampilkan.', 'No themes to display yet.'))}<p class="note">${safe((appState.language === 'en' ? data.methodDescriptionEn || data.methodDescription : data.methodDescription) || L('Metode penghitungan belum dijelaskan.', 'The calculation method has not been provided.'))}</p>`) : ''}`;
+  return `${staffFilters(
+    staffDraft(
+      `<form class="filters" ${bindAction('submit', function (event) {
+        event.preventDefault();
+        const f = new FormData(this);
+        needsClass = f.get('classroom');
+        needsFrom = f.get('from');
+        needsTo = f.get('to');
+        renderApp();
+      })}>${select('classroom', L('Kelas', 'Class'), [['', L('Semua kelas', 'All classes')], ...appState.db.classes.map((c) => [c.n, c.n])], needsClass)}${input('from', L('Dari', 'From'), needsFrom, 'date')}${input('to', L('Sampai', 'To'), needsTo, 'date')}<button class="btn sm" type="submit">${L('Tampilkan', 'Show')}</button></form>`,
+      'needs:' + appState.view + ':' + path,
+    ),
+    (needsClass || L('Semua kelas', 'All classes')) +
+      ' \u00b7 ' +
+      L('Periode', 'Period') +
+      ': ' +
+      (needsFrom || L('awal', 'start')) +
+      ' \u2013 ' +
+      (needsTo || L('kini', 'present')),
+  )}${resourceStatus(r)}${r.status === 'ready' ? (data.suppressed ? notice(L('Respons belum cukup untuk menampilkan rekap tanpa berisiko mengenali siswa.', 'There are not enough responses to display a summary without risking student identification.')) : `<p class="muted">${safe(data.respondents ?? 0)} ${L('respons dengan izin agregasi', 'responses with aggregation consent')} · ${safe(data.periodLabel || '')}</p>${(data.themes || []).map((theme) => `<div class="hb"><div class="l"><span>${safe(appState.language === 'en' ? theme.labelEn : theme.labelId)}</span><span>${safe(theme.percent)}%</span></div><div class="bar2"><i style="width:${Math.min(100, Math.max(0, Number(theme.percent) || 0))}%"></i></div></div>`).join('') || notice(L('Belum ada tema yang dapat ditampilkan.', 'No themes to display yet.'))}<p class="note">${safe((appState.language === 'en' ? data.methodDescriptionEn || data.methodDescription : data.methodDescription) || L('Metode penghitungan belum dijelaskan.', 'The calculation method has not been provided.'))}</p>`) : ''}`;
 }
 export function renderClassNeedsPage() {
   return appShell(
@@ -240,7 +270,7 @@ export function renderClassNeedsPage() {
         'Ringkasan jawaban pengguna dengan izin agregasi. Tidak menampilkan nama atau peringkat.',
         'A summary of responses with aggregation consent. No names or rankings.',
       ),
-      button(L('Perbarui data', 'Refresh data'), () => {
+      staffRefresh(() => {
         invalidateResources();
         renderApp();
       }),

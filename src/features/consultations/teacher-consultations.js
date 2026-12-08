@@ -9,7 +9,15 @@ import { label as L } from '../../components/resource-ui.js';
 import { renderApp } from '../../app/navigation.js';
 import { appState } from '../../app/state.js';
 import { toast } from '../../components/feedback.js';
-import { appShell, pageHeader } from '../../components/navigation.js';
+import {
+  appShell,
+  pageHeader,
+  staffDraft,
+  discardStaffDraft,
+  transferStaffDraft,
+  staffEmpty,
+} from '../../components/staff-workspace.js';
+import { subscribeAccessChanges } from '../../services/access-state.js';
 import { enableNotifications, playAlarmSound } from '../reminders/reminders.js';
 import { translate } from '../../i18n/index.js';
 import { dayName, displayDay } from '../../lib/dates.js';
@@ -18,6 +26,16 @@ import { bindAction } from '../../lib/events.js';
 import { localDate } from '../../lib/study.js';
 import { requestApi } from '../../services/api.js';
 import { refreshData, saveChanges } from '../../services/sync.js';
+let inboxDetail = false;
+subscribeAccessChanges(() => {
+  inboxDetail = false;
+});
+const statusLabel = (status) =>
+  ({
+    Baru: L('Baru', 'New'),
+    Diproses: L('Diproses', 'In progress'),
+    Selesai: L('Selesai', 'Completed'),
+  })[status] || status;
 /**
  * Pilih pesan aktif berdasarkan selectedMessage atau pesan pertama, lalu susun daftar, detail, dan form balasan.
  */
@@ -36,34 +54,58 @@ function renderTeacherInbox() {
         ? 'Permintaan konsultasi dari peserta didik.'
         : 'Consultation messages from students.',
     ) +
-      `<div class="grid g2">
-      <div>${appState.db.inbox
-        .map(
-          (i) =>
-            `<div class="msg ${sel && sel.id === i.id ? 'sel' : ''}" ${bindAction(
-              'click',
-              function (event) {
-                appState.selectedMessage = `${i.id}`;
-                renderApp();
-              },
-            )}><div class="row" style="justify-content:space-between"><b>${escapeHtml(i.from)}</b><span class="chip ${cc[i.status]}">${i.status}</span></div><p class="muted" style="font-size:.85rem">${escapeHtml(i.topic)}</p></div>`,
+      `<p class="notice">${L('Konsultasi bukan live chat. Balasan diberikan ketika guru BK meninjau pesan. Informasi ini hanya untuk pendampingan sesuai akses sekolah.', 'Consultations are not live chat. Replies are provided when a counselor reviews the message. Information is limited to authorized school support.')}</p><div class="mw-inbox" data-detail="${inboxDetail && Boolean(sel)}">
+      <section class="mw-message-list" aria-label="${L('Daftar konsultasi', 'Consultation list')}">${
+        appState.db.inbox
+          .map(
+            (i) =>
+              `<button type="button" class="mw-message-select" aria-pressed="${Boolean(sel && sel.id === i.id)}" ${bindAction(
+                'click',
+                function (event) {
+                  appState.selectedMessage = `${i.id}`;
+                  inboxDetail = true;
+                  renderApp();
+                  query('#message-title')?.focus({ preventScroll: true });
+                },
+              )}><span class="row"><b>${escapeHtml(i.from)}</b><span class="chip ${cc[i.status] || ''}">${escapeHtml(statusLabel(i.status))}</span></span><p class="muted">${escapeHtml(i.topic)}</p></button>`,
+          )
+          .join('') ||
+        staffEmpty(
+          L('Belum ada konsultasi', 'No consultations yet'),
+          L(
+            'Pesan siswa yang diterima akan muncul di sini.',
+            'Student inquiries will appear here.',
+          ),
         )
-        .join('')}</div>
-      <div class="card">${
+      }</section>
+      <section class="card mw-message-detail">${
         sel
-          ? `<h3>${appState.language === 'id' ? 'Detail pesan' : 'Message details'}</h3><p style="margin:10px 0;padding:12px;background:var(--bg);border-radius:12px">${escapeHtml(sel.text)}</p><label>${appState.language === 'id' ? 'Tulis balasan' : 'Write reply'}</label><textarea id="rp">${escapeHtml(sel.reply)}</textarea><div class="row" style="margin-top:12px"><button class="btn" ${bindAction(
-              'click',
-              function (event) {
-                replyToMessage(`${sel.id}`);
-              },
-            )}>${appState.language === 'id' ? 'Kirim balasan' : 'Send reply'}</button><button class="btn g" ${bindAction(
-              'click',
-              function (event) {
-                setMessageStatus(`${sel.id}`, 'Diproses');
-              },
-            )}>${appState.language === 'id' ? 'Tandai Diproses' : 'Mark In-Progress'}</button></div>`
-          : '<p class="muted">Tidak ada pesan.</p>'
-      }</div>
+          ? `<button class="btn g mw-inbox-back" ${bindAction('click', () => {
+              inboxDetail = false;
+              renderApp();
+              document.querySelector('.mw-message-select[aria-pressed=true]')?.focus();
+            })}>${L('Kembali ke daftar', 'Back to list')}</button><h2 id="message-title" tabindex="-1">${escapeHtml(sel.topic)}</h2><p class="muted">${escapeHtml(sel.from)} · ${escapeHtml(statusLabel(sel.status))}</p><div class="mw-message-body">${escapeHtml(sel.text)}</div>${staffDraft(
+              `<label for="rp">${L('Tulis balasan', 'Write reply')}</label><textarea id="rp">${escapeHtml(sel.reply || '')}</textarea><div class="form-actions"><button class="btn" ${bindAction(
+                'click',
+                function (event) {
+                  replyToMessage(`${sel.id}`);
+                },
+              )}>${appState.language === 'id' ? 'Kirim balasan' : 'Send reply'}</button><button class="btn g" ${bindAction(
+                'click',
+                function (event) {
+                  setMessageStatus(`${sel.id}`, 'Diproses');
+                },
+              )}>${appState.language === 'id' ? 'Tandai Diproses' : 'Mark In-Progress'}</button></div>`,
+              `reply:${sel.id}:${sel.revision}`,
+            )}`
+          : staffEmpty(
+              L('Belum ada pesan untuk dibaca', 'No message to read yet'),
+              L(
+                'Pilih konsultasi dari daftar saat pesan tersedia.',
+                'Choose a consultation from the list when available.',
+              ),
+            )
+      }</section>
     </div>`,
   );
 }
@@ -72,6 +114,7 @@ function renderTeacherInbox() {
  */
 async function setMessageStatus(id, status) {
   const item = appState.db.inbox.find((x) => x.id === id);
+  const draftKey = `reply:${id}:${item.revision}`;
   try {
     await requestApi('/messages/' + id, {
       method: 'PATCH',
@@ -82,6 +125,9 @@ async function setMessageStatus(id, status) {
       },
     });
     await refreshData();
+    const updated = appState.db.inbox.find((x) => x.id === id);
+    if (updated && updated.reply === item.reply)
+      transferStaffDraft(draftKey, `reply:${id}:${updated.revision}`);
     renderApp();
   } catch (e) {
     toast(e.message);
@@ -103,6 +149,7 @@ async function replyToMessage(id) {
         status: 'Selesai',
       },
     });
+    discardStaffDraft('reply:' + id);
     await refreshData();
     renderApp();
     toast(L('Balasan terkirim.', 'Reply sent.'));
@@ -125,41 +172,40 @@ function renderCounselingSchedule() {
       `<div class="row">
         <button class="btn t sm" ${bindAction('click', function (event) {
           enableNotifications();
-        })}>${appState.remindersEnabled ? translate('notifActive') : translate('notifEnable')}</button>
+        })}>${appState.remindersEnabled ? L('Pengingat aktif', 'Reminders enabled') : L('Aktifkan pengingat', 'Enable reminders')}</button>
         <button class="btn g sm" ${bindAction('click', function (event) {
           playAlarmSound('bell');
-          toast('🔊 Alarm Guru BK berbunyi!');
+          toast(L('Alarm Guru BK berbunyi.', 'Counselor alarm played.'));
         })}>${translate('testAlarm')}</button>
       </div>`,
     ) +
-      `<div class="grid g2">
-      <div class="card">
-        <h3>➕ ${appState.language === 'id' ? 'Tambah Pengingat BK Daring' : 'Add Online Counseling Reminder'}</h3>
-        <label>${appState.language === 'id' ? 'Nama / Inisial Peserta Didik & Kelas' : 'Student Name / Initials & Class'}</label>
+      `<p class="notice">${L('Pengingat manual terpisah dari janji bersama siswa. Alarm memerlukan tab aplikasi terbuka dan izin perangkat; tidak membuat pertemuan otomatis.', 'Manual reminders are separate from shared student appointments. Alarms require an open application tab and device permission; they do not create appointments.')}</p><div class="grid g2">
+      <div class="card">${staffDraft(
+        `
+        <h2>${L('Tambah pengingat manual', 'Add a manual reminder')}</h2>
+        <label for="gbk-st">${appState.language === 'id' ? 'Nama / Inisial Peserta Didik & Kelas' : 'Student Name / Initials & Class'}</label>
         <input type="text" id="gbk-st" placeholder="mis. Sinta (XI-2)">
-        <label>${appState.language === 'id' ? 'Topik / Tautan Pertemuan Daring' : 'Session Topic / Meeting Link'}</label>
+        <label for="gbk-top">${appState.language === 'id' ? 'Topik / Tautan Pertemuan Daring' : 'Session Topic / Meeting Link'}</label>
         <input type="text" id="gbk-top" placeholder="mis. Konseling Manajemen Waktu (Google Meet)">
-        <div class="grid g3" style="gap:8px;margin-top:10px">
+        <div class="grid g2" style="gap:12px;margin-top:10px">
           <div>
-            <label style="margin-top:0">${appState.language === 'id' ? 'Hari' : 'Day'}</label>
-
-          </div>
-          <div>
-            <label style="margin-top:0">${appState.language === 'id' ? 'Tanggal' : 'Date'}</label>
+            <label for="gbk-date" style="margin-top:0">${appState.language === 'id' ? 'Tanggal' : 'Date'}</label>
             <input type="date" id="gbk-date" value="${localDate()}">
           </div>
           <div>
-            <label style="margin-top:0">${appState.language === 'id' ? 'Jam' : 'Time'}</label>
+            <label for="gbk-time" style="margin-top:0">${appState.language === 'id' ? 'Jam' : 'Time'}</label>
             <input type="time" id="gbk-time" value="15:30">
           </div>
         </div>
         <button class="btn" style="margin-top:14px" ${bindAction('click', function (event) {
           addTeacherReminder();
-        })}>🔔 ${appState.language === 'id' ? 'Simpan Pengingat Jadwal' : 'Save Schedule Reminder'}</button>
+        })}>${appState.language === 'id' ? 'Simpan Pengingat Jadwal' : 'Save Schedule Reminder'}</button>`,
+        'manual-reminder',
+      )}
       </div>
 
       <div class="card">
-        <h3>📅 ${appState.language === 'id' ? 'Daftar Jadwal BK Daring Mendatang' : 'Upcoming Online Counseling Sessions'}</h3>
+        <h2>${L('Daftar pengingat manual', 'Manual reminders')}</h2>
         <div style="margin-top:12px">
           ${
             (appState.db.guruReminders || [])
@@ -169,16 +215,25 @@ function renderCounselingSchedule() {
               <div class="tt">
                 <span class="chip t">${escapeHtml(r.student)}</span>
                 <div style="margin-top:4px">${escapeHtml(r.topic)}</div>
-                <div class="muted" style="font-size:.8rem">🗓 ${escapeHtml(displayDay(r.day, appState.language))}, ${escapeHtml(r.date)} • ⏰ ${escapeHtml(r.time)}</div>
+                <div class="muted">${escapeHtml(displayDay(r.day, appState.language))}, ${escapeHtml(r.date)} · ${escapeHtml(r.time)}</div><span class="chip ${r.fired ? 't' : ''}">${r.fired ? L('Sudah dipicu', 'Triggered') : L('Belum dipicu', 'Not triggered')}</span>
               </div>
-              <button class="btn d sm" ${bindAction('click', function (event) {
-                deleteTeacherReminder(r.id);
-              })}>✕</button>
+              <button class="btn d sm" aria-label="${L('Hapus pengingat', 'Delete reminder')}: ${escapeHtml(r.student)}" ${bindAction(
+                'click',
+                function (event) {
+                  deleteTeacherReminder(r.id);
+                },
+              )}>✕</button>
             </div>
           `,
               )
               .join('') ||
-            `<p class="muted">${appState.language === 'id' ? 'Belum ada jadwal BK daring tersimpan.' : 'No online counseling reminders yet.'}</p>`
+            staffEmpty(
+              L('Belum ada pengingat manual', 'No manual reminders yet'),
+              L(
+                'Catat pengingat sesuai kebutuhan pendampingan.',
+                'Add a reminder to support your counseling work.',
+              ),
+            )
           }
         </div>
       </div>
@@ -206,8 +261,9 @@ function addTeacherReminder() {
     fired: false,
   });
   saveChanges();
+  discardStaffDraft('manual-reminder');
   renderApp();
-  toast('Pengingat jadwal BK daring disimpan! 🔔');
+  toast(L('Pengingat jadwal BK daring disimpan.', 'Counseling reminder queued for saving.'));
 }
 /**
  * Hapus pengingat guru ber-ID id, lalu antrekan simpan sekolah dan render.

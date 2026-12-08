@@ -433,7 +433,21 @@ body.calm-app .work-footer a {
   body.calm-app .work-footer,
   body.calm-app.cp-compact .work-footer {
     margin-left: 0;
-    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
+    line-height: 1.55;
+    font-size: 13px;
+  }
+  body.calm-app .work-footer nav {
+    gap: 0 16px;
+    margin: 6px 0;
+  }
+  body.calm-app .work-footer nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  body.calm-app .work-footer .work-version {
+    font-size: 12px;
   }
 }
 @media (max-width: 479px) {

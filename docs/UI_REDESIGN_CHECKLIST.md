@@ -1,6 +1,6 @@
 # Checklist Pengujian & Acceptance Criteria — Calm Productivity
 
-Tanggal baseline: 7 Desember 2026. Penyelarasan scope: **8 Desember 2026**. Status: **verifikasi teknis Phase 07.1 diterima; final visual approval masih menunggu. Phase 08 belum dimulai**.
+Tanggal baseline: 7 Desember 2026. Penyelarasan scope/status: **8 Desember 2026**. Status: **Phase 07.1 mendapat technical dan final visual approval; bukti Phase 08 tersedia pada laporan fase untuk review. Phase 09 belum dimulai**.
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.md), [rencana implementasi](UI_REDESIGN_IMPLEMENTATION_PLAN.md).
 
@@ -12,7 +12,8 @@ Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.m
 - Semua aksi destruktif/persistensi nyata hanya diuji di sistem uji terisolasi yang mutasinya diizinkan. Selama larangan perubahan database berlaku, jangan menjalankan suite backend E2E, bootstrap, migrasi, reset, atau pengujian CRUD terhadap database.
 - Bagian 2 menyimpan baseline historis Phase 01. Bukti phase berikutnya dirujuk melalui laporan masing-masing; checkbox kosong di matriks lintas aplikasi bukan pernyataan bahwa pengujian phase yang tercatat belum dijalankan. Jangan menandai penerimaan seluruh aplikasi dari hasil satu phase.
 - [Laporan Phase 07.1](UI_REDESIGN_PHASE_07_1.md) menyimpan hasil teknis yang telah diterima: 165/165 browser tests (termasuk 22/22 kasus akses/cache), 8 unit tests, 2 exporter tests, production build dan local release check lulus. Ini rujukan hasil sebelumnya, **bukan pengujian baru pada pembaruan dokumen ini**. Jangan mengulang pengujian tanpa alasan teknis atau perubahan relevan.
-- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Checklist ini tidak mengizinkan mulai Phase 08 atau production release.
+- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Implementasi Phase 08 diizinkan instruksi pemilik setelah approval 07.1; [laporan Phase 08](UI_REDESIGN_PHASE_08.md) menjadi rujukan bukti berikutnya. Checklist ini tidak mengizinkan mulai Phase 09 atau production release.
+- Phase 08: **199/199 browser, 8/8 unit, 2/2 exporter, build dan local release check lulus**. Bukti 41 screenshot dan batas integrasi/validasi akademik ada pada laporan fase. Final visual approval Phase 08 masih menunggu; checkbox penerimaan lintas aplikasi tidak otomatis ditandai dari hasil fase ini.
 
 Template catatan eksekusi:
 
@@ -213,7 +214,7 @@ Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing,
 
 ## 11. Perintah validasi pada checkpoint
 
-Perintah berikut digunakan pada checkpoint teknis yang relevan dari `frontend/`, **bukan dijalankan pada pembaruan dokumentasi scope ini**. Tidak perlu memasang ulang dependency yang tersedia. Hasil Phase 07.1 yang telah diterima tidak diulang tanpa alasan teknis; Phase 11 tetap memiliki QA menyeluruh terhadap kandidat saat itu.
+Perintah berikut digunakan pada checkpoint teknis yang relevan dari `frontend/`. Penyelarasan scope sebelumnya tidak menjalankan pengujian ulang; perubahan frontend pada Phase 08 menjadi alasan teknis untuk regresi yang dicatat dalam laporan fase. Tidak perlu memasang ulang dependency yang tersedia. Phase 11 tetap memiliki QA menyeluruh terhadap kandidat saat itu.
 
 ```powershell
 npm.cmd test
@@ -258,4 +259,4 @@ Time to Study adalah prototipe akademik. Gunakan [proposal asli](<references/New
 - [ ] Catatan akademik menyertakan instrumen, pelaksana, tanggal, hasil nyata, revisi dan keterbatasan sesuai ketentuan penelitian; jangan mengarang skor/respons/approval.
 - [ ] Kegiatan yang belum dilaksanakan atau belum ada buktinya diberi status demikian, termasuk dalam penyerahan Phase 12. Formulir kosong dan alat analisis tidak dicatat sebagai hasil evaluasi.
 
-**Titik berhenti saat ini:** hasil verifikasi teknis Phase 07.1 telah diterima; menunggu final visual approval pemilik. Penyelarasan scope ini hanya memperbarui dokumen, tanpa audit ulang, perubahan source, pengujian ulang, mulai Phase 08, commit, push, merge atau deployment.
+**Titik berhenti saat ini:** Phase 07.1 sudah mendapat technical dan final visual approval. Implementasi Phase 08 beserta bukti pengujiannya diserahkan untuk review pemilik; tidak memulai Phase 09, commit, push, merge atau deployment.

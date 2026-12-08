@@ -30,7 +30,9 @@ export async function manualRefresh() {
     invalidateResources();
     renderApp();
     syncStatus(L('Data diperbarui.', 'Data refreshed.'));
+    return true;
   } catch (error) {
     syncStatus(error.message, 'error');
+    return error;
   }
 }

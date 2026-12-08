@@ -56,6 +56,7 @@ import { renderHomePage } from '../pages/home.js';
 import { capturePublicDraft, mountPublicUI } from '../components/public-shell.js';
 import { mountAppShell } from '../components/app-shell.js';
 import { mountStudentWorkspace } from '../components/student-workspace.js';
+import { captureStaffFocus, mountStaffWorkspace } from '../components/staff-workspace.js';
 import { mountFeedback, clearAccessFeedback } from '../components/feedback.js';
 import { renderWorkFooter } from '../components/work-footer.js';
 import {
@@ -137,6 +138,7 @@ function renderCurrentPage() {
     appState.view = homeForRole(appState.user?.role);
   // Urutannya penting: mulai daftar callback baru → hasilkan HTML → masukkan ke DOM → pasang event.
   capturePublicDraft();
+  captureStaffFocus();
   resetBindings();
   query('#root').innerHTML =
     (accessError
@@ -145,6 +147,7 @@ function renderCurrentPage() {
   mountEvents(query('#root'));
   mountAppShell(query('#root'));
   mountStudentWorkspace(query('#root'));
+  mountStaffWorkspace(query('#root'));
   mountPublicUI(query('#root'));
   mountFeedback();
   renderingAccess = false;

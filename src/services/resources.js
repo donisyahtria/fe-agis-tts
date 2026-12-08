@@ -96,7 +96,14 @@ export function resourceStatus(record) {
 }
 
 /** Setelah mutasi berhasil, buang seluruh cache agar ringkasan, daftar, dan detail tidak berbeda versi. */
-export function invalidateResources() {
+export function invalidateResources({ discardData = false, error = null } = {}) {
+  if (discardData) {
+    for (const record of cache.values()) {
+      record.data = null;
+      record.status = 'error';
+      record.error = error;
+    }
+  }
   cache.clear();
 }
 export async function writeResource(path, method, body) {

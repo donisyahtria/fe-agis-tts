@@ -71,7 +71,7 @@ Teacher navigation: Dashboard; Kelola Kelas; Kotak Masuk; Jadwal Konseling; Refl
 ## 6. Execution order
 The numbered steps below describe working practices, not phase identifiers. The canonical [implementation roadmap](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi) preserves all phases separately: **Phase 07.1 — Student Workspace UX Refinement; Phase 08 — Teacher & Admin Workspace; Phase 09 — UI Components & Interaction; Phase 10 — Responsive & Accessibility; Phase 11 — Quality Assurance; Phase 12 — Final Release & Academic Handover**. Do not merge or delete these phases.
 
-Status as of 8 December 2026: Phase 07.1 technical verification has been accepted; final visual approval remains pending. The current scope alignment updates documentation only. Do not repeat completed tests without a technical reason or start Phase 08. No source changes, commit, push, merge or deployment are authorized by this documentation task.
+Status as of 8 December 2026: Phase 07.1 has technical and final visual approval. The owner authorized Phase 08 implementation; see the [Phase 08 report](UI_REDESIGN_PHASE_08.md) for verification and review evidence. Phase 09 has not started. Do not repeat completed work without a technical reason, commit, push, merge or deploy automatically. Phase 08 ends at owner review; production release still requires separate explicit approval.
 
 1. Use the completed Phase 01 audit, route/feature inventory, baseline results, risk mapping and implementation plan. Update affected findings when evidence changes; do not repeat the full discovery for this scope alignment.
 2. Build shared theme/tokens, UI primitives and responsive app shell. Apply to representative student dashboard; verify before propagating.

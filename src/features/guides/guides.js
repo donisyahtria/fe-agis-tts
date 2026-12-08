@@ -16,11 +16,15 @@ import { studyGuides } from './guide-content.js';
 import { openPublicGuide } from './public-guide.js';
 import { studentPage, badge } from '../../components/student-workspace.js';
 import { button as uiButton } from '../../components/ui/components.js';
+import {
+  appShell as staffShell,
+  pageHeader as staffHeader,
+} from '../../components/staff-workspace.js';
 
 /** Semua peran pembaca melihat materi yang sama; tidak ada form/tombol tambah atau hapus. */
 function openGuide(i) {
   if (document.body.classList.contains('calm-public')) return openPublicGuide(i);
-  if (appState.user?.role === 'siswa') return openPublicGuide(i, { student: true });
+  if (['siswa', 'guru'].includes(appState.user?.role)) return openPublicGuide(i, { student: true });
   const g = studyGuides[i];
   const atts = appState.db.guideAttachments[i] || [];
   openModal(`
@@ -42,8 +46,14 @@ function openGuide(i) {
 
 /** Daftar panduan hanya membuka modal baca; admin mengelola lampiran melalui menu terpisah. */
 function renderGuidesPage() {
-  if (appState.user?.role === 'siswa')
-    return studentPage(
+  if (['siswa', 'guru'].includes(appState.user?.role)) {
+    // Reuse the approved shared guide composition and reader; no new guide design or editing rights.
+    const page =
+      appState.user.role === 'guru'
+        ? (title, description, body) =>
+            staffShell(staffHeader(title, description) + `<div class="sw">${body}</div>`)
+        : studentPage;
+    return page(
       translate('guideSectionTitle'),
       translate('guideSectionSub'),
       `<div class="sw-guide-grid">${studyGuides
@@ -55,6 +65,7 @@ function renderGuidesPage() {
       '',
       'guides',
     );
+  }
   return appShell(
     pageHeader(translate('guideSectionTitle'), translate('guideSectionSub')) +
       `<div class="grid g2">${studyGuides

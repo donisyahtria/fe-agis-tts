@@ -2,6 +2,8 @@
 
 7 Desember 2026 · `redesign/calm-productivity` · baseline Phase 07: `75cc3b6a838fdf622bc76bf453d2e275195e2af5`.
 
+**Pembaruan approval 8 Desember 2026:** pemilik telah memberikan technical dan final visual approval Phase 07.1 melalui instruksi Phase 08 (checkpoint `92993f2`; scope alignment `a812e50`). [Phase 08](UI_REDESIGN_PHASE_08.md) diizinkan sebagai fase berikutnya. Catatan implementasi/pengujian di bawah mempertahankan bukti Phase 07.1; visual approval tetap bukan izin production release.
+
 Status masuk: Phase 07 **APPROVED WITH REVISIONS**. Implementasi mempertahankan Calm Productivity dan membatasi pekerjaan pada sebelas workspace siswa. Hasil fase ini menunggu visual review pemilik; **Phase 08 belum dimulai**. Visual approval tidak berarti production release approval.
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [Phase 07](UI_REDESIGN_PHASE_07.md), [design system](UI_DESIGN_SYSTEM.md), [release policy](UI_REDESIGN_RELEASE_POLICY.md), [preview terpisah](UI_REDESIGN_PREVIEW_DEPLOYMENT.md), dan [rollback](UI_REDESIGN_ROLLBACK.md). Permintaan terperinci berasal dari lampiran “PHASE 07.1 — STUDENT WORKSPACE UX REFINEMENT”.
@@ -202,7 +204,7 @@ Hasil akhir suite gabungan verifikasi akses: **165/165 lulus**, exit 0, 5,7 meni
 - [x] Screenshot baru dan URL preview lokal tersedia; bukti Phase 07 tidak ditimpa.
 - [x] Suite awal Phase 07.1: 143/143 lulus.
 - [x] Suite setelah verifikasi akses/cache tambahan: 165/165 lulus; 22/22 kasus khusus lulus.
-- [ ] Visual approval pemilik untuk Phase 07.1.
+- [x] Visual approval pemilik untuk Phase 07.1, diberikan melalui instruksi Phase 08.
 - [ ] Integrasi pada environment uji terisolasi dan uji perangkat fisik sebelum final release.
 
-Pekerjaan berhenti pada Phase 07.1. Phase 08 dan production release memerlukan persetujuan terpisah.
+Checkpoint Phase 07.1 telah disetujui; Phase 08 dilanjutkan atas instruksi pemilik. Production release tetap memerlukan persetujuan terpisah.
