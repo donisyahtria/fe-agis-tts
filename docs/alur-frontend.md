@@ -239,11 +239,11 @@ Semua path pada tabel mendapat awalan `/api` dari `requestApi()`. Fungsi ini men
 ## 9. Konsultasi dari dua akun
 
 1. Siswa membuka `hubungi`; `renderStudentConsultations()` membaca `m.outbox` dari state.
-2. `sendMessage()` membaca teks/topik/pilihan berbagi dan menyiapkan `pendingMessage` dengan ID string dari waktu.
+2. `/state` memasok daftar nama guru aktif sekolah pada `db.gurus`. Siswa memilih satu guru, lalu `sendMessage()` membaca ID tujuan, teks/topik/pilihan berbagi dan menyiapkan `pendingMessage`.
 3. `flushChanges()` menyelesaikan data belajar terlebih dahulu, sehingga refleksi terbaru tersedia bagi backend saat membuat salinan pesan.
-4. POST `/messages` menyimpan pesan; retry dengan ID/pemilik/topik/isi yang sama dikenali backend sebagai pesan yang sudah ada.
+4. POST `/messages` menyimpan pesan ke guru BK tujuan; retry dengan ID/pemilik/tujuan/topik/isi yang sama dikenali backend sebagai pesan yang sudah ada.
 5. Sesudah berhasil, `pendingMessage` dikosongkan lalu `/state` diambil ulang dan UI dirender.
-6. Guru mengambil `/state`; inbox berisi pesan beserta `revision` masing-masing.
+6. Guru mengambil `/state`; inbox berisi pesan untuknya (dan pesan lama tanpa tujuan), beserta `revision` masing-masing.
 7. `replyToMessage()` mengirim reply dan status Selesai; `setMessageStatus()` mengirim status dengan reply yang sudah ada. Keduanya PATCH dengan revision pesan, kemudian refresh/render.
 8. Siswa menekan **Perbarui data** untuk memuat balasan terbaru.
 
@@ -263,7 +263,7 @@ Semua path modul fitur pada tabel relatif terhadap `src/`. Renderer umumnya meng
 | `g-dasbor`, `g-rekap` — [teacher-dashboard.js](../src/features/dashboard/teacher-dashboard.js)             | `renderTeacherDashboard()` merangkum state guru; `renderNeedsSummary()` menampilkan angket proposal tetap n=15.                                                                                                                   | Hitungan akun dari kelas/inbox/shared; rekap angket tidak berasal dari jawaban aplikasi.                      |
 | `rencana` — [planner.js](../src/features/planner/planner.js)                                               | `renderPlannerPage()` menyusun form/daftar; `setScheduleBlock(k,v)` mengubah blok; `addTask`, `deleteTask`, `toggleTask` mengelola tugas. Input tujuan mengubah goal lewat callback.                                              | `goal`, `plan`, `tasks` pada siswa → PUT `/student`.                                                          |
 | `fokus` — [focus.js](../src/features/focus/focus.js)                                                       | `renderFocusPage`, `formatTime`, `setFocusMode`, `resetTimer`, `toggleTimer`, dan `saveFocusCheck` mengatur tampilan, timer, serta checklist.                                                                                     | `focusTimer` sementara; total `focus`, `distractions`, `environment` → `/student`.                            |
-| `panduan` — [guides.js](../src/features/guides/guides.js) | `studyGuides` memuat materi; `renderGuidesPage` membuat kartu dan `openGuide` membuka modal baca. Tidak ada mutasi lampiran pada modul ini. | Lampiran dari `db.guideAttachments` melalui `/state`; guru/siswa hanya membaca. |
+| `panduan` — [guides.js](../src/features/guides/guides.js) | `studyGuides` memuat materi; `renderGuidesPage` membuat kartu dan `openGuide` membuka modal baca. Tidak ada mutasi lampiran pada modul ini. | Lampiran dari `db.guideAttachments` melalui `/state`; halaman hanya dapat dibuka siswa. |
 | `a-materi` — [admin-materials.js](../src/features/admin/admin-materials.js) | Admin memilih sekolah/topik, menambah/edit/hapus metadata lampiran melalui editor. Snapshot sekolah/topik/revisi dipertahankan selama dialog dibuka. | `GET/PUT /admin/materials/:schoolId` → `SchoolState.attachments`; bukan upload biner. |
 | `kenali` — [habits.js](../src/features/habits/habits.js)                                                   | `renderHabitsPage()` membuat enam pertanyaan; `saveHabits()` memastikan semua terisi; `habitFeedback(h)` membagi jawaban >=3 dan <3 menjadi umpan balik.                                                                          | `habit`: enam angka 1–4 → `/student`; refleksi umum, bukan diagnosis.                                         |
 | `capaian` — [progress.js](../src/features/progress/progress.js)                                            | `weeklyCompletion(m)` membagi tugas selesai dengan total; `renderProgressPage` memberi saran dengan batas 75%. Tanpa tugas hasil 0.                                                                                               | Tugas tanggal hari ini sampai enam hari sebelumnya; menit fokus adalah total tersimpan.                       |

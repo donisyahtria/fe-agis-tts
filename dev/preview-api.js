@@ -244,7 +244,14 @@ export function createPreviewApi(initialRole = 'admin') {
           guideAttachments: schoolMaterials(current?.schoolId || 'school-1').guideAttachments,
           classes: copy(classes),
           users: [],
-          gurus: current?.role === 'guru' ? [current] : [],
+          gurus:
+            current?.role === 'guru'
+              ? [current]
+              : current?.role === 'siswa'
+                ? users
+                    .filter((u) => u.schoolId === current.schoolId && u.role === 'guru' && u.active)
+                    .map(({ id, name }) => ({ id, name }))
+                : [],
           students:
             current?.role === 'siswa'
               ? {
@@ -253,13 +260,17 @@ export function createPreviewApi(initialRole = 'admin') {
                     outbox: messages.map((m) => ({
                       id: m.id,
                       topic: m.topic,
+                      recipientName: users.find((u) => u.id === m.recipientId)?.name || '',
                       text: m.text,
                       reply: m.reply,
                     })),
                   },
                 }
               : {},
-          inbox: current?.role === 'guru' ? messages : [],
+          inbox:
+            current?.role === 'guru'
+              ? messages.filter((m) => !m.recipientId || m.recipientId === current.id)
+              : [],
           shared:
             current?.role === 'guru' && answers.reflection?.share
               ? [
@@ -564,6 +575,17 @@ export function createPreviewApi(initialRole = 'admin') {
     }
     if (path === '/messages' && method === 'POST') {
       if (current.role !== 'siswa') return forbidden();
+      if (
+        body.recipientId &&
+        !users.some(
+          (u) =>
+            u.id === body.recipientId &&
+            u.schoolId === current.schoolId &&
+            u.role === 'guru' &&
+            u.active,
+        )
+      )
+        return result({ error: 'Guru BK tidak tersedia di sekolahmu.' }, 400);
       messages.unshift({
         ...body,
         from: current.name + ' (' + current.cls + ')',
@@ -575,7 +597,9 @@ export function createPreviewApi(initialRole = 'admin') {
     }
     if (path.startsWith('/messages/') && method === 'PATCH') {
       if (current.role !== 'guru') return forbidden();
-      const item = messages.find((i) => i.id === path.split('/')[2]);
+      const item = messages.find(
+        (i) => i.id === path.split('/')[2] && (!i.recipientId || i.recipientId === current.id),
+      );
       if (!item) return result({ error: 'Pesan tidak ditemukan.' }, 404);
       Object.assign(item, body, { revision: item.revision + 1 });
       return result({ ok: true });

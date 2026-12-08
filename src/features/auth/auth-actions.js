@@ -62,6 +62,8 @@ async function authenticate(role, register) {
       'Pilih sekolah yang tersedia.',
       'Choose an available school.',
     ));
+  if (register && !query('#kl')?.value)
+    return (query('#er').textContent = L('Pilih kelas terlebih dahulu.', 'Choose a class first.'));
   if (register && password !== query('#pw2').value)
     return (query('#er').textContent = L(
       'Konfirmasi kata sandi tidak sama.',

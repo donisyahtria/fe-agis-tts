@@ -32,10 +32,12 @@ function schoolField(context) {
       const school = context.schools.find((s) => s.id === this.value);
       const classSelect = document.getElementById('kl');
       if (classSelect)
-        classSelect.innerHTML = (school?.classes || [])
+        classSelect.innerHTML = `<option value="" disabled selected>${appState.language === 'id' ? 'Pilih kelas' : 'Select a class'}</option>${(
+          school?.classes || []
+        )
           .filter((c) => c.open)
-          .map((c) => `<option>${escapeHtml(c.name)}</option>`)
-          .join('');
+          .map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`)
+          .join('')}`;
       const schoolName = document.getElementById('sk');
       if (schoolName) schoolName.value = school?.name || '';
     },
@@ -94,7 +96,7 @@ function renderStudentAuthPage() {
         ? `
       <label>${appState.language === 'id' ? 'Nama panggilan' : 'Nickname'}</label><input type="text" id="nm" placeholder="${appState.language === 'id' ? 'nama panggilanmu' : 'your nickname'}">
       ${context ? schoolField(context) : ''}
-      <label>${appState.language === 'id' ? 'Kelas' : 'Class'}</label><select id="kl">${open.map((c) => `<option>${escapeHtml(c.n)}</option>`).join('')}</select>
+      <label>${appState.language === 'id' ? 'Kelas' : 'Class'}</label><select id="kl" required ${open.length ? '' : 'disabled'}><option value="" disabled selected>${appState.language === 'id' ? 'Pilih kelas' : 'Select a class'}</option>${open.map((c) => `<option value="${escapeHtml(c.n)}">${escapeHtml(c.n)}</option>`).join('')}</select>
       <label>Email</label><input type="email" id="em" placeholder="email@contoh.com">
       <label>${appState.language === 'id' ? 'Kata sandi' : 'Password'}</label>${passwordField('pw', appState.language === 'id' ? 'minimal 6 karakter' : 'at least 6 characters')}
       <label>${appState.language === 'id' ? 'Ulangi kata sandi' : 'Confirm password'}</label>${passwordField('pw2', appState.language === 'id' ? 'ulangi kata sandi' : 'repeat password')}

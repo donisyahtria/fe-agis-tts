@@ -33,14 +33,23 @@ function renderStudentConsultations() {
       `<div class="grid g2">
       <div class="card">
         <h3>✉️ ${appState.language === 'id' ? 'Kirim Pesan ke Guru BK' : 'Message School Counselor'}</h3>
+        <label for="recipient">${appState.language === 'id' ? 'Guru BK yang ingin dihubungi' : 'Counselor to contact'}</label>
+        <select id="recipient" required ${appState.db.gurus.length ? '' : 'disabled'}>
+          <option value="" disabled selected>${appState.language === 'id' ? 'Pilih guru BK' : 'Select a counselor'}</option>
+          ${appState.db.gurus.map((guru) => `<option value="${escapeHtml(guru.id)}">${escapeHtml(guru.name)}</option>`).join('')}
+        </select>
+        ${appState.db.gurus.length ? '' : `<p class="note">${appState.language === 'id' ? 'Belum ada guru BK aktif di sekolah ini. Hubungi admin untuk menambahkan akun guru BK.' : 'There are no active counselors at this school. Contact an administrator to add a counselor account.'}</p>`}
         <label>${appState.language === 'id' ? 'Topik' : 'Topic'}</label>
         <select id="tp">${['Membagi waktu', 'Sulit fokus / HP', 'Memulai belajar', 'Mengulang materi', 'Jadwal BK Daring', 'Lainnya'].map((o) => `<option>${o}</option>`).join('')}</select>
         <label>${appState.language === 'id' ? 'Pesanmu' : 'Your message'}</label>
         <textarea id="pm" placeholder="${appState.language === 'id' ? 'Tulis pesan atau ajukan jadwal konseling daring…' : 'Write your message or request an online counseling time…'}"></textarea>
         <label class="ck"><input type="checkbox" id="bs"><span>${appState.language === 'id' ? 'Bagikan refleksi mingguan saya' : 'Attach my weekly reflection'}</span></label>
-        <button class="btn t" ${bindAction('click', function (event) {
-          sendMessage();
-        })}>${appState.language === 'id' ? 'Kirim Pesan' : 'Send Message'}</button>
+        <button class="btn t" ${appState.db.gurus.length ? '' : 'disabled'} ${bindAction(
+          'click',
+          function (event) {
+            sendMessage();
+          },
+        )}>${appState.language === 'id' ? 'Kirim Pesan' : 'Send Message'}</button>
         <p class="note">${appState.language === 'id' ? 'Guru hanya melihat pesan dan refleksi yang kamu kirim.' : 'Your counselor only sees messages and reflections you choose to send.'}</p>
       </div>
 
@@ -82,7 +91,7 @@ function renderStudentConsultations() {
         </div>
 
         <h3 style="margin:18px 0 10px">${appState.language === 'id' ? 'Riwayat Pesanku' : 'My Messages'}</h3>
-        ${m.outbox.map((o) => `<div class="msg"><span class="chip">${escapeHtml(o.topic)}</span><p style="margin-top:6px">${escapeHtml(o.text)}</p>${o.reply ? `<p style="margin-top:8px;padding:10px;background:var(--tl);border-radius:12px">💬 <b>${appState.language === 'id' ? 'Balasan guru:' : 'Counselor reply:'}</b> ${escapeHtml(o.reply)}</p>` : `<p class="muted" style="font-size:.8rem;margin-top:6px">${appState.language === 'id' ? 'Menunggu balasan…' : 'Awaiting reply…'}</p>`}</div>`).join('') || `<p class="muted">${appState.language === 'id' ? 'Belum ada pesan.' : 'No messages yet.'}</p>`}
+        ${m.outbox.map((o) => `<div class="msg"><div class="row" style="justify-content:space-between"><span class="chip">${escapeHtml(o.topic)}</span>${o.recipientName ? `<span class="chip t">${appState.language === 'id' ? 'Kepada' : 'To'}: ${escapeHtml(o.recipientName)}</span>` : ''}</div><p style="margin-top:6px">${escapeHtml(o.text)}</p>${o.reply ? `<p style="margin-top:8px;padding:10px;background:var(--tl);border-radius:12px">💬 <b>${appState.language === 'id' ? 'Balasan guru:' : 'Counselor reply:'}</b> ${escapeHtml(o.reply)}</p>` : `<p class="muted" style="font-size:.8rem;margin-top:6px">${appState.language === 'id' ? 'Menunggu balasan…' : 'Awaiting reply…'}</p>`}</div>`).join('') || `<p class="muted">${appState.language === 'id' ? 'Belum ada pesan.' : 'No messages yet.'}</p>`}
       </div>
     </div>`,
   );
@@ -125,16 +134,23 @@ async function sendMessage() {
   if (messageBusy) return;
   const text = query('#pm').value.trim(),
     topic = query('#tp').value,
+    recipientId = query('#recipient').value,
     shareReflection = query('#bs').checked;
+  if (!recipientId)
+    return toast(
+      L('Pilih guru BK yang ingin dihubungi.', 'Select the counselor you want to contact.'),
+    );
   if (!text) return toast(L('Tulis pesan dulu.', 'Write a message first.'));
   if (
     !pendingMessage ||
     pendingMessage.text !== text ||
+    pendingMessage.recipientId !== recipientId ||
     pendingMessage.topic !== topic ||
     pendingMessage.shareReflection !== shareReflection
   )
     pendingMessage = {
       id: String(Date.now()),
+      recipientId,
       text,
       topic,
       shareReflection,

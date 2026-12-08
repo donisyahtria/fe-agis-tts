@@ -46,7 +46,7 @@ function renderTeacherInbox() {
                 appState.selectedMessage = `${i.id}`;
                 renderApp();
               },
-            )}><div class="row" style="justify-content:space-between"><b>${escapeHtml(i.from)}</b><span class="chip ${cc[i.status]}">${i.status}</span></div><p class="muted" style="font-size:.85rem">${escapeHtml(i.topic)}</p></div>`,
+            )}><div class="row" style="justify-content:space-between"><b>${escapeHtml(i.from)}</b><span class="chip ${cc[i.status]}">${i.status}</span></div><p class="muted" style="font-size:.85rem">${escapeHtml(i.topic)}</p>${i.recipientName ? `<p class="note">${appState.language === 'id' ? 'Ditujukan kepada' : 'For'}: ${escapeHtml(i.recipientName)}</p>` : ''}</div>`,
         )
         .join('')}</div>
       <div class="card">${

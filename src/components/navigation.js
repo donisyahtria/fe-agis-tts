@@ -110,12 +110,11 @@ function studentNavigation() {
   ];
 }
 /**
- * Kembalikan daftar menu guru, termasuk panduan yang dapat dibuka kedua peran. Daftar ini dipakai sidebar dan tabbar.
+ * Kembalikan daftar menu guru tanpa panduan belajar. Daftar ini dipakai sidebar dan tabbar.
  */
 function teacherNavigation() {
   return [
     ['g-dasbor', '📊', translate('gDasbor')],
-    ['panduan', '📖', translate('navPanduan')],
     ['g-kelas', '🏫', translate('gKelas')],
     ['g-masuk', '📥', translate('gMasuk')],
     ['g-jadwal', '📅', translate('gJadwal')],
