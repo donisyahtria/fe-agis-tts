@@ -9,6 +9,8 @@ export const adminFilters = {
   page: 1,
   action: '',
 };
+/** Nilai yang sedang diketik dipisahkan dari filter aktif sampai tombol Terapkan ditekan. */
+export const adminFilterDraft = { ...adminFilters };
 export function adminQuery(extra = {}) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries({ ...adminFilters, ...extra }))

@@ -70,13 +70,11 @@ PDF 25–26 dan 33–35 merencanakan wawancara/telaah, uji fungsi, 1–2 ahli ma
 
 **Tindakan:** pelaksanaan mengikuti tahap dan rubrik tugas. Untuk demonstrasi prototipe, jelaskan validasi sebagai rencana yang belum dijalankan. Untuk laporan pengembangan lengkap, kumpulkan penilaian nyata, observasi dan log revisi. Pemeriksaan perangkat nyata/pembaca layar tidak digantikan viewport ponsel otomatis.
 
-### F06 — Isian pencarian admin dapat terhapus ketika resource lain selesai dimuat (A04, A06)
+### F06 ? Draft pencarian admin saat respons resource lain selesai (A04, A06)
 
-**Bukti:** pengujian penuh `npm.cmd run test:frontend` gagal pada skenario admin menambah sekolah/pengguna lalu mencari `baru@preview.test`: tabel masih memuat admin setelah Terapkan. Percobaan terpisah memakai transport contoh menahan respons GET `/admin/schools`, menunggu daftar pengguna tampil, mengisi pencarian `siswa@preview.test`, lalu melepas respons sekolah. Nilai input berubah dari teks tersebut menjadi kosong. Percobaan tidak memakai akun/database nyata.
+**Status per 9 Desember 2026: diperbaiki dan diuji.** Draft filter kini dipisahkan dari filter aktif di `src/features/admin/admin-state.js`. Form menyimpan perubahan input dan dropdown sebelum submit; satu action dapat menangani beberapa jenis event melalui `src/lib/events.js`. Setelah respons sekolah datang, nilai ketikan tetap ada. Tes browser menahan respons tersebut dan memeriksa draft pencarian.
 
-**Penyebab:** `src/services/resources.js` menggambar ulang halaman ketika setiap resource selesai. `src/features/admin/admin-pages.js:filterForm()` mengambil nilai dari `adminFilters`, yang baru diperbarui saat submit; ketikan yang belum diterapkan tidak dipertahankan saat render. Halaman Data Siswa memakai renderer/filter yang sama, sehingga jalur itu juga terdampak menurut pembacaan kode. Reproduksi langsung dilakukan pada halaman Manajemen Pengguna.
-
-**Tindakan:** pertahankan draft filter saat respons resource lain datang, lalu ulangi tes dengan respons tertunda. Menambah waktu tunggu pada tes saja tidak menyelesaikan perilaku pengguna yang kehilangan ketikan.
+Pencarian Data Siswa dan Manajemen Pengguna memakai form/filter yang sama. Tes browser lengkap juga menguji penambahan pengguna lalu menerapkan pencarian.
 
 ## Kerapian yang perlu diperhatikan untuk presentasi
 
@@ -86,20 +84,17 @@ Keterangan lama bahwa tugas hanya bisa diubah dengan hapus/tambah ternyata sudah
 
 ## Verifikasi pada pemeriksaan ulang ini
 
-- Backend PostgreSQL: **11/11 tes lulus** melalui `npm.cmd test`; memakai schema sementara, tidak mereset tabel aplikasi pengguna.
+- Backend PostgreSQL: **12/12 tes lulus** melalui `npm.cmd test`; memakai schema sementara.
 - Unit frontend: **8/8 tes lulus** melalui `npm.cmd test`.
-- Browser frontend: pengujian penuh **14 lulus, 1 gagal dari 15 skenario**. Skenario gagal adalah pencarian admin (F06), dikonfirmasi dengan reproduksi respons sekolah tertunda. Transport fixture tidak menjadi bukti koneksi database atau uji manusia.
-- Dua alur browser dengan PostgreSQL nyata sudah lulus pada pelaksanaan sebelumnya, sesuai [hasil verifikasi](pengujian/hasil-verifikasi.md); tidak diklaim dijalankan ulang pada audit ini.
+- Build frontend: lulus melalui `npm.cmd run build`; pemeriksaan rilis lokal `npm.cmd run check:release` juga lulus.
+- Browser frontend: **26/26 tes lulus** setelah regresi F06 dan penyesuaian dua skenario fixture.
+- Tes browser menggunakan layanan pratinjau sintetis. Ini bukan bukti login, migrasi, isi kelas, atau koneksi database cloud.
 
-Tes yang ada belum memeriksa sambungan jadwal/booking ke alarm serta seluruh teks EN. Karena itu bagian tes yang lulus dan temuan F02/F03 dapat terjadi bersamaan. Audit ini mengubah dokumentasi status, bukan memperbaiki fitur atau mengisi hasil penelitian. Hasil browser sebelumnya pada dokumen verifikasi adalah riwayat eksekusi, bukan pengganti hasil gagal yang ditemukan ulang di sini.
-
-Catatan eksekusi: kelima belas skenario browser sudah mengeluarkan hasil masing-masing, tetapi proses runner tertahan saat penutupan tanpa ringkasan akhir. Proses dihentikan setelah seluruh hasil tersebut tercatat; tidak ada klaim bahwa runner selesai normal atau bahwa tes gagal sudah diperbaiki.
-
-Deployment cloud belum dilakukan. Ia diperlukan jika tugas harus diakses melalui tautan publik; PDF tidak menetapkan merek hosting tertentu. Konfigurasi siap diuji setelah tujuan hosting/database tersedia, bukan bukti bahwa login HTTPS/cloud sudah lulus.
+Tes otomatis belum memeriksa integrasi jadwal/booking ke alarm, semua teks EN, perangkat nyata, atau seluruh 38 checklist manual. Karena itu temuan F02/F03/F05 tetap berlaku. Pemeriksaan deployment publik juga masih harus dijalankan pada origin Vercel yang aktif.
 
 ## Urutan penyelesaian yang disarankan
 
-1. Selesaikan F02, F03 dan F06, lalu uji alur terkait. Ini kekurangan perilaku yang dapat langsung dibuktikan.
+1. Pertimbangkan F02 dan F03 sebelum demonstrasi; F06 sudah diperbaiki dan diuji ulang.
 2. Tetapkan aturan sederhana F01 dan telaah F04 bersama penyusun/pembimbing.
 3. Jalankan checklist manual dan perbaiki temuan sebelum demonstrasi.
 4. Siapkan akun uji tiga peran, satu skenario demo siswa → guru → admin dan tautan publik jika diminta tugas.

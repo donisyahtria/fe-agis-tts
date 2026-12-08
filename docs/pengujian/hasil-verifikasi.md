@@ -33,6 +33,17 @@ Pemeriksaan terakhir dilanjutkan 4 Desember 2026. Dokumen ini membedakan tes tek
 
 **Audit ulang pada hari yang sama:** backend 11/11 dan unit frontend 8/8 kembali lulus. Pengujian browser fixture penuh menghasilkan **14 lulus dan 1 gagal dari 15 skenario**. Isian pencarian admin dapat terhapus saat respons resource sekolah memicu render; percobaan dengan respons tertunda mengonfirmasi input berubah menjadi kosong. Lihat F06 pada [pemeriksaan ulang PDF](../pemeriksaan-ulang-pdf.md). Temuan belum diperbaiki pada audit ini; ringkasan rilis di bawah adalah riwayat eksekusi sebelumnya, bukan klaim bahwa seluruh browser test saat ini lulus.
 
+## Audit ulang 9 Desember 2026
+
+Temuan F06 diperbaiki: draft filter admin tidak lagi hilang saat respons daftar sekolah memicu render ulang. Dua skenario browser yang sebelumnya memberi sinyal gagal juga dikoreksi pada fixture: akses Panduan hanya diuji untuk siswa (guru memang tidak memiliki menu itu), dan skenario retry memilih guru BK sebelum mengirim.
+
+- Backend: **12/12 tes lulus** pada schema PostgreSQL sementara.
+- Frontend unit: **8/8 tes lulus**.
+- Browser fixture: **26/26 tes lulus**, termasuk tambah sekolah/pengguna dan pencarian, filter dengan respons tertunda, hak akses tiga peran, serta retry pesan.
+- Build Vite dan pemeriksaan rilis lokal: lulus. Pemeriksaan URL publik tidak dapat dibuktikan dari lingkungan audit ini.
+
+Tes browser memakai data sintetis, bukan database/akun cloud. Checklist 38 skenario manual, uji perangkat nyata, telaah ahli/pembimbing dan koneksi deployment tetap belum dijalankan.
+
 ## Bukti teknis
 
 | Pemeriksaan       | Sumber / perintah                                                    | Cakupan                                                                                                                                                                          |

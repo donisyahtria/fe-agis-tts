@@ -187,46 +187,46 @@ test('admin mengelola lampiran materi per sekolah dan topik', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
-for (const role of ['guru', 'siswa'])
-  test(`${role} hanya membaca lampiran yang dikelola admin`, async ({ page }) => {
-    const errors = await setup(page, role, async (request, api) => {
-      if (new URL(request.url()).pathname !== '/api/state') return;
-      const response = await api(request.url());
-      response.body.db.guideAttachments = {
-        0: [
-          {
-            id: 1,
-            type: 'file',
-            title: 'Materi dari admin',
-            url: 'https://example.org/materi.pdf',
-            note: '',
-          },
-        ],
-      };
-      return response;
-    });
-    await nav(page, 'panduan');
-    await page.getByRole('button', { name: 'Jelajahi Panduan', exact: true }).first().click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog.getByText('Materi dari admin', { exact: true })).toBeVisible();
-    await expect(dialog.getByRole('link', { name: 'Buka Tautan', exact: true })).toHaveAttribute(
-      'href',
-      'https://example.org/materi.pdf',
-    );
-    await expect(dialog.locator('input,select,.plus-circle')).toHaveCount(0);
-    await expect(dialog.getByRole('button', { name: /Tambah|Hapus|Simpan Lampiran/ })).toHaveCount(
-      0,
-    );
-    await page.keyboard.press('Escape');
-    await page.evaluate(async () => {
-      const { appState } = await import('/src/app/state.js');
-      const { renderApp } = await import('/src/app/navigation.js');
-      appState.view = 'a-materi';
-      renderApp();
-    });
-    await expect(page.getByRole('heading', { name: 'Kelola Materi', exact: true })).toHaveCount(0);
-    expect(errors).toEqual([]);
+test('guru tidak mendapat menu panduan; akses siswa hanya-baca lampiran admin', async ({
+  page,
+}) => {
+  const errors = await setup(page, 'guru');
+  await expect(page.locator('[data-route="panduan"]:visible')).toHaveCount(0);
+  expect(
+    await page.evaluate(async () =>
+      (await import('/src/app/access.js')).canOpen('panduan', 'guru'),
+    ),
+  ).toBe(false);
+  await page.goto('/');
+  const studentErrors = await setup(page, 'siswa', async (request, api) => {
+    if (new URL(request.url()).pathname !== '/api/state') return;
+    const response = await api(request.url());
+    response.body.db.guideAttachments = {
+      0: [
+        {
+          id: 1,
+          type: 'file',
+          title: 'Materi dari admin',
+          url: 'https://example.org/materi.pdf',
+          note: '',
+        },
+      ],
+    };
+    return response;
   });
+  await nav(page, 'panduan');
+  await page.getByRole('button', { name: 'Jelajahi Panduan', exact: true }).first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('Materi dari admin', { exact: true })).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Buka Tautan', exact: true })).toHaveAttribute(
+    'href',
+    'https://example.org/materi.pdf',
+  );
+  await expect(dialog.locator('input,select,.plus-circle')).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: /Tambah|Hapus|Simpan Lampiran/ })).toHaveCount(0);
+  expect(errors).toEqual([]);
+  expect(studentErrors).toEqual([]);
+});
 
 test('sembilan panduan memiliki ilustrasi dan PDF nyata dalam dua bahasa', async ({ page }) => {
   test.setTimeout(90000);
@@ -364,6 +364,33 @@ test('admin menambah sekolah/pengguna, mencari data, dan mencatat pemeriksaan', 
   await expect(page.getByRole('cell', { name: 'Sekolah Uji Frontend', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('draft pencarian admin bertahan ketika resource sekolah terlambat', async ({ page }) => {
+  let releaseSchools;
+  const schoolsReady = new Promise((resolve) => (releaseSchools = resolve));
+  const errors = await setup(page, 'admin', async (request, api) => {
+    if (new URL(request.url()).pathname === '/api/admin/schools') {
+      await schoolsReady;
+      return api(request.url());
+    }
+  });
+  await nav(page, 'a-pengguna');
+  // Simulasikan request sekolah yang mulai ketika halaman pengguna sudah aktif.
+  await page.evaluate(async () => {
+    const { invalidateResources } = await import('/src/services/resources.js');
+    const { renderApp } = await import('/src/app/navigation.js');
+    invalidateResources();
+    renderApp();
+  });
+  await expect(
+    page.getByRole('heading', { name: 'Manajemen Pengguna', exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole('cell').filter({ hasText: 'admin@preview.test' })).toBeVisible();
+  await page.locator('[name=search]').fill('admin@preview.test');
+  releaseSchools();
+  await expect(page.locator('[name=search]')).toHaveValue('admin@preview.test');
+  expect(errors).toEqual([]);
+});
 test('siswa menyimpan target/evaluasi dan jadwal akhir pekan, lalu ditolak halaman admin', async ({
   page,
 }) => {
@@ -460,6 +487,7 @@ test('retry konsultasi memakai pilihan lampiran terbaru dan isian tidak hilang',
     }
   });
   await nav(page, 'hubungi');
+  await page.locator('#recipient').selectOption({ label: 'Guru Pratinjau' });
   await page.locator('#pm').fill('Bagaimana mengatur waktu?');
   await page.locator('#bs').check();
   await page.getByRole('button', { name: 'Kirim Pesan', exact: true }).click();

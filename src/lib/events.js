@@ -14,7 +14,7 @@ let sequence = 0;
 export function bindAction(eventType, handler) {
   const id = `action-${++sequence}`;
   pendingHandlers.set(id, {
-    eventType,
+    eventTypes: Array.isArray(eventType) ? eventType : [eventType],
     handler,
   });
   return `data-action="${id}"`;
@@ -27,7 +27,8 @@ export function mountEvents(container) {
     const id = element.dataset.action;
     const binding = pendingHandlers.get(id);
     if (!binding) continue;
-    element.addEventListener(binding.eventType, binding.handler);
+    for (const eventType of binding.eventTypes)
+      element.addEventListener(eventType, binding.handler);
     element.removeAttribute('data-action');
     pendingHandlers.delete(id);
   }

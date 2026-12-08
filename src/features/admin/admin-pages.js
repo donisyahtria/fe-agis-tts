@@ -27,7 +27,7 @@ import {
   downloadExcel,
 } from '../../services/resources.js';
 import { bindAction } from '../../lib/events.js';
-import { adminFilters as filters, adminQuery } from './admin-state.js';
+import { adminFilters as filters, adminFilterDraft as draft, adminQuery } from './admin-state.js';
 
 const roleNames = () => [
   ['siswa', L('Siswa', 'Student')],
@@ -42,19 +42,22 @@ const schoolOptions = () => [
 
 /** Filter berlaku pada query server; mengetik saja tidak memicu request sampai form diterapkan. */
 function filterForm({ users = false, dates = false, audit = false } = {}) {
-  return `<form class="filters" ${bindAction('submit', function (event) {
-    event.preventDefault();
-    Object.assign(filters, Object.fromEntries(new FormData(this)), { page: 1 });
-    renderApp();
-  })}>${select('schoolId', L('Sekolah', 'School'), schoolOptions(), filters.schoolId)}
+  return `<form class="filters" ${bindAction(['input', 'change', 'submit'], function (event) {
+    if (event.type === 'submit') {
+      event.preventDefault();
+      Object.assign(draft, Object.fromEntries(new FormData(this)));
+      Object.assign(filters, draft, { page: 1 });
+      renderApp();
+    } else if (event.target.name in draft) draft[event.target.name] = event.target.value;
+  })}>${select('schoolId', L('Sekolah', 'School'), schoolOptions(), draft.schoolId)}
   ${
     users
-      ? input('search', L('Cari nama / email', 'Search name / email'), filters.search) +
+      ? input('search', L('Cari nama / email', 'Search name / email'), draft.search) +
         select(
           'role',
           L('Peran', 'Role'),
           [['', L('Semua peran', 'All roles')], ...roleNames()],
-          filters.role,
+          draft.role,
         ) +
         select(
           'status',
@@ -64,12 +67,12 @@ function filterForm({ users = false, dates = false, audit = false } = {}) {
             ['active', L('Aktif', 'Active')],
             ['inactive', L('Nonaktif', 'Inactive')],
           ],
-          filters.status,
+          draft.status,
         )
       : ''
   }
-  ${dates ? input('from', L('Dari tanggal', 'From'), filters.from, 'date') + input('to', L('Sampai tanggal', 'To'), filters.to, 'date') : ''}
-  ${audit ? input('action', L('Cari aktivitas / pelaku', 'Search action / actor'), filters.action) : ''}
+  ${dates ? input('from', L('Dari tanggal', 'From'), draft.from, 'date') + input('to', L('Sampai tanggal', 'To'), draft.to, 'date') : ''}
+  ${audit ? input('action', L('Cari aktivitas / pelaku', 'Search action / actor'), draft.action) : ''}
   <button class="btn sm" type="submit">${L('Terapkan', 'Apply')}</button></form>`;
 }
 
