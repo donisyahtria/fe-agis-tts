@@ -1,0 +1,246 @@
+{
+  "phase": "11",
+  "verifiedAt": "2026-12-08T12:08:48.404Z",
+  "frontendHead": "e8618a55ef9d4fe67c6da8803e7d2ec70ab4972f",
+  "backendHead": "dd34ec68a6d17572b3c530c6f9f33bac85b6441c",
+  "uncommittedChanges": true,
+  "fixture": {
+    "startTime": "2026-12-08T11:58:26.805Z",
+    "duration": 614123.1359999999,
+    "expected": 283,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "phase10BaselineCasesRetained": 277,
+  "newCases": 6,
+  "accessCacheTests": 22,
+  "crossBrowser": {
+    "startTime": "2026-12-08T11:52:23.476Z",
+    "duration": 303239.985,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "backend": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "database": "owned disposable local PostgreSQL"
+  },
+  "realE2E": {
+    "startTime": "2026-12-08T11:39:53.692Z",
+    "duration": 199288.047,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unit": {
+    "passed": 8
+  },
+  "archiveExporter": {
+    "passed": 2
+  },
+  "realXlsx": {
+    "source": "real QA API /admin/reports/export filtered to synthetic school",
+    "zipCRCValid": true,
+    "xmlValid": true,
+    "header": [
+      "Sekolah",
+      "Total konsultasi",
+      "Baru",
+      "Diproses",
+      "Selesai"
+    ],
+    "dataRows": 1,
+    "totalConsultations": 1,
+    "numericZerosRetained": true,
+    "noConsultationOrReflectionBody": true,
+    "sha256": "9dd3410f5337145a77244ea90779e6a036b720bbe221a15bdfe3384c766b9e8d"
+  },
+  "build": {
+    "passed": true,
+    "modules": 84,
+    "jsKB": 229.97,
+    "jsGzipKB": 78.55,
+    "cssKB": 103.37,
+    "cssGzipKB": 19.52,
+    "logIncludesExpectedSize": true
+  },
+  "localRelease": {
+    "passed": true,
+    "cloudVerified": false
+  },
+  "axe": {
+    "idScans": 78,
+    "enScans": 78,
+    "overlayScans": 8,
+    "violations": 0,
+    "incompleteRetained": true,
+    "notWcagCertification": true
+  },
+  "dependencyAudits": {
+    "frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "cleanup": {
+    "host": "localhost",
+    "port": 5432,
+    "remainingQaDatabases": 0,
+    "verifiedAt": "2026-12-08T11:47:30.579Z"
+  },
+  "realRoutePairs": 33,
+  "realLanguageVisits": 66,
+  "fixedBugs": [
+    "QA11-01",
+    "QA11-02",
+    "QA11-03",
+    "QA11-04",
+    "QA11-05"
+  ],
+  "openLow": [],
+  "pending": [
+    "Physical Android/iPhone, virtual keyboard/safe area",
+    "Native zoom 200/400%, physical keyboard and real screen readers",
+    "Real audio/Notification permission",
+    "Separated HTTPS preview and production cookie/origin/hosting verification",
+    "Owner review and hosting rollback artifact availability",
+    "Actual academic expert/media/user evaluation and source clarification"
+  ],
+  "readiness": "CONDITIONAL",
+  "phase12Started": false,
+  "productionReleaseAuthorized": false,
+  "acceptedBaselineStatus": {
+    "verifiedAt": "2026-12-08T12:08:48.404Z",
+    "fixedBugs": [
+      "QA11-01",
+      "QA11-02",
+      "QA11-03",
+      "QA11-04"
+    ],
+    "openLow": [
+      "QA11-05: access guard legacy fallback presentation"
+    ],
+    "readiness": "CONDITIONAL"
+  },
+  "baselineEvidenceScope": "Root fixture/crossBrowser/backend/realE2E/unit/archiveExporter/realXlsx/build/localRelease/axe/dependencyAudits/cleanup fields retain accepted pre-closure results; they are not new runs. See finalReviewClosure for the targeted rerun.",
+  "phaseProgression": "READY FOR PHASE 12",
+  "productionReleaseReadiness": "CONDITIONAL",
+  "readinessMeaning": "Production release readiness; distinct from phase progression",
+  "finalReviewClosure": {
+    "issue": "QA11-05",
+    "verifiedAt": "2026-12-08T12:39:21.345Z",
+    "status": "CLOSED",
+    "source": "Isolated frontend API fixtures only; no backend or production database used for closure",
+    "sourceChanges": [
+      "src/app/router.js",
+      "src/main.js",
+      "src/styles/access-recovery.css"
+    ],
+    "presentationOnly": true,
+    "existingRecoveryHref": "/",
+    "recoveryBehaviorChanged": false,
+    "protectedShellRemainsExcluded": true,
+    "suites": [
+      {
+        "name": "targeted",
+        "startTime": "2026-12-08T12:34:52.208Z",
+        "duration": 132728.524,
+        "expected": 38,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "globalErrors": 0
+      },
+      {
+        "name": "security",
+        "startTime": "2026-12-08T12:29:42.103Z",
+        "duration": 32611.399999999998,
+        "expected": 7,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "globalErrors": 0
+      },
+      {
+        "name": "cross-browser",
+        "startTime": "2026-12-08T12:34:39.767Z",
+        "duration": 273276.853,
+        "expected": 36,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "globalErrors": 0
+      }
+    ],
+    "accessCacheCases": 22,
+    "axe": {
+      "scans": 40,
+      "violations": 0,
+      "incompleteRetained": true,
+      "tags": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21aa",
+        "wcag22aa",
+        "best-practice"
+      ],
+      "firefoxIsolation": "ARIA and axe checks use separate Firefox processes with identical fixture setup, language and viewport; no rule exclusions or legacy mode",
+      "notWcagCertification": true
+    },
+    "build": {
+      "passed": true,
+      "modules": 85,
+      "jsKB": 230.16,
+      "jsGzipKB": 78.62,
+      "cssKB": 104.58,
+      "cssGzipKB": 19.72
+    },
+    "localRelease": {
+      "passed": true,
+      "cloudVerified": false
+    },
+    "previousSuitesNotRerun": [
+      "Accepted full fixture baseline 283",
+      "Accepted cross-browser baseline 60",
+      "Backend baseline 12",
+      "Real backend E2E 3 including actual session denial",
+      "Unit 8",
+      "Archive exporter 2",
+      "Dependency audits",
+      "Previous 164 product-wide axe scans"
+    ],
+    "realIntegrationNotRepeatedReason": "Only presentation changed; access guard and recovery behavior unchanged. Previously accepted isolated real session-denial evidence retained.",
+    "failedToolingAttemptsExcluded": true,
+    "phaseProgression": "READY FOR PHASE 12",
+    "productionReleaseReadiness": "CONDITIONAL",
+    "phase12Started": false,
+    "productionReleaseAuthorized": false,
+    "detailFile": "access-guard-verification.json",
+    "pending": [
+      "Physical Android/iPhone, virtual keyboard/safe area",
+      "Native zoom 200/400%, physical keyboard and real screen readers",
+      "Real audio/Notification permission",
+      "Separated HTTPS preview and production cookie/origin/hosting verification",
+      "Owner review and hosting rollback artifact availability",
+      "Actual academic expert/media/user evaluation and source clarification"
+    ],
+    "previousBaselineRemainsAccepted": true
+  }
+}

@@ -1,6 +1,6 @@
 # Checklist Pengujian & Acceptance Criteria — Calm Productivity
 
-Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 09 final visual approved; checkpoint `2f3fe7d` commit/push terverifikasi. Bukti implementasi/verifikasi Phase 10 dan pending manual pada [laporan fase](UI_REDESIGN_PHASE_10.md), untuk final review. Phase 11 belum dimulai.**
+Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 10 final visual approved; checkpoint `e8618a5` commit/push terverifikasi dan frontend bersih saat entry. Hasil fixture/backend/integrasi nyata dan pending manual/HTTPS/akademik dicatat pada [laporan Phase 11](UI_REDESIGN_PHASE_11.md). Phase 12 belum dimulai.**
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.md), [rencana implementasi](UI_REDESIGN_IMPLEMENTATION_PLAN.md).
 
@@ -255,14 +255,26 @@ Jika struktur Menu/label berubah, locator boleh disesuaikan agar tetap memeriksa
 
 Time to Study adalah prototipe akademik. Gunakan [proposal asli](<references/New_Revisi_Proposal_ASYURA NUR AGISHA_UTS_PTBK.pdf>), [HTML original](references/time-to-study.html), [status kebutuhan](status-kebutuhan.md), serta [paket penilaian existing](pengujian/README.md). Catat setiap jenis bukti secara terpisah pada dokumen/formulir yang sudah tersedia:
 
-| Jenis | Yang dapat dibuktikan | Yang tidak boleh diasumsikan |
-| --- | --- | --- |
-| Pengujian teknis | Fungsi/regresi/akses/build dan perilaku pada lingkungan yang benar-benar diuji | Validasi materi, kelayakan media oleh ahli, respons siswa atau efektivitas belajar |
-| Validasi ahli materi BK | Penilaian nyata atas isi, bahasa, etika dan kesesuaian strategi belajar | Lulus karena build/test teknis lulus |
-| Validasi ahli media | Penilaian nyata atas tampilan, navigasi, keterbacaan dan kelayakan media | Lulus karena screenshot tersedia atau visual disetujui pemilik |
-| Uji pengguna akademik | Respons dan observasi nyata peserta sesuai rancangan/instrumen serta persetujuan penelitian | Hasil pengguna dari fixture, demo otomatis atau asumsi pengembang |
+| Jenis                   | Yang dapat dibuktikan                                                                       | Yang tidak boleh diasumsikan                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Pengujian teknis        | Fungsi/regresi/akses/build dan perilaku pada lingkungan yang benar-benar diuji              | Validasi materi, kelayakan media oleh ahli, respons siswa atau efektivitas belajar |
+| Validasi ahli materi BK | Penilaian nyata atas isi, bahasa, etika dan kesesuaian strategi belajar                     | Lulus karena build/test teknis lulus                                               |
+| Validasi ahli media     | Penilaian nyata atas tampilan, navigasi, keterbacaan dan kelayakan media                    | Lulus karena screenshot tersedia atau visual disetujui pemilik                     |
+| Uji pengguna akademik   | Respons dan observasi nyata peserta sesuai rancangan/instrumen serta persetujuan penelitian | Hasil pengguna dari fixture, demo otomatis atau asumsi pengembang                  |
 
 - [ ] Catatan akademik menyertakan instrumen, pelaksana, tanggal, hasil nyata, revisi dan keterbatasan sesuai ketentuan penelitian; jangan mengarang skor/respons/approval.
 - [ ] Kegiatan yang belum dilaksanakan atau belum ada buktinya diberi status demikian, termasuk dalam penyerahan Phase 12. Formulir kosong dan alat analisis tidak dicatat sebagai hasil evaluasi.
 
-**Titik berhenti saat ini:** Phase 09 telah mendapat final visual approval. Phase 10 diserahkan untuk final review pemilik beserta batas bukti/pending manual; tidak memulai Phase 11, commit, push, merge atau deployment. Visual approval bukan persetujuan production release.
+## Handover QA Phase 11
+
+- [x] Entry checkpoint Phase 10 di remote, branch aktif dan working tree awal terverifikasi.
+- [x] Database QA PostgreSQL lokal khusus, seluruh effective database URLs/proxy/origin diperiksa, akun sintetis, backend source tetap.
+- [x] Backend baseline 12 tes pada database disposable; seed/migrations hanya di database QA.
+- [x] Reproduksi terarah dan regresi frontend filter Data Siswa, label ID/EN, aksesibilitas catatan Phase 10, serta respons resource bersama setelah perpindahan halaman.
+- [x] Suite final: 283 frontend, 60 cross-browser, 12 backend, 3 E2E nyata, 8 unit, 2 exporter, build dan local release lulus; 164 axe scan tanpa violation. Incomplete tetap disimpan; seluruh 277 kasus baseline dan 22 access-cache dipertahankan. Readiness **CONDITIONAL**, bukan izin release; lihat ringkasan/laporan Phase 11. Attempt interrupted/timeout tidak dihitung pass.
+- [ ] Perangkat fisik, native zoom, SR, audio/permission nyata dan HTTPS preview sesuai daftar pending di laporan.
+- [ ] Validasi ahli materi/media dan uji pengguna akademik dengan data nyata serta persetujuan penelitian.
+
+Otorisasi instruksi Phase 11 terbatas pada database **testing lokal disposable**; larangan mutasi database aplikasi/production tetap berlaku. Fixture, backend tests, E2E, manual dan academic evidence dicatat terpisah.
+
+**Titik berhenti saat ini:** final review Phase 11 beserta pending checks. Tidak memulai Phase 12, commit, push, merge atau deployment. Visual approval bukan persetujuan production release.

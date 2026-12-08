@@ -37,8 +37,8 @@ test('navbar publik membuka pilihan login siswa/guru tanpa menu fitur atau admin
   const errors = await setup(page, 'public');
   await expect(page.locator('#sync-status')).toContainText('Siap digunakan');
   const navbar = page.getByRole('navigation', { name: 'Navigasi utama' });
-  await expect(navbar.getByRole('button')).toHaveText(['ID', 'EN', 'Login']);
-  await navbar.getByRole('button', { name: 'Login', exact: true }).click();
+  await expect(navbar.getByRole('button')).toHaveText(['ID', 'EN', 'Masuk']);
+  await navbar.getByRole('button', { name: 'Masuk', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Masuk sebagai', exact: true });
   await expect(dialog.locator('[data-route]')).toHaveCount(2);
   await expect(dialog).not.toContainText('Admin');
@@ -47,7 +47,7 @@ test('navbar publik membuka pilihan login siswa/guru tanpa menu fitur atau admin
   await expect(
     page.getByRole('heading', { name: 'Masuk sebagai Siswa', exact: false }),
   ).toBeVisible();
-  await navbar.getByRole('button', { name: 'Login', exact: true }).click();
+  await navbar.getByRole('button', { name: 'Masuk', exact: true }).click();
   await dialog.locator('[data-route="login-guru"]').click();
   await expect(
     page.getByRole('heading', { name: 'Masuk sebagai Guru BK', exact: false }),
@@ -89,18 +89,18 @@ test('popup login mendukung Escape, bahasa Inggris dan layar 320 piksel', async 
   const navbar = page.getByRole('navigation', { name: 'Navigasi utama' });
   const language = await navbar.locator('.lang-sw').boundingBox();
   const loginBounds = await navbar
-    .getByRole('button', { name: 'Login', exact: true })
+    .getByRole('button', { name: 'Masuk', exact: true })
     .boundingBox();
   expect(
     Math.abs(language.y + language.height / 2 - (loginBounds.y + loginBounds.height / 2)),
   ).toBeLessThan(2);
-  const login = page.getByRole('button', { name: 'Login', exact: true });
+  const login = page.getByRole('button', { name: 'Masuk', exact: true });
   await login.click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(login).toBeFocused();
   await page.getByRole('button', { name: 'EN', exact: true }).first().click();
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await page.getByRole('button', { name: 'Login', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Sign in as', exact: true });
   await expect(dialog.getByRole('button', { name: /^Student/ })).toBeVisible();
   await expect(dialog.getByRole('button', { name: /^Counselor/ })).toBeVisible();
@@ -129,7 +129,7 @@ test('URL admin dapat dibuka langsung dan direfresh; login lalu logout kembali k
   ).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
   await page.getByRole('button', { name: 'Keluar', exact: false }).first().click();
-  await expect(page.getByRole('button', { name: 'Login', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Masuk', exact: true })).toBeVisible();
   await page.goto('/admin/login/');
   await expect(page.getByRole('heading', { name: 'Masuk Admin Pusat', exact: true })).toBeVisible();
   expect(errors).toEqual([]);

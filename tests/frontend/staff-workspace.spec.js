@@ -392,6 +392,60 @@ test('admin filter draft and focus survive delayed school and user responses; ap
   );
 });
 
+test('11: shared school request completing after navigation updates its current consumer', async ({
+  page,
+}) => {
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  await setup(page, 'admin', async (request) => {
+    if (new URL(request.url()).pathname === '/api/admin/schools') await gate;
+  });
+  await page.locator('[data-route=a-sekolah]:visible').first().click();
+  const add = page.getByRole('button', { name: 'Tambah sekolah', exact: true });
+  await expect(add).toBeDisabled();
+  await expect(page.locator('main .notice.loading')).toBeVisible();
+  const response = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/admin/schools');
+  release();
+  await response;
+  await expect(add).toBeEnabled();
+  await expect(page.locator('main .notice.loading')).toHaveCount(0);
+  await expect(page.locator('.mw .table-scroll')).toBeVisible();
+  await add.click();
+  await expect(page.locator('#resource-form [name=name]')).toBeVisible();
+});
+
+test('11: student directory role matches its fixed query without changing user-management role', async ({
+  page,
+}) => {
+  const { requests } = await setup(page, 'admin');
+  await nav(page, 'a-pengguna');
+  await page.locator('.filters [name=role]').selectOption('guru');
+  await page.locator('.filters button[type=submit]').click();
+  await expect(page.locator('.filters [name=role]')).toHaveValue('guru');
+  await nav(page, 'a-siswa');
+  const role = page.locator('.filters [name=role]');
+  await expect(role).toHaveValue('siswa');
+  await expect(role).toBeDisabled();
+  await expect(role.locator('option')).toHaveCount(1);
+  await page.locator('.filters [name=search]').fill('siswa');
+  await page.locator('.filters button[type=submit]').click();
+  await expect
+    .poll(() => requests.filter((r) => r.path === '/api/admin/users').at(-1)?.query)
+    .toContain('role=siswa');
+  await expect(page.locator('.mw-filter-panel > summary')).toContainText('Siswa');
+  await nav(page, 'a-pengguna');
+  await expect(page.locator('.filters [name=role]')).toHaveValue('guru');
+  await expect(page.locator('.filters [name=role]')).toBeEnabled();
+  await nav(page, 'a-siswa');
+  await expect(role).toHaveValue('siswa');
+  await page.reload();
+  await nav(page, 'a-siswa');
+  await expect(role).toHaveValue('siswa');
+  await expect(role).toBeDisabled();
+});
+
 test('admin self-protection, read-only student directory and editor validation stay intact', async ({
   page,
 }) => {

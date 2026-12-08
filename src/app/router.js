@@ -135,6 +135,7 @@ function renderCurrentPage() {
   renderingAccess = true;
   currentAccessOwner();
   const accessError = sessionAccessError();
+  document.body.classList.toggle('calm-access', Boolean(accessError));
   if (!pages[appState.view] || !canOpen(appState.view, appState.user?.role))
     appState.view = homeForRole(appState.user?.role);
   // Urutannya penting: mulai daftar callback baru → hasilkan HTML → masukkan ke DOM → pasang event.
@@ -143,7 +144,7 @@ function renderCurrentPage() {
   resetBindings();
   query('#root').innerHTML =
     (accessError
-      ? `<main id="app-main" class="main ds-root" data-session-unavailable><section class="ds-card"><h1>${L('Sesi perlu diperiksa kembali', 'Your session needs to be checked')}</h1><p role="alert">${safe(accessError.message)}</p><p>${L('Data terlindungi disembunyikan. Muat ulang untuk memeriksa sesi melalui layanan dan masuk kembali bila diperlukan.', 'Protected data is hidden. Reload to check your session with the service and sign in again if needed.')}</p><a class="ds-button ds-button--primary" href="/">${L('Periksa sesi kembali', 'Check session again')}</a></section></main>`
+      ? `<main id="app-main" class="cp-access-recovery ds-root" data-session-unavailable><section class="ds-card cp-access-card" aria-labelledby="access-recovery-title"><h1 id="access-recovery-title" class="ds-heading">${L('Sesi perlu diperiksa kembali', 'Your session needs to be checked')}</h1><p role="alert">${safe(accessError.message)}</p><p class="cp-access-context">${L('Data terlindungi disembunyikan. Muat ulang untuk memeriksa sesi melalui layanan dan masuk kembali bila diperlukan.', 'Protected data is hidden. Reload to check your session with the service and sign in again if needed.')}</p><a class="ds-button ds-button--primary" href="/">${L('Periksa sesi kembali', 'Check session again')}</a></section></main>`
       : pages[appState.view]()) + renderWorkFooter();
   mountEvents(query('#root'));
   mountAppShell(query('#root'));

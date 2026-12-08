@@ -226,6 +226,6 @@ function toggleTask(id) {
   tk.done = !tk.done;
   saveChanges();
   renderApp();
-  if (tk.done) toast('Mantap! 🎉');
+  if (tk.done) toast(L('Tugas selesai.', 'Task completed.'));
 }
 export { renderPlannerPage, toggleTask };

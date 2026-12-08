@@ -1,0 +1,54 @@
+/* QA11-05: presentation only, outside the authenticated shell. */
+body.calm-access {
+  background: var(--ds-canvas);
+  color: var(--ds-text);
+  font-family: var(--ds-font-body);
+}
+body.calm-access::before {
+  display: none;
+}
+.cp-access-recovery {
+  width: 100%;
+  max-width: var(--ds-container);
+  margin-inline: auto;
+  padding: clamp(var(--ds-space-8), 8vh, var(--ds-space-20)) var(--ds-space-4);
+}
+.cp-access-card {
+  display: grid;
+  gap: var(--ds-space-6);
+  max-width: var(--ds-reading-width);
+  margin-inline: auto;
+  padding: clamp(var(--ds-space-6), 4vw, var(--ds-space-10));
+  box-shadow: var(--ds-shadow-none);
+}
+.cp-access-card :is(h1, p, a) {
+  overflow-wrap: anywhere;
+}
+.cp-access-context {
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-sage);
+  color: var(--ds-text);
+}
+.cp-access-card .ds-button {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+/* Same public footer treatment, scoped only to the unverified-session view. */
+body.calm-access .work-footer {
+  background: var(--ds-canvas);
+  color: var(--ds-muted);
+  border-color: var(--ds-border);
+  font: 400 var(--ds-text-small)/1.8 var(--ds-font-body);
+  padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-10);
+}
+body.calm-access .work-footer a {
+  color: var(--ds-primary);
+  padding-block: var(--ds-space-2);
+}
+body.calm-access .work-footer a:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus);
+  outline-offset: var(--ds-space-1);
+}

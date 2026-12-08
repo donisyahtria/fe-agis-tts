@@ -295,6 +295,8 @@ test('daily blocks validate times, preserve failed drafts, and evaluations keep 
   expect(writes(requests)).toEqual([]);
   await page.locator('[name=end]').fill('20:30');
   await saveEditor(page);
+  // Click resolves before the async save in Firefox; require completion before inspecting payloads.
+  await expect(page.locator('#resource-form')).toHaveCount(0);
   expect(writes(requests).at(-1).body).toMatchObject({
     day: 7,
     start: '20:00',
@@ -308,6 +310,7 @@ test('daily blocks validate times, preserve failed drafts, and evaluations keep 
     await page.locator('[name=worked]').fill('Berhasil ' + date);
     await page.locator('[name=next]').fill('Lanjut besok');
     await saveEditor(page);
+    await expect(page.locator('#resource-form')).toHaveCount(0);
   }
   await expect(page.locator('summary').filter({ hasText: '2030-01-01' })).toBeVisible();
   await expect(page.locator('summary').filter({ hasText: '2030-01-02' })).toBeVisible();
@@ -482,9 +485,12 @@ test('counseling preserves sent-message feedback, replies and personal reminders
   await page.locator('#bs').check();
   await page.getByRole('button', { name: 'Kirim Pesan', exact: true }).click();
   await expect(
-    page.locator('.sw-message').filter({ hasText: 'Konsultasi tentang jadwal' }),
+    page.locator('.sw-message').filter({
+      has: page.getByText('Konsultasi tentang jadwal', { exact: true }),
+    }),
   ).toHaveCount(1);
   await expect(page.locator('#pm')).toHaveValue('');
+  expect(writes(requests).filter((r) => r.path === '/api/messages')).toHaveLength(1);
   expect(writes(requests).find((r) => r.path === '/api/messages').body).toMatchObject({
     shareReflection: true,
     text: 'Konsultasi tentang jadwal',
@@ -691,7 +697,7 @@ test('logout clears student drafts before the same account signs in again', asyn
   await page.locator('#rs').check();
   await page.locator('.cp-sidebar').getByRole('button', { name: 'Keluar', exact: true }).click();
   await expect(page.locator('[data-public]')).toBeVisible();
-  await page.getByRole('button', { name: 'Login', exact: true }).click();
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click();
   await page.getByRole('dialog').locator('[data-route="login-siswa"]').click();
   await page.locator('#em').fill('siswa@preview.test');
   await page.locator('#pw').fill('preview123');

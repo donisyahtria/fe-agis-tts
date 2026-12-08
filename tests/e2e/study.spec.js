@@ -65,15 +65,15 @@ test('siswa merencanakan belajar dan berkonsultasi dengan guru dari sesi berbeda
   await student.locator('[data-route="rencana"]:visible').first().click();
   await expect(student.locator('#goal')).toHaveValue('Belajar sedikit setiap hari');
   await expect(student.getByText('Latihan matematika', { exact: true })).toHaveCount(2);
-  await student.locator('.item input[type="checkbox"]').check();
-  await student.locator('.sched select').first().selectOption({ label: 'Belajar' });
+  await student.getByRole('checkbox', { name: 'Latihan matematika', exact: true }).check();
+  await student.locator('.sw-week select').first().selectOption({ label: 'Belajar' });
   await expect(student.locator('#sync-status')).toHaveText('Semua perubahan tersimpan');
   await student.locator('[data-route="capaian"]:visible').first().click();
   await expect(student.getByRole('heading', { name: '100%', exact: true })).toBeVisible();
   await student.locator('[data-route="fokus"]:visible').first().click();
-  const phoneDistraction = student.locator('.opt label').filter({ hasText: 'HP' });
-  await phoneDistraction.click();
-  await expect(phoneDistraction.locator('input')).toBeChecked();
+  const phoneDistraction = student.getByRole('checkbox', { name: 'HP', exact: true });
+  await phoneDistraction.check();
+  await expect(phoneDistraction).toBeChecked();
   await student.locator('#tg').click();
   await expect(student.locator('#tg')).toContainText('Jeda');
   await student.locator('#tg').click();
@@ -138,7 +138,7 @@ test('siswa merencanakan belajar dan berkonsultasi dengan guru dari sesi berbeda
   ).toBeVisible();
   await student.setViewportSize({ width: 390, height: 844 });
   await student.locator('[data-route="rencana"]:visible').first().click();
-  await expect(student.locator('.tabbar')).toBeVisible();
+  await expect(student.locator('.cp-bottom-nav')).toBeVisible();
   await student.screenshot({
     path: 'test-results/mobile-planner.png',
     fullPage: true,

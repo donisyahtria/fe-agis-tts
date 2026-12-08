@@ -1,0 +1,104 @@
+{
+  "browser": "158.0.4370.61",
+  "language": "id",
+  "source": "isolated API fixture, 390x844, reduced motion for stable inspection",
+  "results": [
+    {
+      "role": "public",
+      "route": "home",
+      "scenario": "public-menu",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "route": "login-siswa",
+      "scenario": "help",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "route": "panduan",
+      "scenario": "reader",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "route": "panduan",
+      "scenario": "zoom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "route": "g-masuk",
+      "scenario": "menu",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".ds-button.ds-button--ghost[type=\"button\"]:nth-child(3) > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "a-pengguna",
+      "scenario": "editor",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "route": "a-sekolah",
+      "scenario": "validation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "route": "g-dasbor",
+      "scenario": "alarm",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

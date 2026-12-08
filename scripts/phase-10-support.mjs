@@ -96,6 +96,8 @@ export async function view(page, id, language = 'id') {
   await page.locator('main h1').waitFor();
   await page.waitForFunction(() => !document.querySelector('main .notice.loading'));
   await page.evaluate(() => document.fonts.ready);
+  // Resource completion can replace the root after loading disappears. Inspect the settled view.
+  await page.waitForLoadState('networkidle');
 }
 export async function geometry(page) {
   return page.evaluate(() => ({

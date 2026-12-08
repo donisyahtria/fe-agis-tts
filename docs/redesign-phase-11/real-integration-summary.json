@@ -1,0 +1,441 @@
+{
+  "source": "existing Express + dedicated local PostgreSQL; no interception",
+  "inventory": [
+    {
+      "role": "admin",
+      "view": "a-ringkasan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-siswa",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-sekolah",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-pengguna",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-laporan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-audit",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-panduan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-materi",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-ringkasan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-siswa",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-sekolah",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-pengguna",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-laporan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-audit",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-panduan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "admin",
+      "view": "a-materi",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-dasbor",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-kelas",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-masuk",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-jadwal",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-pengingat",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-refl",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-tl",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-konten",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-pertanyaan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-kebutuhan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-rekap",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "panduan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-akun",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-dasbor",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-kelas",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-masuk",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-jadwal",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-pengingat",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-refl",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-tl",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-konten",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-pertanyaan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-kebutuhan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-rekap",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "panduan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "guru",
+      "view": "g-akun",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "beranda",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "panduan",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "kenali",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "rencana",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "target-harian",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "fokus",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "capaian",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "rangkum",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "refleksi",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "hubungi",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "privasi",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "jadwal-bk",
+      "language": "id",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "beranda",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "panduan",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "kenali",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "rencana",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "target-harian",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "fokus",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "capaian",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "rangkum",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "refleksi",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "hubungi",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "privasi",
+      "language": "en",
+      "source": "real-backend"
+    },
+    {
+      "role": "siswa",
+      "view": "jadwal-bk",
+      "language": "en",
+      "source": "real-backend"
+    }
+  ],
+  "checks": [
+    {
+      "id": "HTTP-local cookie is HttpOnly, SameSite Strict, seven-day expiry; HTTPS Secure remains source-only",
+      "status": "passed"
+    },
+    {
+      "id": "33 private role destinations in ID/EN (32 unique plus shared guide)",
+      "status": "passed"
+    },
+    {
+      "id": "directory applied/draft/query/route/refresh parity",
+      "status": "passed"
+    },
+    {
+      "id": "real 409 native click rolls back, refresh/retry persists; same-school and cross-school IDOR denied",
+      "status": "passed"
+    },
+    {
+      "id": "all four independent consent pairs and withdrawal clear teacher UI after refresh",
+      "status": "passed"
+    },
+    {
+      "id": "consultation reply persisted and cross-school update denied",
+      "status": "passed"
+    },
+    {
+      "id": "real filtered XLSX and download authorization (ZIP structure validated separately)",
+      "status": "passed"
+    },
+    {
+      "id": "private note and goal persist after logout/login; teacher/admin do not receive private note",
+      "status": "passed"
+    },
+    {
+      "id": "deactivation invalidates real session, old protected DOM/draft removed, other-account draft empty",
+      "status": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "completedAt": "2026-12-08T11:42:25.358Z"
+}

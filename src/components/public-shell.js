@@ -131,7 +131,7 @@ export function publicTopbar() {
     )
     .join(
       '',
-    )}</div>${button({ label: publicText('Login', 'Log in'), onClick: chooseLogin })}</nav><button type="button" class="ds-button ds-button--ghost ds-button--icon cp-public-menu-toggle" aria-haspopup="dialog" aria-label="${publicText('Buka menu publik', 'Open public menu')}" ${bindAction('click', mobileMenu)}>${icon('ellipsis')}</button></div></div></header>`;
+    )}</div>${button({ label: publicText('Masuk', 'Login'), onClick: chooseLogin })}</nav><button type="button" class="ds-button ds-button--ghost ds-button--icon cp-public-menu-toggle" aria-haspopup="dialog" aria-label="${publicText('Buka menu publik', 'Open public menu')}" ${bindAction('click', mobileMenu)}>${icon('ellipsis')}</button></div></div></header>`;
 }
 
 // Passwords remain native input nodes during the same form's render. Never serialize them into drafts.

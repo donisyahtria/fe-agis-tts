@@ -65,11 +65,15 @@ export function resource(path, { freshOnEnter = false } = {}) {
           Object.assign(record, { status: 'error', data: null, error });
       })
       .finally(() => {
-        if (owner === identity() && appState.view === view && cache.get(path) === record)
+        if (owner === identity() && appState.view === record.view && cache.get(path) === record)
           renderApp();
       });
   }
-  return cache.get(path);
+  const record = cache.get(path);
+  // A shared in-flight resource can be read by another view before it completes.
+  // Notify that current consumer, retaining the owner/context and cache-identity guards.
+  record.view = appState.view;
+  return record;
 }
 
 /** Keadaan kosong berbeda dari server gagal; tidak mengisi angka contoh sebagai pengganti data. */

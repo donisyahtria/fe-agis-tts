@@ -1,6 +1,7 @@
 # Time to Study — UI/UX Redesign Brief
 
 ## 1. Objective
+
 Time to Study is an academic prototype of digital Bimbingan dan Konseling (BK) media for effective study strategies for high-school students (SMA). Its development serves an academic assignment; it is not intended as a commercial EdTech product.
 
 Redesign the entire existing application using **Calm Productivity**: minimal, warm, natural, focused, mature yet friendly for high-school students. This is the approved final visual identity. Complete every existing page while preserving all working features and user data.
@@ -8,6 +9,7 @@ Redesign the entire existing application using **Calm Productivity**: minimal, w
 Use the [original academic proposal](<references/New_Revisi_Proposal_ASYURA NUR AGISHA_UTS_PTBK.pdf>) and [original HTML](references/time-to-study.html) as references for academic alignment and original intent. The current repository defines actual features, routes, data and behavior to preserve. Do not blindly copy the prototype or silently remove existing functionality because it differs from a reference. Record proposal/implementation differences in the existing [requirements mapping](status-kebutuhan.md), using its links to historical audits and open decisions.
 
 ## 2. Non-negotiable constraints
+
 - Use the completed audit and existing instructions (including AGENTS.md); inspect affected architecture, routes, components, styles, dependencies and tests before relevant edits. Do not repeat the full audit without a new technical need.
 - Keep the current framework, build tooling, API contracts, auth/roles, database/schema, storage keys, permissions, business logic, validations and existing functionality. No migration, destructive reset, new backend or feature removal. Do not weaken privacy or role restrictions.
 - UX changes (navigation grouping, responsive layout, labels, modal presentation) are allowed if existing actions and destinations remain reachable. Preserve existing supported languages; do not silently remove functionality. Do not add fake stats or simulated features to production UI.
@@ -19,26 +21,29 @@ Use the [original academic proposal](<references/New_Revisi_Proposal_ASYURA NUR 
 - Follow the [release policy](UI_REDESIGN_RELEASE_POLICY.md) and [rollback runbook](UI_REDESIGN_ROLLBACK.md). Keep `main` as existing production and preserve `backup/ui-live-v1`; all redesign stays on `redesign/calm-productivity`. No checkout, commit, push or merge to `main`, backup deletion, force push or history rewrite. Do not change production deployment configuration. Use a [separate preview environment](UI_REDESIGN_PREVIEW_DEPLOYMENT.md); production release requires explicit owner approval after the entire redesign is approved. Visual approval is not production release approval.
 
 ## 3. Visual identity — Calm Productivity
+
 Visual references: calm editorial productivity tools, natural muted colors, clean education interfaces; inspired by the clarity of Notion and the warmth of Headspace, without copying their branding. Avoid playful rainbow palettes, strong gradients, glassmorphism, oversized shadows, excessive pills, and emoji-driven navigation.
 
 ### Color tokens (light theme)
-| Token | HEX | Usage |
-|---|---|---|
-| canvas | #F7F7F2 | App background |
-| surface | #FFFFFF | Main panels / forms |
-| primary | #284E40 | Main CTA / active accents |
-| primary-hover | #203F34 | Hover |
-| sage | #DCE7D5 | Selected states / subtle panels |
-| honey | #F4DB8B | Small warm accent / secondary emphasis |
-| text | #202923 | Primary text |
-| muted | #68746B | Supporting text (check contrast for actual use) |
-| border | #E1E5DC | Decorative dividers and subtle borders |
-| danger | #B42318 | Error/destructive action |
-| success | #38634A | Success / completion |
+
+| Token         | HEX     | Usage                                           |
+| ------------- | ------- | ----------------------------------------------- |
+| canvas        | #F7F7F2 | App background                                  |
+| surface       | #FFFFFF | Main panels / forms                             |
+| primary       | #284E40 | Main CTA / active accents                       |
+| primary-hover | #203F34 | Hover                                           |
+| sage          | #DCE7D5 | Selected states / subtle panels                 |
+| honey         | #F4DB8B | Small warm accent / secondary emphasis          |
+| text          | #202923 | Primary text                                    |
+| muted         | #68746B | Supporting text (check contrast for actual use) |
+| border        | #E1E5DC | Decorative dividers and subtle borders          |
+| danger        | #B42318 | Error/destructive action                        |
+| success       | #38634A | Success / completion                            |
 
 Use accessible contrast for every actual text/background pairing; strengthen input boundaries and focus rings as needed. Do not rely on color alone to communicate status. Primary buttons use white text on forest; honey backgrounds use dark text.
 
 ### Typography and geometry
+
 - Heading: Manrope; body/UI: Plus Jakarta Sans, with system sans-serif fallback. Reuse local fonts where possible.
 - Body 14–16px, secondary text 13–14px, page heading 28–32px desktop / 24–28px mobile, section heading 18–20px. Large landing headings 40–56px responsive.
 - Spacing: 4/8/12/16/24/32/48/64px. Content max-width around 1200px where suitable. Sidebar around 240–256px desktop. Mobile horizontal padding 16px.
@@ -47,6 +52,7 @@ Use accessible contrast for every actual text/background pairing; strengthen inp
 - Interaction: visible keyboard focus, labeled forms, accessible dialogs, hover/pressed/disabled/loading states, reduced-motion support, touch targets ~44px, no hover-only actions.
 
 ## 4. App shell and navigation
+
 Desktop: quiet white left sidebar, clear navigation groups, active sage state, top header with contextual title and profile, scrollable main area. Mobile: compact header + bottom navigation with at most 5 primary items (Beranda, Rencana, Fokus, Perkembangan, Menu); all other features available via Menu. No horizontally scrolling main navigation. Ensure mobile safe areas and avoid covering content.
 
 Student navigation suggestion: Beranda; Panduan Belajar; Rencana Belajar; Mode Fokus; Catatan Belajar (Rangkum & Ulang); Perkembangan (Kenali Kebiasaan, Pencapaian Mingguan, Refleksi Mingguan); Hubungi Guru BK; Pengaturan & Privasi. These are labels/groupings, not a request to delete existing pages or change routes unnecessarily.
@@ -54,6 +60,7 @@ Student navigation suggestion: Beranda; Panduan Belajar; Rencana Belajar; Mode F
 Teacher navigation: Dashboard; Kelola Kelas; Kotak Masuk; Jadwal Konseling; Refleksi Siswa; Tindak Lanjut; Kelola Konten; Rekap Kebutuhan; Pengaturan Akun. Preserve existing admin/owner functions and access controls.
 
 ## 5. Page-by-page direction
+
 - Landing: editorial hero with simple study illustration, clear headline (e.g. 'Belajar lebih tenang, satu langkah setiap hari'), primary student CTA, secondary teacher CTA, concise benefits, guide preview, privacy/ethics notice, footer. Keep all existing content accessible.
 - Login/register: shared clean auth layout with role selection, split illustration/form on desktop, single column mobile. Preserve validation, forgot-password behavior, role and account flows; present demo access distinctly if it exists.
 - Student dashboard: greeting/date, one dominant next-action panel, today's agenda with checkboxes and priority, weekly progress using real existing data, subtle tips. No invented charts. Show useful empty states and clear CTA for new users.
@@ -69,9 +76,10 @@ Teacher navigation: Dashboard; Kelola Kelas; Kotak Masuk; Jadwal Konseling; Refl
 - Global: unify buttons, inputs, tabs, cards, badges, dialogs, toasts, empty/error/loading states, responsive tables, focus and keyboard navigation. Respect actual application functionality; do not add controls that do nothing.
 
 ## 6. Execution order
+
 The numbered steps below describe working practices, not phase identifiers. The canonical [implementation roadmap](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi) preserves all phases separately: **Phase 07.1 — Student Workspace UX Refinement; Phase 08 — Teacher & Admin Workspace; Phase 09 — UI Components & Interaction; Phase 10 — Responsive & Accessibility; Phase 11 — Quality Assurance; Phase 12 — Final Release & Academic Handover**. Do not merge or delete these phases.
 
-Status as of 8 December 2026: Phase 09 has final visual approval through the Phase 10 instruction. Its committed/pushed checkpoint `2f3fe7d` was verified locally and against the remote before Phase 10. Responsive/accessibility implementation, verification and limitations are recorded in the [Phase 10 report](UI_REDESIGN_PHASE_10.md); final owner review remains required. Phase 11 has not started. Do not commit, push, merge or deploy automatically. Visual approval is not production release approval.
+Status as of 8 December 2026: Phase 10 has final visual approval through the Phase 11 instruction. Its committed/pushed checkpoint `e8618a5` and a clean frontend working tree were verified against the remote before QA. [Phase 11](UI_REDESIGN_PHASE_11.md) records fixture regression separately from existing-backend integration on a disposable local PostgreSQL test database, permission/persistence evidence and pending manual/HTTPS/academic checks. Source changes remain frontend-only. Phase 12 has not started. Do not commit, push, merge or deploy automatically. Visual approval is not production release approval.
 
 1. Use the completed Phase 01 audit, route/feature inventory, baseline results, risk mapping and implementation plan. Update affected findings when evidence changes; do not repeat the full discovery for this scope alignment.
 2. Build shared theme/tokens, UI primitives and responsive app shell. Apply to representative student dashboard; verify before propagating.
@@ -80,6 +88,7 @@ Status as of 8 December 2026: Phase 09 has final visual approval through the Pha
 5. Report files changed, feature parity checklist, verification results, remaining gaps and any decisions requiring approval.
 
 ## 7. Acceptance criteria
+
 - Consistent Calm Productivity look across every reachable screen, desktop and mobile.
 - No old purple/bright multicolor theme or excessive emoji UI remains unless meaningful to content.
 - All existing features, routes, authentication, permissions and data remain intact.

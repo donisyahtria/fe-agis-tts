@@ -1,0 +1,17 @@
+{
+  "source": "real QA API /admin/reports/export filtered to synthetic school",
+  "zipCRCValid": true,
+  "xmlValid": true,
+  "header": [
+    "Sekolah",
+    "Total konsultasi",
+    "Baru",
+    "Diproses",
+    "Selesai"
+  ],
+  "dataRows": 1,
+  "totalConsultations": 1,
+  "numericZerosRetained": true,
+  "noConsultationOrReflectionBody": true,
+  "sha256": "9dd3410f5337145a77244ea90779e6a036b720bbe221a15bdfe3384c766b9e8d"
+}

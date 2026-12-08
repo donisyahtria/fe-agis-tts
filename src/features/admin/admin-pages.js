@@ -62,8 +62,11 @@ function filterForm({ users = false, dates = false, audit = false } = {}) {
         select(
           'role',
           L('Peran', 'Role'),
-          [['', L('Semua peran', 'All roles')], ...roleNames()],
-          filters.role,
+          appState.view === 'a-siswa'
+            ? roleNames().filter(([role]) => role === 'siswa')
+            : [['', L('Semua peran', 'All roles')], ...roleNames()],
+          appState.view === 'a-siswa' ? 'siswa' : filters.role,
+          appState.view === 'a-siswa' ? 'disabled' : '',
         ) +
         select(
           'status',

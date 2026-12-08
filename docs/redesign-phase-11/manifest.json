@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-12-08T12:08:48.495Z",
+  "source": "Accepted Phase 11 real backend/isolated PostgreSQL baseline plus QA11-05 frontend fixture closure; no production data or credentials",
+  "screenshots": [
+    {
+      "file": "real-consent-withdrawn.png",
+      "source": "real frontend/backend + synthetic accounts in disposable PostgreSQL",
+      "role": "guru",
+      "language": "id",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "image": {
+        "width": 1280,
+        "height": 1006
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T11:42:13.360Z"
+    },
+    {
+      "file": "real-consultation-reply.png",
+      "source": "real frontend/backend + synthetic accounts in disposable PostgreSQL",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "image": {
+        "width": 1280,
+        "height": 1902
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T11:42:15.972Z"
+    },
+    {
+      "file": "real-goal-persistence.png",
+      "source": "real frontend/backend + synthetic accounts in disposable PostgreSQL",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "image": {
+        "width": 1280,
+        "height": 1592
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T11:42:06.846Z"
+    },
+    {
+      "file": "real-mobile-planner.png",
+      "source": "real frontend/backend + synthetic accounts in disposable PostgreSQL",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 1384
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T11:42:52.579Z"
+    },
+    {
+      "file": "real-session-denied.png",
+      "source": "real frontend/backend + synthetic accounts in disposable PostgreSQL",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T11:42:22.820Z",
+      "historicalBeforeVisualRefinement": true,
+      "presentationSupersededBy": [
+        "access-guard-1440-id.png",
+        "access-guard-390-id.png",
+        "access-guard-360-en.png"
+      ]
+    },
+    {
+      "file": "real-teacher-reflections.png",
+      "source": "real frontend/backend + synthetic accounts in disposable PostgreSQL",
+      "role": "guru",
+      "language": "id",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "image": {
+        "width": 1280,
+        "height": 1005
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T11:42:52.982Z"
+    },
+    {
+      "file": "access-guard-1440-id.png",
+      "source": "QA11-05 isolated frontend API fixture 401; not a new real-backend integration capture",
+      "browser": "WebKit",
+      "role": "unverified session; no protected shell",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T12:38:43.798Z",
+      "phase": "11 final review closure"
+    },
+    {
+      "file": "access-guard-390-id.png",
+      "source": "QA11-05 isolated frontend API fixture 401; not a new real-backend integration capture",
+      "browser": "WebKit",
+      "role": "unverified session; no protected shell",
+      "language": "id",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 910
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T12:38:56.262Z",
+      "phase": "11 final review closure"
+    },
+    {
+      "file": "access-guard-360-en.png",
+      "source": "QA11-05 isolated frontend API fixture 401; not a new real-backend integration capture",
+      "browser": "WebKit",
+      "role": "unverified session; no protected shell",
+      "language": "en",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "image": {
+        "width": 360,
+        "height": 882
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T12:39:02.648Z",
+      "phase": "11 final review closure"
+    }
+  ],
+  "files": [
+    {
+      "file": "access-guard-1440-id.png",
+      "sha256": "f34b8b9c463c7c5b07f71a154e7f70f719320b89e9be0caae86109f9e6502f79"
+    },
+    {
+      "file": "access-guard-360-en.png",
+      "sha256": "e67b20b9a81bb48a946799bc93adcecf98d0d7a1d6f30bc18e1cd1c614388383"
+    },
+    {
+      "file": "access-guard-390-id.png",
+      "sha256": "095292d012c7173015e714ace72a255ab5fa6bc2c59354ae14fd122077f7db15"
+    },
+    {
+      "file": "access-guard-verification.json",
+      "sha256": "dc219beb7359be4b034fe7d3d9c60f96235ea022f96a4f7b73f2fdc2cdecf117"
+    },
+    {
+      "file": "axe-en-results.json",
+      "sha256": "2586ed3ba3eb0944c38a8b849003f338cec54955f180a37c0f3859ec9ad155c9"
+    },
+    {
+      "file": "axe-id-results.json",
+      "sha256": "44d398f1d2ba44d1e629315a39be7e43be9935610403633168cf6be9d3a160dc"
+    },
+    {
+      "file": "environment-verification.json",
+      "sha256": "51a3f8a9a249adfdd689391f5a2def667b6372c5ab7ddf8013f492345b24d98c"
+    },
+    {
+      "file": "export-verification.json",
+      "sha256": "b78ec45896f7fe48c3405dde52143cac6291f600a06d6ed0d1d0862451880326"
+    },
+    {
+      "file": "overlay-axe-results.json",
+      "sha256": "77d618f1f220170a896d0d4c28608544eba35b5f3ec287412c492df233542144"
+    },
+    {
+      "file": "real-consent-withdrawn.png",
+      "sha256": "c32e5ff19c4f830d27f999fdd387a9cdee4a2f31c7b50272488a821ce528d42b"
+    },
+    {
+      "file": "real-consultation-reply.png",
+      "sha256": "56c54d62d7a1a7c824b199d3641fc085dd127dfdde1b8d227460aeaea136278f"
+    },
+    {
+      "file": "real-export.xlsx",
+      "sha256": "9dd3410f5337145a77244ea90779e6a036b720bbe221a15bdfe3384c766b9e8d"
+    },
+    {
+      "file": "real-goal-persistence.png",
+      "sha256": "d00b23479a3ff2942ecabf51967c0fc9eed1c7f42dfc3e20b0325adfd163f3a8"
+    },
+    {
+      "file": "real-integration-summary.json",
+      "sha256": "921c5befde0c3fcd8d5c3d8c1bc30352014f965e3db72d42a7e625e4d6e81507"
+    },
+    {
+      "file": "real-mobile-planner.png",
+      "sha256": "701b55329d94277385efc52e86cbd3d86dd70e7110b65bb1c1e1e816d2dd0fdb"
+    },
+    {
+      "file": "real-session-denied.png",
+      "sha256": "d362bb2b5cbfc200bc32d36d8f46b98378671496cb711eec8b8a4ab2d5c2e6b4"
+    },
+    {
+      "file": "real-teacher-reflections.png",
+      "sha256": "1cd67c918f49ffb2b97bf3ba7ec22341c4bab9e735b3ed76328c13b8b9adbae6"
+    },
+    {
+      "file": "verification-summary.json",
+      "sha256": "a3d6113e941e2b9654c49e39d51a39aef02bcd706ceeba15a1c2e0edd8291c55"
+    }
+  ],
+  "updatedAt": "2026-12-08T12:39:21.345Z"
+}

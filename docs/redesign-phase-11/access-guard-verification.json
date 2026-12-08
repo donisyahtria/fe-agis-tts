@@ -1,0 +1,984 @@
+{
+  "issue": "QA11-05",
+  "verifiedAt": "2026-12-08T12:39:21.345Z",
+  "status": "CLOSED",
+  "source": "Isolated frontend API fixtures only; no backend or production database used for closure",
+  "sourceChanges": [
+    "src/app/router.js",
+    "src/main.js",
+    "src/styles/access-recovery.css"
+  ],
+  "presentationOnly": true,
+  "existingRecoveryHref": "/",
+  "recoveryBehaviorChanged": false,
+  "protectedShellRemainsExcluded": true,
+  "suites": [
+    {
+      "name": "targeted",
+      "startTime": "2026-12-08T12:34:52.208Z",
+      "duration": 132728.524,
+      "expected": 38,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": 0,
+      "cases": [
+        {
+          "file": "access-cache.spec.js",
+          "title": "401 json: clears all resource handles, hides private views/dialogs and requires a verified state",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "401 html: clears all resource handles, hides private views/dialogs and requires a verified state",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "401 malformed-json: clears all resource handles, hides private views/dialogs and requires a verified state",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "401 null-json: clears all resource handles, hides private views/dialogs and requires a verified state",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "403: denied or unavailable agenda cannot return through a later transient failure",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "404: denied or unavailable agenda cannot return through a later transient failure",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "410: denied or unavailable agenda cannot return through a later transient failure",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "501: denied or unavailable agenda cannot return through a later transient failure",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "505: denied or unavailable agenda cannot return through a later transient failure",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "0: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "408: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "429: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "500: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "502: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "503: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "504: explicitly transient failure keeps only read-only last known agenda",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "account: owner change clears cached handles, snapshots, drafts, dialogs and late responses",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "school: owner change clears cached handles, snapshots, drafts, dialogs and late responses",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "role with same id: owner change clears cached handles, snapshots, drafts, dialogs and late responses",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "an old in-flight state response cannot replace a newer account state",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "protected JSON and report requests use no-store and keep same-origin credentials",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-cache.spec.js",
+          "title": "401 from a non-JSON report response also invalidates protected presentation without downloading",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before verified shell",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before public entry",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "work-credits.spec.js",
+          "title": "kredit, kontribusi, ketentuan, histori dan bahasa dapat dibaca pada desktop/ponsel",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "work-credits.spec.js",
+          "title": "halaman identitas dapat direfresh dalam sesi siswa dan kembali ke beranda perannya",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "work-credits.spec.js",
+          "title": "halaman identitas dapat direfresh dalam sesi guru dan kembali ke beranda perannya",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "work-credits.spec.js",
+          "title": "halaman identitas dapat direfresh dalam sesi admin dan kembali ke beranda perannya",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "startTime": "2026-12-08T12:29:42.103Z",
+      "duration": 32611.399999999998,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": 0,
+      "cases": [
+        {
+          "file": "component-interactions.spec.js",
+          "title": "late editor completion cannot dismiss a new context dialog or emit success",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "component-interactions.spec.js",
+          "title": "feedback clears on identity and resource denial; obsolete responses cannot add a toast",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "responsive-accessibility.spec.js",
+          "title": "protected content 401 disappears from DOM, input values and accessibility tree",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "responsive-accessibility.spec.js",
+          "title": "protected content 403 disappears from DOM, input values and accessibility tree",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "responsive-accessibility.spec.js",
+          "title": "protected content 404 disappears from DOM, input values and accessibility tree",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "responsive-accessibility.spec.js",
+          "title": "protected content 410 disappears from DOM, input values and accessibility tree",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        },
+        {
+          "file": "responsive-accessibility.spec.js",
+          "title": "role/owner change clears stale feedback from live regions and accessible names",
+          "browser": "Edge (frontend config)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "cross-browser",
+      "startTime": "2026-12-08T12:34:39.767Z",
+      "duration": 273276.853,
+      "expected": 36,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": 0,
+      "cases": [
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before verified shell",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before verified shell",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before verified shell",
+          "browser": "WebKit",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before public entry",
+          "browser": "Edge",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before public entry",
+          "browser": "Firefox",
+          "status": "passed"
+        },
+        {
+          "file": "access-guard.spec.js",
+          "title": "QA11-05 recovery reload checks server state before public entry",
+          "browser": "WebKit",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "accessCacheCases": 22,
+  "axe": {
+    "scans": 40,
+    "violations": 0,
+    "incompleteRetained": true,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa",
+      "wcag22aa",
+      "best-practice"
+    ],
+    "firefoxIsolation": "ARIA and axe checks use separate Firefox processes with identical fixture setup, language and viewport; no rule exclusions or legacy mode",
+    "notWcagCertification": true,
+    "results": [
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "targeted",
+        "browser": "Edge (frontend config)",
+        "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 1440x900 id: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 1440x900 en: calm fallback, no protected shell, accessible recovery",
+        "width": 1440,
+        "height": 900,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 768x1024 id: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 768x1024 en: calm fallback, no protected shell, accessible recovery",
+        "width": 768,
+        "height": 1024,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 390x844 id: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 390x844 en: calm fallback, no protected shell, accessible recovery",
+        "width": 390,
+        "height": 844,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 360x800 id: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 360x800 en: calm fallback, no protected shell, accessible recovery",
+        "width": 360,
+        "height": 800,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 320x568 id: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "id",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Edge",
+        "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "Firefox",
+        "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "suite": "cross-browser",
+        "browser": "WebKit",
+        "title": "QA11-05 320x568 en: calm fallback, no protected shell, accessible recovery",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "violations": [],
+        "incomplete": []
+      }
+    ]
+  },
+  "build": {
+    "passed": true,
+    "modules": 85,
+    "jsKB": 230.16,
+    "jsGzipKB": 78.62,
+    "cssKB": 104.58,
+    "cssGzipKB": 19.72
+  },
+  "localRelease": {
+    "passed": true,
+    "cloudVerified": false
+  },
+  "previousSuitesNotRerun": [
+    "Accepted full fixture baseline 283",
+    "Accepted cross-browser baseline 60",
+    "Backend baseline 12",
+    "Real backend E2E 3 including actual session denial",
+    "Unit 8",
+    "Archive exporter 2",
+    "Dependency audits",
+    "Previous 164 product-wide axe scans"
+  ],
+  "realIntegrationNotRepeatedReason": "Only presentation changed; access guard and recovery behavior unchanged. Previously accepted isolated real session-denial evidence retained.",
+  "failedToolingAttemptsExcluded": true,
+  "phaseProgression": "READY FOR PHASE 12",
+  "productionReleaseReadiness": "CONDITIONAL",
+  "phase12Started": false,
+  "productionReleaseAuthorized": false
+}

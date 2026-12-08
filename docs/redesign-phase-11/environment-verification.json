@@ -1,0 +1,42 @@
+{
+  "backendBaseline": {
+    "mode": "backend-tests",
+    "host": "localhost",
+    "port": 5432,
+    "database": "tts_qa11_10716_f7e5ac94b5a5",
+    "createdByRunner": true,
+    "sourceDatabaseNeverMutated": true,
+    "allDatabaseVariablesOverridden": true,
+    "frontend": "http://localhost:5181",
+    "backend": "http://127.0.0.1:3011",
+    "seedDemo": false,
+    "existingTool": "node --test tests/*.test.js",
+    "startedAt": "2026-12-08T11:10:39.695Z",
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T11:11:04.068Z",
+    "databaseRemoved": true
+  },
+  "realIntegration": {
+    "mode": "serve",
+    "host": "localhost",
+    "port": 5432,
+    "database": "tts_qa11_5348_fb61531f178f",
+    "createdByRunner": true,
+    "sourceDatabaseNeverMutated": true,
+    "allDatabaseVariablesOverridden": true,
+    "frontend": "http://localhost:5181",
+    "backend": "http://127.0.0.1:3011",
+    "seedDemo": false,
+    "existingTool": "scripts/prepare-e2e.mjs",
+    "startedAt": "2026-12-08T11:38:49.587Z",
+    "exitCode": 0,
+    "finishedAt": "2026-12-08T11:45:54.950Z",
+    "databaseRemoved": true
+  },
+  "cleanup": {
+    "host": "localhost",
+    "port": 5432,
+    "remainingQaDatabases": 0,
+    "verifiedAt": "2026-12-08T11:47:30.579Z"
+  }
+}
