@@ -50,7 +50,7 @@ export function draft(content, key) {
 }
 export const linkTo = (view, label) =>
   button({ label, variant: 'ghost', icon: 'arrow-right', onClick: () => navigateFromShell(view) });
-export function studentDialog(title, body, actions = '') {
+export function studentDialog(title, body, actions = '', { initialFocus = 'container' } = {}) {
   openModal(
     dialogFrame({
       title,
@@ -61,7 +61,7 @@ export function studentDialog(title, body, actions = '') {
       headingClass: 'sw-dialog-heading',
       actionsClass: 'sw-actions',
     }),
-    { className: 'sw-modal', lockScroll: true, inertBackground: true, initialFocus: 'container' },
+    { className: 'sw-modal', lockScroll: true, inertBackground: true, initialFocus },
   );
 }
 

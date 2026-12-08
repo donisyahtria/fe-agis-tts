@@ -6,7 +6,7 @@
  * Panduan urutan baca: docs/alur-frontend.md (dari root repo ini).
  */
 import { query } from '../lib/dom.js';
-import { mountEvents } from '../lib/events.js';
+import { mountEvents, currentActionTrigger } from '../lib/events.js';
 import { closeActiveDialog } from './ui/interactions.js';
 let returnFocus = null;
 let savedOverflow;
@@ -22,7 +22,7 @@ function openModal(
 ) {
   closeActiveDialog();
   closeModal();
-  returnFocus = document.activeElement;
+  returnFocus = currentActionTrigger() || document.activeElement;
   restoreMainFocus = inertBackground;
   const m = document.createElement('div');
   m.className = `modal ${className}`.trim();
@@ -57,9 +57,9 @@ function openModal(
     if (event.key === 'Tab') {
       const elements = [
         ...card.querySelectorAll(
-          'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]',
+          'button:not(:disabled),input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])',
         ),
-      ].filter((el) => el.getClientRects().length);
+      ].filter((el) => el.getClientRects().length && el.tabIndex >= 0);
       if (!elements.length) {
         event.preventDefault();
         card.focus();
@@ -81,7 +81,7 @@ function openModal(
   if (initialFocus === 'container') {
     card.focus({ preventScroll: true });
     card.scrollTop = 0;
-  } else (card.querySelector('input,select,textarea,button') || card).focus();
+  } else (card.querySelector(initialFocus || 'input,select,textarea,button') || card).focus();
 }
 /**
  * Hapus elemen #md jika ada. Ini tidak memanggil renderApp() atau menyimpan perubahan.

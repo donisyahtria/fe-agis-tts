@@ -96,7 +96,7 @@ export function staffFilters(content, summary, key = appState.view) {
   const expanded = filterPanels.get(key) ?? !window.matchMedia('(max-width: 767px)').matches;
   return `<details class="mw-filter-panel" data-staff-filter="${safe(key)}" ${expanded ? 'open' : ''}><summary><strong>${L('Filter', 'Filters')}</strong><span>${safe(summary)}</span></summary>${content}</details>`;
 }
-export function staffDialog(title, content) {
+export function staffDialog(title, content, { initialFocus = 'container' } = {}) {
   openModal(
     dialogFrame({
       title,
@@ -106,7 +106,7 @@ export function staffDialog(title, content) {
       className: 'mw mw-dialog',
       headingClass: 'mw-dialog-heading',
     }),
-    { className: 'mw-modal', lockScroll: true, inertBackground: true, initialFocus: 'container' },
+    { className: 'mw-modal', lockScroll: true, inertBackground: true, initialFocus },
   );
 }
 

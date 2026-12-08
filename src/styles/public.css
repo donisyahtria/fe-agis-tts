@@ -116,7 +116,9 @@ body.calm-public::before {
   display: none;
 }
 .cp-public-skip {
-  position: absolute;
+  position: fixed;
+  top: 8px;
+  left: 16px;
   transform: translateY(-200%);
   background: var(--ds-surface);
   padding: 12px;
@@ -129,6 +131,9 @@ body.calm-public::before {
 }
 .cp-public section[id] {
   scroll-margin-top: 100px;
+}
+.cp-public[id] {
+  scroll-margin-top: 128px;
 }
 .cp-public-hero {
   display: grid;

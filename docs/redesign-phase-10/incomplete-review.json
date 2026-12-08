@@ -1,0 +1,747 @@
+{
+  "method": "Actual local scroll, computed foreground/fill, nearest solid ancestor background, opacity and sRGB ratio. Supplemental DOM review, not screen reader or exhaustive pixel audit.",
+  "samples": [
+    {
+      "role": "siswa",
+      "route": "hubungi",
+      "width": 390,
+      "target": [
+        ".sw-task > div > h3"
+      ],
+      "text": "Diskusi strategi belajar",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "H3"
+    },
+    {
+      "role": "siswa",
+      "route": "hubungi",
+      "width": 390,
+      "target": [
+        ".sw-task > div > .ds-muted"
+      ],
+      "text": "8 Desember 2026 · 15:30",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "P"
+    },
+    {
+      "role": "guru",
+      "route": "g-pengingat",
+      "width": 1440,
+      "target": [
+        ".d"
+      ],
+      "text": "✕",
+      "foreground": "rgb(180, 35, 24)",
+      "background": "rgb(252, 238, 234)",
+      "opacity": 1,
+      "ratio": 5.809481669755297,
+      "tag": "BUTTON"
+    },
+    {
+      "role": "guru",
+      "route": "g-tl",
+      "width": 1440,
+      "target": [
+        ".item:nth-child(1) > .d.sm.btn"
+      ],
+      "text": "✕",
+      "foreground": "rgb(180, 35, 24)",
+      "background": "rgb(252, 238, 234)",
+      "opacity": 1,
+      "ratio": 5.809481669755297,
+      "tag": "BUTTON"
+    },
+    {
+      "role": "guru",
+      "route": "g-tl",
+      "width": 1440,
+      "target": [
+        ".done > .d.sm.btn"
+      ],
+      "text": "✕",
+      "foreground": "rgb(180, 35, 24)",
+      "background": "rgb(252, 238, 234)",
+      "opacity": 1,
+      "ratio": 5.809481669755297,
+      "tag": "BUTTON"
+    },
+    {
+      "role": "guru",
+      "route": "g-pengingat",
+      "width": 390,
+      "target": [
+        ".d"
+      ],
+      "text": "✕",
+      "foreground": "rgb(180, 35, 24)",
+      "background": "rgb(252, 238, 234)",
+      "opacity": 1,
+      "ratio": 5.809481669755297,
+      "tag": "BUTTON"
+    },
+    {
+      "role": "guru",
+      "route": "g-tl",
+      "width": 390,
+      "target": [
+        ".item:nth-child(1) > .d.sm.btn"
+      ],
+      "text": "✕",
+      "foreground": "rgb(180, 35, 24)",
+      "background": "rgb(252, 238, 234)",
+      "opacity": 1,
+      "ratio": 5.809481669755297,
+      "tag": "BUTTON"
+    },
+    {
+      "role": "guru",
+      "route": "g-tl",
+      "width": 390,
+      "target": [
+        ".done > .d.sm.btn"
+      ],
+      "text": "✕",
+      "foreground": "rgb(180, 35, 24)",
+      "background": "rgb(252, 238, 234)",
+      "opacity": 1,
+      "ratio": 5.809481669755297,
+      "tag": "BUTTON"
+    },
+    {
+      "role": "guru",
+      "route": "g-pertanyaan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(3)"
+      ],
+      "text": "1",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "guru",
+      "route": "g-pertanyaan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(4)"
+      ],
+      "text": "Aktif",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "guru",
+      "route": "g-pertanyaan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(3)"
+      ],
+      "text": "1",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "guru",
+      "route": "g-pertanyaan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(4)"
+      ],
+      "text": "Aktif",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "guru",
+      "route": "g-pertanyaan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(3) > td:nth-child(3)"
+      ],
+      "text": "1",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "guru",
+      "route": "g-pertanyaan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(3) > td:nth-child(4)"
+      ],
+      "text": "Aktif",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"75.71428571428572\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"75.71428571428572\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-02",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"167.14285714285714\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"167.14285714285714\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-03",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"258.57142857142856\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"258.57142857142856\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-04",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"350\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"350\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-05",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"441.42857142857144\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"441.42857142857144\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-06",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"532.8571428571429\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"532.8571428571429\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-07",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[y=\"50\"]"
+      ],
+      "text": "2",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 1440,
+      "target": [
+        "text[x=\"624.2857142857142\"][y=\"230\"] > .mw-chart-date-desktop"
+      ],
+      "text": "12-08",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"75.71428571428572\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"75.71428571428572\"][y=\"230\"] > .mw-chart-date-mobile"
+      ],
+      "text": "02",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"258.57142857142856\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"258.57142857142856\"][y=\"230\"] > .mw-chart-date-mobile"
+      ],
+      "text": "04",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"441.42857142857144\"][y=\"190\"]"
+      ],
+      "text": "0",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"441.42857142857144\"][y=\"230\"] > .mw-chart-date-mobile"
+      ],
+      "text": "06",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[y=\"50\"]"
+      ],
+      "text": "2",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "text"
+    },
+    {
+      "role": "admin",
+      "route": "a-ringkasan",
+      "width": 390,
+      "target": [
+        "text[x=\"624.2857142857142\"][y=\"230\"] > .mw-chart-date-mobile"
+      ],
+      "text": "08",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "tspan"
+    },
+    {
+      "role": "admin",
+      "route": "a-sekolah",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(4)"
+      ],
+      "text": "1",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-sekolah",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(5)"
+      ],
+      "text": "Aktif",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-sekolah",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(4)"
+      ],
+      "text": "0",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-sekolah",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(5)"
+      ],
+      "text": "Aktif",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-laporan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(3)"
+      ],
+      "text": "1",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-laporan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(4)"
+      ],
+      "text": "0",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-laporan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(5)"
+      ],
+      "text": "0",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-laporan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(3)"
+      ],
+      "text": "0",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-laporan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(4)"
+      ],
+      "text": "0",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-laporan",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(5)"
+      ],
+      "text": "0",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-audit",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(2)"
+      ],
+      "text": "Admin Pratinjau",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-audit",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(4)"
+      ],
+      "text": "Periksa produk",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-audit",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(2)"
+      ],
+      "text": "Admin Pratinjau",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-audit",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(4)"
+      ],
+      "text": "materials.update",
+      "foreground": "rgb(32, 41, 35)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 14.969416182086261,
+      "tag": "TD"
+    },
+    {
+      "role": "admin",
+      "route": "a-materi",
+      "width": 390,
+      "target": [
+        "a[target=\"_blank\"]"
+      ],
+      "text": "Buka tautan",
+      "foreground": "rgb(40, 78, 64)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 9.316720474896215,
+      "tag": "A"
+    },
+    {
+      "role": "admin",
+      "route": "a-materi",
+      "width": 390,
+      "target": [
+        "tr:nth-child(1) > td:nth-child(3) > .muted"
+      ],
+      "text": "Tautan contoh untuk demonstrasi; bukan sumber akademik.",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "P"
+    },
+    {
+      "role": "admin",
+      "route": "a-materi",
+      "width": 390,
+      "target": [
+        "tr:nth-child(2) > td:nth-child(3) > .muted"
+      ],
+      "text": "Materi tambahan memerlukan peninjauan ahli sebelum digunakan sebagai bukti kelayakan.",
+      "foreground": "rgb(104, 116, 107)",
+      "background": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "ratio": 4.884771653896376,
+      "tag": "P"
+    }
+  ]
+}

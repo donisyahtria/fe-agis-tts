@@ -167,7 +167,12 @@ export function appShell(body, { onRefresh = manualRefresh } = {}) {
   }
   const primary = mobileNavigation[role];
   return `<div class="cp-shell ds-root" data-compact="${compact}">
-    <a class="cp-skip" href="#app-main">${text('Langsung ke konten', 'Skip to content')}</a>
+    <a class="cp-skip" href="#app-main" ${bindAction('click', (event) => {
+      event.preventDefault();
+      const main = document.getElementById('app-main');
+      main?.focus({ preventScroll: true });
+      main?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    })}>${text('Langsung ke konten', 'Skip to content')}</a>
     <aside class="side cp-sidebar" aria-label="${text('Sidebar aplikasi', 'Application sidebar')}">
       <button type="button" class="cp-brand" data-route="${nav[0].view}" aria-label="Time to Study" ${bindAction('click', () => go(nav[0].view))}>${icon('leaf')}<span>Time to Study<small>${text('Ruang untuk bertumbuh', 'Room to grow')}</small></span></button>
       <button type="button" class="cp-collapse" aria-expanded="${!compact}" aria-label="${text(compact ? 'Perluas sidebar' : 'Perkecil sidebar', compact ? 'Expand sidebar' : 'Collapse sidebar')}" ${bindAction('click', collapse)}>${icon(compact ? 'chevron-right' : 'chevron-left')}</button>

@@ -71,7 +71,9 @@ body.calm-app::before {
 }
 .cp-brand > span {
   font: 700 17px/1.4 var(--ds-font-heading);
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .cp-brand small {
   display: block;

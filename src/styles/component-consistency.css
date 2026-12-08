@@ -184,12 +184,28 @@ body:is(.calm-app, .calm-public) .notice.error,
 .notice.loading > .ds-icon {
   animation: cp-component-spin var(--ds-duration-spin) linear infinite;
 }
+/* Keep retry distinct from the preceding alert without changing its resource callback. */
+body:is(.calm-app, .calm-public) .notice.error + .btn {
+  margin-top: var(--ds-space-3);
+}
+.cp-spotlight :focus-visible,
+.sw-focus-stage :focus-visible {
+  outline-color: var(--ds-honey) !important;
+}
+@media (max-width: 767px) {
+  body:is(.calm-app, .calm-public) :is(.sw, .mw, .cp-auth, .modal) :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}
 @keyframes cp-component-spin {
   to {
     transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .modal *,
   .toast,
   .notice,

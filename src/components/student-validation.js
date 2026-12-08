@@ -60,6 +60,32 @@ function clear(control) {
     }
   }
 }
+// Localize the inline explanation only. Native validity/constraints and browser popup stay intact.
+function nativeMessage(control) {
+  const state = control.validity;
+  if (state.valueMissing) return L('Lengkapi isian ini.', 'Please complete this field.');
+  if (state.typeMismatch && control.type === 'email')
+    return L('Masukkan alamat email yang valid.', 'Enter a valid email address.');
+  if (state.typeMismatch && control.type === 'url')
+    return L('Masukkan alamat web yang valid.', 'Enter a valid web address.');
+  if (state.tooShort)
+    return L(
+      `Gunakan minimal ${control.minLength} karakter.`,
+      `Use at least ${control.minLength} characters.`,
+    );
+  if (state.tooLong)
+    return L(
+      `Gunakan maksimal ${control.maxLength} karakter.`,
+      `Use at most ${control.maxLength} characters.`,
+    );
+  if (state.rangeUnderflow)
+    return L(`Masukkan nilai minimal ${control.min}.`, `Enter a value of at least ${control.min}.`);
+  if (state.rangeOverflow)
+    return L(`Masukkan nilai maksimal ${control.max}.`, `Enter a value of at most ${control.max}.`);
+  if (state.patternMismatch || state.stepMismatch || state.badInput)
+    return L('Periksa format atau nilai isian ini.', 'Check the format or value of this field.');
+  return control.validationMessage;
+}
 export function mountStudentValidation(root) {
   const nativeInvalid = (event) => {
     const control = event.target;
@@ -76,7 +102,7 @@ export function mountStudentValidation(root) {
       control.after(error);
     }
     error.dataset.studentValidation = '';
-    associate(control, control.validationMessage, error);
+    associate(control, nativeMessage(control), error);
   };
   root.addEventListener('invalid', nativeInvalid, true);
   root.addEventListener('input', (event) => {

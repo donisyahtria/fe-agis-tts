@@ -87,12 +87,18 @@ function triggerSystemAlert(title, body, soundType = 'bell') {
     } catch (e) {}
   }
   const content = `<div class="cp-alarm"><span class="cp-alarm-icon" aria-hidden="true">${icon('clock')}</span><p class="sw-alarm-message">${escapeHtml(body)}</p><p class="ds-help">${L('Pengingat bergantung pada tab yang terbuka. Browser dapat membatasi suara dan notifikasi.', 'Reminders depend on an open tab. Your browser may limit sounds and notifications.')}</p></div>`;
-  const actions = uiButton({ label: L('OK, Mengerti', 'OK, understood'), onClick: closeModal });
+  const actions = uiButton({
+    id: 'alarm-ack',
+    label: L('OK, Mengerti', 'OK, understood'),
+    onClick: closeModal,
+  });
   if (appState.user?.role === 'siswa') {
-    studentDialog(title, content, actions);
+    studentDialog(title, content, actions, { initialFocus: '#alarm-ack' });
     return;
   }
-  staffDialog(title, content + `<div class="ds-actions cp-dialog-actions">${actions}</div>`);
+  staffDialog(title, content + `<div class="ds-actions cp-dialog-actions">${actions}</div>`, {
+    initialFocus: '#alarm-ack',
+  });
 }
 /**
  * Mulai pemeriksaan setiap 15 detik untuk tanggal/jam lokal yang cocok. Tandai fired dan antrekan simpan sebelum alarm agar item yang sama tidak terus berbunyi.

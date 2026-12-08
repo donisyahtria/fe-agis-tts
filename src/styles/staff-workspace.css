@@ -185,7 +185,7 @@
 .mw-filter-panel > summary span {
   display: block;
   margin-top: 4px;
-  color: var(--ds-muted);
+  color: var(--ds-on-disabled);
   font-size: 13px;
 }
 .mw-filter-panel .filters {
@@ -401,6 +401,16 @@
 .mw-message-select[aria-pressed='true'] {
   border-color: var(--ds-primary);
   background: var(--ds-selected);
+}
+.mw-message-select[aria-pressed='true'] .muted {
+  color: var(--ds-on-disabled);
+}
+.mw .item.done .tt {
+  opacity: 1;
+  color: var(--ds-on-disabled);
+}
+.mw .item.done .tt .ds-help {
+  color: inherit;
 }
 .mw-message-select .row {
   justify-content: space-between;

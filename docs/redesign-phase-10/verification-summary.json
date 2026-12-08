@@ -1,0 +1,211 @@
+{
+  "phase": "10",
+  "verifiedAt": "2026-12-08T05:06:30.723Z",
+  "source": "isolated synthetic API, no database/backend",
+  "frontend": {
+    "startTime": "2026-12-08T04:57:41.460Z",
+    "duration": 512809.51900000003,
+    "expected": 277,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "compatibility": {
+    "startTime": "2026-12-08T04:47:03.024Z",
+    "duration": 294647.83999999997,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "baseline": 223,
+  "added": 54,
+  "accessCacheTests": 22,
+  "unit": {
+    "passed": 8,
+    "failed": 0
+  },
+  "exporter": {
+    "passed": 2,
+    "failed": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 84,
+    "jsKB": 229.81,
+    "jsGzipKB": 78.5,
+    "cssKB": 103.37,
+    "cssGzipKB": 19.52
+  },
+  "localReleaseCheck": {
+    "passed": true,
+    "cloudVerified": false
+  },
+  "coverage": {
+    "uniqueRoutes": 38,
+    "roleRoutePairs": 39,
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        360,
+        800
+      ],
+      [
+        320,
+        568
+      ]
+    ],
+    "roleRouteViewportPairs": 351,
+    "languageChecks": 702,
+    "routes": {
+      "public": [
+        "home",
+        "tentang-karya",
+        "ketentuan-penggunaan",
+        "login-siswa",
+        "login-guru",
+        "login-admin"
+      ],
+      "siswa": [
+        "beranda",
+        "panduan",
+        "kenali",
+        "rencana",
+        "target-harian",
+        "fokus",
+        "capaian",
+        "rangkum",
+        "refleksi",
+        "hubungi",
+        "privasi",
+        "jadwal-bk"
+      ],
+      "guru": [
+        "g-dasbor",
+        "g-kelas",
+        "g-masuk",
+        "g-jadwal",
+        "g-pengingat",
+        "g-refl",
+        "g-tl",
+        "g-konten",
+        "g-pertanyaan",
+        "g-kebutuhan",
+        "g-rekap",
+        "panduan",
+        "g-akun"
+      ],
+      "admin": [
+        "a-ringkasan",
+        "a-siswa",
+        "a-sekolah",
+        "a-pengguna",
+        "a-laporan",
+        "a-audit",
+        "a-panduan",
+        "a-materi"
+      ]
+    }
+  },
+  "axe": {
+    "idScans": 78,
+    "enScans": 78,
+    "overlayScans": 8,
+    "violations": 0,
+    "incompleteEN": 14
+  },
+  "contrasts": [
+    {
+      "foreground": "on-disabled",
+      "background": "sage",
+      "ratio": 4.830525370143214,
+      "min": 4.5
+    },
+    {
+      "foreground": "on-disabled",
+      "background": "hover",
+      "ratio": 5.441488375504772,
+      "min": 4.5
+    },
+    {
+      "foreground": "on-disabled",
+      "background": "surface",
+      "ratio": 6.1725141262114045,
+      "min": 4.5
+    },
+    {
+      "foreground": "honey",
+      "background": "primary-active",
+      "ratio": 10.17497895148557,
+      "min": 3
+    },
+    {
+      "foreground": "honey",
+      "background": "primary",
+      "ratio": 6.810985179632777,
+      "min": 3
+    },
+    {
+      "foreground": "input-border",
+      "background": "surface",
+      "ratio": 3.69721394634011,
+      "min": 3
+    },
+    {
+      "foreground": "input-border",
+      "background": "canvas",
+      "ratio": 3.4403980835650154,
+      "min": 3
+    }
+  ],
+  "screenshots": 21,
+  "pending": [
+    "Physical Android/iPhone and virtual keyboard/safe area",
+    "Native browser zoom 400 percent",
+    "Real screen readers",
+    "Real backend integration and final language/filter QA in Phase 11",
+    "Owner final review"
+  ],
+  "additionalLandscape": {
+    "width": 844,
+    "height": 390,
+    "pages": 8,
+    "passed": true,
+    "evidence": "landscape-smoke.json"
+  },
+  "supplementaryContrastReview": {
+    "idSamples": 53,
+    "enSamples": 60,
+    "minimumID": 4.884771653896376,
+    "minimumEN": 4.5454656616108755,
+    "allSamplesAtLeast4_5": true,
+    "overlayFooterFocusVerified": true
+  }
+}

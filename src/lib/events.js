@@ -7,6 +7,14 @@
  */
 const pendingHandlers = new Map();
 let sequence = 0;
+let activeTrigger = null;
+/** Synchronous opener only; Safari does not focus every mouse-clicked button. Never retain it after dispatch. */
+export function currentActionTrigger() {
+  return activeTrigger?.isConnected &&
+    activeTrigger.matches('button,a[href],input,select,textarea,[tabindex]')
+    ? activeTrigger
+    : null;
+}
 
 /**
  * Simpan pasangan eventType dan callback, lalu kembalikan atribut data-action ber-ID unik untuk template. Handler baru dijalankan ketika event terjadi setelah mountEvents().
@@ -27,7 +35,15 @@ export function mountEvents(container) {
     const id = element.dataset.action;
     const binding = pendingHandlers.get(id);
     if (!binding) continue;
-    element.addEventListener(binding.eventType, binding.handler);
+    element.addEventListener(binding.eventType, function (event) {
+      const previous = activeTrigger;
+      activeTrigger = element;
+      try {
+        return binding.handler.call(this, event);
+      } finally {
+        activeTrigger = previous;
+      }
+    });
     element.removeAttribute('data-action');
     pendingHandlers.delete(id);
   }

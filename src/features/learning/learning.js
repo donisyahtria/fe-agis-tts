@@ -180,11 +180,13 @@ export function renderLearningPage() {
     )
     .join('');
   const date = `<label class="sw-date-filter" for="learning-date">${L('Tanggal', 'Date')}</label><input id="learning-date" type="date" value="${safe(selectedDate)}" ${bindAction(
-    'change',
+    'input',
     function () {
       if (this.value) {
         selectedDate = this.value;
+        // Update before blur: WebKit emits change during the next button's pointer action.
         renderApp();
+        document.getElementById('learning-date')?.focus({ preventScroll: true });
       }
     },
   )}>`;

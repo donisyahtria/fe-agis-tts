@@ -1,5 +1,5 @@
 /** UI-only lifecycle. Native inputs/dialogs keep drafts; no root rerender or feature state mutation. */
-import { mountEvents } from '../../lib/events.js';
+import { mountEvents, currentActionTrigger } from '../../lib/events.js';
 import { escapeHtml as safe } from '../../lib/dom.js';
 import { icon } from './icons.js';
 import { uiId } from './components.js';
@@ -189,7 +189,7 @@ export function openDialog({
   actions = '',
   closeLabel = 'Tutup dialog',
   initialFocus,
-  returnFocus = document.activeElement,
+  returnFocus = currentActionTrigger() || document.activeElement,
   fallbackFocus,
   onClose,
 } = {}) {

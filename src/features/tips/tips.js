@@ -37,7 +37,7 @@ function renderTipsPage() {
       })}>+ ${appState.language === 'id' ? 'Tips baru' : 'New tip'}</button>`,
     ) +
       `<div class="grid g2">
-      <div class="card"><h3>${appState.language === 'id' ? 'Daftar tips' : 'Tips list'}</h3><div style="margin-top:12px">${
+      <div class="card"><h2>${appState.language === 'id' ? 'Daftar tips' : 'Tips list'}</h2><div style="margin-top:12px">${
         appState.db.content
           .map(
             (c) =>
@@ -58,7 +58,7 @@ function renderTipsPage() {
           ),
         )
       }</div></div>
-      <div class="card"><h3>${appState.language === 'id' ? 'Editor tips' : 'Tip editor'}</h3>${
+      <div class="card"><h2>${appState.language === 'id' ? 'Editor tips' : 'Tip editor'}</h2>${
         appState.editingTip !== null
           ? staffDraft(
               `<label for="ct">${appState.language === 'id' ? 'Judul' : 'Title'}</label><input type="text" id="ct" value="${escapeHtml(e ? e.t : '')}"><label for="cb">${appState.language === 'id' ? 'Isi tips' : 'Tip content'}</label><textarea id="cb">${escapeHtml(e ? e.b : '')}</textarea><div class="form-actions"><button class="btn g" ${bindAction(

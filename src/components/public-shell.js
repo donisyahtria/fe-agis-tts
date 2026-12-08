@@ -98,7 +98,15 @@ function mobileMenu() {
   );
 }
 export function publicTopbar() {
-  return `<header class="top cp-public-header ds-root" data-public><a class="cp-public-skip" href="#public-main">${publicText('Langsung ke konten', 'Skip to content')}</a><div class="wrap cp-public-bar"><a class="logo cp-public-brand" href="/" data-route="home" ${bindAction(
+  return `<header class="top cp-public-header ds-root" data-public><a class="cp-public-skip" href="#public-main" ${bindAction(
+    'click',
+    (event) => {
+      event.preventDefault();
+      const main = document.getElementById('public-main');
+      main?.focus({ preventScroll: true });
+      main?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    },
+  )}>${publicText('Langsung ke konten', 'Skip to content')}</a><div class="wrap cp-public-bar"><a class="logo cp-public-brand" href="/" data-route="home" ${bindAction(
     'click',
     (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

@@ -1,0 +1,298 @@
+{
+  "phase": "10",
+  "capturedAt": "2026-12-08T04:44:07.571Z",
+  "screenshots": [
+    {
+      "file": "public-320.png",
+      "role": "public",
+      "route": "home",
+      "description": "Narrow public header, language, login and complete menu",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "registration-320.png",
+      "role": "public",
+      "route": "login-siswa",
+      "description": "Native registration/password/consent and scrolling at 320px",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "auth-390.png",
+      "role": "public",
+      "route": "login-admin",
+      "description": "Auth and public header at 390px",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "planner-tablet.png",
+      "role": "siswa",
+      "route": "rencana",
+      "description": "Planner tablet portrait",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "reflection-full-page.png",
+      "role": "siswa",
+      "route": "refleksi",
+      "description": "Complete long student reflection and consent, mobile full page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "message-reduced-height.png",
+      "role": "siswa",
+      "route": "hubungi",
+      "description": "Reduced layout viewport and focused draft; NOT a physical virtual keyboard test",
+      "viewport": {
+        "width": 390,
+        "height": 450
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "focus-keyboard.png",
+      "role": "siswa",
+      "route": "fokus",
+      "description": "Visible Honey keyboard focus on Forest timer surface",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "student-desktop-1920.png",
+      "role": "siswa",
+      "route": "beranda",
+      "description": "Large desktop approved composition and bounded content",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "teacher-tablet.png",
+      "role": "guru",
+      "route": "g-kelas",
+      "description": "Class table at tablet width",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "teacher-inbox-mobile.png",
+      "role": "guru",
+      "route": "g-masuk",
+      "description": "Mobile consultation detail and reply",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "menu-last-items.png",
+      "role": "guru",
+      "route": "g-masuk",
+      "description": "Actual menu scroll to Proposal Survey, Guides, Account; fixed account tools remain accessible",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "alarm-ack-focus.png",
+      "role": "guru",
+      "route": "g-masuk",
+      "description": "Alarm acknowledgement receives visible focus, context and close remain",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "teacher-desktop-1440.png",
+      "role": "guru",
+      "route": "g-dasbor",
+      "description": "Desktop summary and contrast on applied filters",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "admin-users-mobile.png",
+      "role": "admin",
+      "route": "a-pengguna",
+      "description": "User cards and applied filter summary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "validation-localized.png",
+      "role": "admin",
+      "route": "a-sekolah",
+      "description": "Localized inline required error plus unchanged native constraint feedback",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "text-200-percent.png",
+      "role": "admin",
+      "route": "a-pengguna",
+      "description": "Root text 200 percent; this is text resizing, not browser zoom",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "en",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "computed-text-200.png",
+      "role": "admin",
+      "route": "a-pengguna",
+      "description": "All HTML computed font sizes doubled including px; stress emulation, not native browser zoom",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "en",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "reflow-320.png",
+      "role": "admin",
+      "route": "a-laporan",
+      "description": "320 CSS px reflow equivalent; local data table scroll retained",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "en",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "error-retry.png",
+      "role": "admin",
+      "route": "a-siswa",
+      "description": "Error remains distinct from empty, retry gap and keyboard focus",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "browser": "Edge 158.0.4370.61",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "auth-firefox.png",
+      "role": "public",
+      "route": "login-siswa",
+      "description": "Representative auth cross-browser",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "Firefox 159.0",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    },
+    {
+      "file": "auth-webkit.png",
+      "role": "public",
+      "route": "login-siswa",
+      "description": "Representative auth cross-browser",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "WebKit 27.2",
+      "language": "id",
+      "source": "isolated synthetic API; no real account or database"
+    }
+  ]
+}

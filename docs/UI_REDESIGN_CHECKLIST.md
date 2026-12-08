@@ -1,6 +1,6 @@
 # Checklist Pengujian & Acceptance Criteria — Calm Productivity
 
-Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 08/08.1 final visual approved; checkpoint `570823b` commit/push terverifikasi. Bukti Phase 09 pada [laporan fase](UI_REDESIGN_PHASE_09.md), menunggu final review. Phase 10 belum dimulai.**
+Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 09 final visual approved; checkpoint `2f3fe7d` commit/push terverifikasi. Bukti implementasi/verifikasi Phase 10 dan pending manual pada [laporan fase](UI_REDESIGN_PHASE_10.md), untuk final review. Phase 11 belum dimulai.**
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.md), [rencana implementasi](UI_REDESIGN_IMPLEMENTATION_PLAN.md).
 
@@ -12,10 +12,14 @@ Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.m
 - Semua aksi destruktif/persistensi nyata hanya diuji di sistem uji terisolasi yang mutasinya diizinkan. Selama larangan perubahan database berlaku, jangan menjalankan suite backend E2E, bootstrap, migrasi, reset, atau pengujian CRUD terhadap database.
 - Bagian 2 menyimpan baseline historis Phase 01. Bukti phase berikutnya dirujuk melalui laporan masing-masing; checkbox kosong di matriks lintas aplikasi bukan pernyataan bahwa pengujian phase yang tercatat belum dijalankan. Jangan menandai penerimaan seluruh aplikasi dari hasil satu phase.
 - [Laporan Phase 07.1](UI_REDESIGN_PHASE_07_1.md) menyimpan hasil teknis yang telah diterima: 165/165 browser tests (termasuk 22/22 kasus akses/cache), 8 unit tests, 2 exporter tests, production build dan local release check lulus. Ini rujukan hasil sebelumnya, **bukan pengujian baru pada pembaruan dokumen ini**. Jangan mengulang pengujian tanpa alasan teknis atau perubahan relevan.
-- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Implementasi Phase 08 diizinkan instruksi pemilik setelah approval 07.1; [laporan Phase 08](UI_REDESIGN_PHASE_08.md) menjadi rujukan bukti berikutnya. Instruksi Phase 09 pemilik mengizinkan konsolidasi setelah checkpoint commit/push terverifikasi; checklist ini tidak mengizinkan Phase 10 atau production release.
+- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Instruksi Phase 10 pemilik mengizinkan responsive/accessibility setelah approval dan checkpoint Phase 09 terverifikasi; checklist ini tidak mengizinkan Phase 11 atau production release.
 - Phase 08: **199/199 browser, 8/8 unit, 2/2 exporter, build dan local release check lulus**. Bukti 41 screenshot dan batas integrasi/validasi akademik ada pada laporan fase. Phase 08 dan 08.1 sudah mendapat final visual approval melalui instruksi Phase 09; checkbox penerimaan lintas aplikasi tidak otomatis ditandai dari hasil fase ini.
 
 Phase 09: lihat [inventaris komponen, bukti interaksi, hasil tes dan batasan](UI_REDESIGN_PHASE_09.md). **223/223 browser** (210 baseline + 13 tambahan), **8/8 unit**, **2/2 exporter**, build dan local release check lulus; 12 screenshot dan batas bukti pada laporan. Ini bukan penyelesaian audit perangkat/accessibility Phase 10 atau integrasi Phase 11.
+
+Phase 10: lihat [cakupan seluruh route, temuan/perbaikan, hasil aktual dan 21 screenshot](UI_REDESIGN_PHASE_10.md). Matriks sembilan viewport, ID/EN, smoke Edge/Firefox/WebKit, axe serta keyboard/DOM/ARIA snapshot didokumentasikan terpisah dari Android/iPhone fisik, keyboard virtual, native browser zoom dan SR yang **belum dilakukan**. Checklist manual pemilik ada di laporan yang sama; tidak membuat daftar penerimaan paralel atau menandai seluruh aplikasi WCAG compliant dari otomasi. QA server/API/persistence, ID/EN menyeluruh dan filter Data Siswa tetap Phase 11.
+
+Hasil teknis Phase 10: **277/277 browser** (223 baseline + 54 tambahan; 22 access/cache tetap), **60/60 smoke lintas browser**, **8/8 unit**, **2/2 exporter**, build dan local release check lulus. **164 scan axe tanpa violation terdeteksi**, dengan incomplete dan pengukuran tambahan tetap tercatat. Satu ekspektasi warna track timer pada baseline diperbarui secara ketat untuk Forest active; assertion state/domain lainnya tidak dilemahkan. Ini bukan validasi akademik atau persetujuan release.
 
 Template catatan eksekusi:
 
@@ -261,4 +265,4 @@ Time to Study adalah prototipe akademik. Gunakan [proposal asli](<references/New
 - [ ] Catatan akademik menyertakan instrumen, pelaksana, tanggal, hasil nyata, revisi dan keterbatasan sesuai ketentuan penelitian; jangan mengarang skor/respons/approval.
 - [ ] Kegiatan yang belum dilaksanakan atau belum ada buktinya diberi status demikian, termasuk dalam penyerahan Phase 12. Formulir kosong dan alat analisis tidak dicatat sebagai hasil evaluasi.
 
-**Titik berhenti saat ini:** Phase 07.1 sudah mendapat technical dan final visual approval. Implementasi Phase 08 beserta bukti pengujiannya diserahkan untuk review pemilik; tidak memulai Phase 09, commit, push, merge atau deployment.
+**Titik berhenti saat ini:** Phase 09 telah mendapat final visual approval. Phase 10 diserahkan untuk final review pemilik beserta batas bukti/pending manual; tidak memulai Phase 11, commit, push, merge atau deployment. Visual approval bukan persetujuan production release.

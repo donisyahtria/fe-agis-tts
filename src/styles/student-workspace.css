@@ -370,6 +370,10 @@
   accent-color: var(--ds-primary);
   margin-top: 16px;
 }
+.sw .sw-progress-hero .ds-help,
+.sw .sw-consent .ds-help {
+  color: var(--ds-on-disabled);
+}
 .sw .sw-focus-stage {
   background: var(--ds-primary);
   color: var(--ds-on-primary);
@@ -898,7 +902,9 @@
   margin-top: 16px;
 }
 .sw .sw-focus-stage .ring {
-  background: conic-gradient(var(--ds-honey) var(--deg, 0deg), var(--ds-sage) 0);
+  background: conic-gradient(var(--ds-honey) var(--deg, 0deg), var(--ds-primary-active) 0);
+  outline: 1px solid var(--ds-sage);
+  outline-offset: 2px;
 }
 .sw .sw-focus-stage #tg,
 .sw .sw-focus-reset {

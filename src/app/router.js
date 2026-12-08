@@ -68,6 +68,7 @@ import { closeModal } from '../components/modal.js';
 import { closeActiveDialog } from '../components/ui/interactions.js';
 import { safe, label as L } from '../components/resource-ui.js';
 import { renderAboutWork, renderWorkTerms } from '../pages/work-info.js';
+import { roleNavigation } from '../components/navigation-items.js';
 // Key di sini harus sama dengan appState.view dan argumen navigate() pada menu/tombol.
 const pages = {
   home: renderHomePage,
@@ -150,6 +151,13 @@ function renderCurrentPage() {
   mountStaffWorkspace(query('#root'));
   mountPublicUI(query('#root'));
   mountFeedback();
+  document.documentElement.lang = appState.language;
+  // Use route labels for private pages so the browser title never contains student data.
+  const route = roleNavigation[appState.user?.role]?.find((item) => item.view === appState.view);
+  const title = accessError
+    ? L('Periksa sesi', 'Check session')
+    : route?.[appState.language === 'id' ? 'id' : 'en'] || query('main h1')?.textContent;
+  document.title = `${title || 'Media Digital BK'} — Time to Study`;
   renderingAccess = false;
 }
 export { renderCurrentPage };

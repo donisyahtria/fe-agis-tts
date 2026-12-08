@@ -1,0 +1,961 @@
+{
+  "phase": "10",
+  "language": "en",
+  "browser": "Edge 158.0.4370.61",
+  "scans": [
+    {
+      "role": "public",
+      "id": "home",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "tentang-karya",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "ketentuan-penggunaan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "login-siswa",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "login-guru",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "login-admin",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "home",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "tentang-karya",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "section:nth-child(3) > h2"
+            ],
+            [
+              "section:nth-child(3) > p"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "id": "ketentuan-penggunaan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".muted"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "public",
+      "id": "login-siswa",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "login-guru",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "public",
+      "id": "login-admin",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "beranda",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "panduan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "kenali",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "rencana",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "target-harian",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "fokus",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "capaian",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "rangkum",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "refleksi",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "hubungi",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "privasi",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "jadwal-bk",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "beranda",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "panduan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "kenali",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "rencana",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "target-harian",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "fokus",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "capaian",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "rangkum",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "refleksi",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "hubungi",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".sw-task > div > h3"
+            ],
+            [
+              ".sw-task > div > .ds-muted"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "siswa",
+      "id": "privasi",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "siswa",
+      "id": "jadwal-bk",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-dasbor",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-kelas",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-masuk",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-jadwal",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-pengingat",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".d"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "guru",
+      "id": "g-refl",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-tl",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".item:nth-child(1) > .d.sm.btn"
+            ],
+            [
+              ".done > .d.sm.btn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "guru",
+      "id": "g-konten",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-pertanyaan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-kebutuhan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-rekap",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "panduan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-akun",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-dasbor",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-kelas",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-masuk",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-jadwal",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-pengingat",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".d"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "guru",
+      "id": "g-refl",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-tl",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".item:nth-child(1) > .d.sm.btn"
+            ],
+            [
+              ".done > .d.sm.btn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "guru",
+      "id": "g-konten",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-pertanyaan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "tr:nth-child(1) > td:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(1) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(3) > td:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(3) > td:nth-child(4)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "guru",
+      "id": "g-kebutuhan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-rekap",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "panduan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "guru",
+      "id": "g-akun",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-ringkasan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "text[x=\"75.71428571428572\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"75.71428571428572\"][y=\"230\"] > .mw-chart-date-desktop"
+            ],
+            [
+              "text[x=\"167.14285714285714\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"167.14285714285714\"][y=\"230\"] > .mw-chart-date-desktop"
+            ],
+            [
+              "text[x=\"258.57142857142856\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"258.57142857142856\"][y=\"230\"] > .mw-chart-date-desktop"
+            ],
+            [
+              "text[x=\"350\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"350\"][y=\"230\"] > .mw-chart-date-desktop"
+            ],
+            [
+              "text[x=\"441.42857142857144\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"441.42857142857144\"][y=\"230\"] > .mw-chart-date-desktop"
+            ],
+            [
+              "text[x=\"532.8571428571429\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"532.8571428571429\"][y=\"230\"] > .mw-chart-date-desktop"
+            ],
+            [
+              "text[y=\"50\"]"
+            ],
+            [
+              "text[x=\"624.2857142857142\"][y=\"230\"] > .mw-chart-date-desktop"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "id": "a-siswa",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-sekolah",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-pengguna",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-laporan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-audit",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-panduan",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-materi",
+      "width": 1440,
+      "height": 900,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-ringkasan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "text[x=\"75.71428571428572\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"75.71428571428572\"][y=\"230\"] > .mw-chart-date-mobile"
+            ],
+            [
+              "text[x=\"258.57142857142856\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"258.57142857142856\"][y=\"230\"] > .mw-chart-date-mobile"
+            ],
+            [
+              "text[x=\"441.42857142857144\"][y=\"190\"]"
+            ],
+            [
+              "text[x=\"441.42857142857144\"][y=\"230\"] > .mw-chart-date-mobile"
+            ],
+            [
+              "text[y=\"50\"]"
+            ],
+            [
+              "text[x=\"624.2857142857142\"][y=\"230\"] > .mw-chart-date-mobile"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "id": "a-siswa",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-sekolah",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "tr:nth-child(1) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(1) > td:nth-child(5)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(5)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "id": "a-pengguna",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-laporan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "tr:nth-child(1) > td:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(1) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(1) > td:nth-child(5)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(5)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "id": "a-audit",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "tr:nth-child(1) > td:nth-child(2)"
+            ],
+            [
+              "tr:nth-child(1) > td:nth-child(4)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(2)"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(4)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "id": "a-panduan",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "admin",
+      "id": "a-materi",
+      "width": 390,
+      "height": 844,
+      "language": "en",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "a[target=\"_blank\"]"
+            ],
+            [
+              "tr:nth-child(1) > td:nth-child(3) > .muted"
+            ],
+            [
+              "tr:nth-child(2) > td:nth-child(3) > .muted"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

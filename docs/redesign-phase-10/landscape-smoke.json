@@ -1,0 +1,88 @@
+{
+  "browser": "158.0.4370.61",
+  "source": "isolated synthetic API",
+  "results": [
+    {
+      "role": "public",
+      "route": "login-siswa",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "public",
+      "route": "home",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "siswa",
+      "route": "rencana",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "siswa",
+      "route": "fokus",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "siswa",
+      "route": "rangkum",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "siswa",
+      "route": "refleksi",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "guru",
+      "route": "g-masuk",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    },
+    {
+      "role": "admin",
+      "route": "a-pengguna",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "documentWidth": 844,
+      "buttonsBelow24": []
+    }
+  ],
+  "menuFooters": "siswa/guru/admin actual focus and close passed",
+  "adminEditor": "submit focused within viewport; no write"
+}

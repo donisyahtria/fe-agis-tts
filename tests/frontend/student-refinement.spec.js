@@ -290,7 +290,8 @@ test('focus uses actual idle/running/paused/break state and outline controls wit
   await expect(page.locator('[data-timer-status]')).toHaveText('Break · Ready to start');
   const ring = await page.locator('#ring').evaluate((el) => getComputedStyle(el).backgroundImage);
   expect(ring).toContain('244, 219, 139');
-  expect(ring).toContain('220, 231, 213');
+  // Phase 10: Forest active track separates the Honey arc; contrast >= 3:1 is tested independently.
+  expect(ring).toContain('24, 49, 40');
   expect(errors).toEqual([]);
 });
 
