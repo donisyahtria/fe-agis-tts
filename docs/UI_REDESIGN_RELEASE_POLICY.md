@@ -61,3 +61,20 @@ Semua butir berikut harus terpenuhi sebelum meminta persetujuan final release:
 | Kewenangan dan pemicu rollback | Belum diisi |
 
 Status saat dokumen dibuat: **belum ada otorisasi production release; belum ada deployment redesign ke production yang dilakukan oleh agen.** Tidak ada checkout, commit, push, merge, penghapusan branch, atau rewrite history yang dilakukan dalam pekerjaan pencatatan kebijakan ini.
+
+## Snapshot Phase 12 — 8 Desember 2026
+
+Pemeriksaan baca-saja saat menyiapkan serah-terima lokal (lihat [laporan Phase 12](UI_REDESIGN_PHASE_12.md) dan [environment status](redesign-phase-12/environment-status.json)) memperbarui snapshot historis di atas:
+
+| Hal yang diperiksa | Hasil 8 Desember 2026 |
+| --- | --- |
+| Branch frontend aktif | `redesign/calm-productivity` |
+| Checkpoint source kandidat | `dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd`; remote branch redesign diverifikasi pada entry Phase 12 |
+| Main lokal/remote dan backup lokal/remote | `16264ffb4992637bf07178f15ebcfa13d020cf2e`; ref tidak diubah |
+| Working tree frontend saat penyerahan | Berisi dokumentasi dan tooling/evidence Phase 12 lokal yang belum di-commit; tidak ada perubahan source aplikasi |
+| Backend lokal | Branch `main`, `dd34ec68a6d17572b3c530c6f9f33bac85b6441c`, clean; tidak disentuh |
+| Domain production yang diperiksa | `https://timetostudy-olive.vercel.app` menjawab HTTP 200 untuk GET anonim; ini tidak membuktikan commit/deployment yang melayani traffic |
+| Project/deployment hosting, live SHA, environment dan rollback artifact | Belum terverifikasi lewat dashboard/CLI; tetap menjadi pending check pemilik |
+| Preview hosting | Belum dibuat/dideploy; tidak ada perubahan cloud atau konfigurasi production |
+
+SHA `main` tidak diasumsikan sebagai source yang live. Tidak ada checkout/commit/push/merge, perubahan ref, konfigurasi production atau deployment oleh agen. Gerbang final release tetap sama; persetujuan production harus eksplisit dan terpisah.

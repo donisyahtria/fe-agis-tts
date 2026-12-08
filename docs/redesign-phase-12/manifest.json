@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-08T13:03:58.352Z",
+  "screenshots": [
+    {
+      "file": "v1-landing.png",
+      "version": "v1",
+      "role": "public",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:11.186Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-login.png",
+      "version": "v1",
+      "role": "public",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:12.455Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-student-dashboard.png",
+      "version": "v1",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:13.672Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-planner.png",
+      "version": "v1",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:15.146Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-focus.png",
+      "version": "v1",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:16.397Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-notes.png",
+      "version": "v1",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:17.725Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-reflection.png",
+      "version": "v1",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:19.112Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-teacher-dashboard.png",
+      "version": "v1",
+      "role": "guru",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:21.189Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-teacher-inbox.png",
+      "version": "v1",
+      "role": "guru",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:23.037Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-admin-dashboard.png",
+      "version": "v1",
+      "role": "admin",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:24.762Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v1-admin-users-mobile.png",
+      "version": "v1",
+      "role": "admin",
+      "language": "id",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:26.090Z",
+      "sourceCommit": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+      "source": "Git main source snapshot on local Vite; current isolated synthetic API fixture; not a historical live-deployment capture"
+    },
+    {
+      "file": "v2-landing.png",
+      "version": "v2",
+      "role": "public",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:27.464Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-login.png",
+      "version": "v2",
+      "role": "public",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:28.704Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-student-dashboard.png",
+      "version": "v2",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:29.912Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-planner.png",
+      "version": "v2",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:31.480Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-focus.png",
+      "version": "v2",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:32.726Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-notes.png",
+      "version": "v2",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:34.190Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-reflection.png",
+      "version": "v2",
+      "role": "siswa",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:36.031Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-teacher-dashboard.png",
+      "version": "v2",
+      "role": "guru",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:37.885Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-teacher-inbox.png",
+      "version": "v2",
+      "role": "guru",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:39.638Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-admin-dashboard.png",
+      "version": "v2",
+      "role": "admin",
+      "language": "id",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:40.879Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    },
+    {
+      "file": "v2-admin-users-mobile.png",
+      "version": "v2",
+      "role": "admin",
+      "language": "id",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "capturedAt": "2026-12-08T13:03:42.259Z",
+      "sourceCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+      "source": "Production dist on local Vite preview; isolated synthetic API fixture; not real backend integration"
+    }
+  ],
+  "note": "V1 source reproduction and V2 built UI use isolated synthetic fixtures, not production accounts. No academic evaluation inferred.",
+  "files": [
+    {
+      "file": "build-artifacts.json",
+      "sha256": "5ff6a2882d46e5036bea9eeec315e244d49997de02fbc016db6d2b94244125f5"
+    },
+    {
+      "file": "release-verification.json",
+      "sha256": "6bc19c1fe69cf1314d07fb7dfb11d31171e5607dd417b395ef82654d352a96bb"
+    },
+    {
+      "file": "v1-admin-dashboard.png",
+      "sha256": "31ad04c53acd610f6c01287068733d9bfb80045b71bfa682146cde86c95a8ef3"
+    },
+    {
+      "file": "v1-admin-users-mobile.png",
+      "sha256": "2cfb0caa1c73aee054899c2897ea957f83a25144cdc436ff9ed1249925434533"
+    },
+    {
+      "file": "v1-focus.png",
+      "sha256": "40a655fa1ca13f6f3438b96199720282562ee389d3d37acf1ee08943636b81a2"
+    },
+    {
+      "file": "v1-landing.png",
+      "sha256": "2fe82e7b0ab05fc968ed2b12af01065d035ebf20fcd8042efb41aff7d775052d"
+    },
+    {
+      "file": "v1-login.png",
+      "sha256": "9d1ebe45823e64dc9c3e35df2463f73308121150c7e6025819095d9a3f543a51"
+    },
+    {
+      "file": "v1-notes.png",
+      "sha256": "f39b571503b676bf2a3dc1255507a4cf5e598e918bdef9145bf970828136c812"
+    },
+    {
+      "file": "v1-planner.png",
+      "sha256": "f20618e1d2dee3a974bf96798dbed3cb0f1ecc371d63e7e0467a7d49e90e079f"
+    },
+    {
+      "file": "v1-reflection.png",
+      "sha256": "5cddc7c85de0c90d0a1b446af480d978f354e258e756bcb9e4f161e533991b8c"
+    },
+    {
+      "file": "v1-student-dashboard.png",
+      "sha256": "79b51445a69f0ee253b9d02aeebb2051222c54fb76cf1b85127b6c6c2fcd607f"
+    },
+    {
+      "file": "v1-teacher-dashboard.png",
+      "sha256": "1867ba4bf4e75c0c56dc391bae46c5fdc80fc8ae786d9a588c8f378a5f07178d"
+    },
+    {
+      "file": "v1-teacher-inbox.png",
+      "sha256": "008b3892b01c9793aaf5d63d6889de42ccc1eea3fc336cc0d4b7c3ef323486ea"
+    },
+    {
+      "file": "v2-admin-dashboard.png",
+      "sha256": "ee2a8c996537640794728be63a9d657587fa6aad1bbfd9b40807fbe213e9c55a"
+    },
+    {
+      "file": "v2-admin-users-mobile.png",
+      "sha256": "5d72b3efd4d2157d18e7577dfbb655f63c3ea107b7cba07146dda12d8b0cc4d6"
+    },
+    {
+      "file": "v2-focus.png",
+      "sha256": "1a59137219bb4f1e976952bed92d5ef00c0c3a60f30db4223b484f18e0b0a2d6"
+    },
+    {
+      "file": "v2-landing.png",
+      "sha256": "37e705e53550d4f7061972fd1a318cb81ab18622ce784cf570ab65ea3b18cd71"
+    },
+    {
+      "file": "v2-login.png",
+      "sha256": "03a3af353d5611d8c9301ef90a8cbbf252b2b9183992bac1b65d9e5e74d572ae"
+    },
+    {
+      "file": "v2-notes.png",
+      "sha256": "656423eddc11479d34a43480fff24b0750429574ecdc1ab3243536e5747e7ea3"
+    },
+    {
+      "file": "v2-planner.png",
+      "sha256": "7df40074eeb4e23ab6e9c686c4e646229d10dd3c470ff757a98cd2e011cdb4b1"
+    },
+    {
+      "file": "v2-reflection.png",
+      "sha256": "1dd44d51432c9b57a93f6dfe28d9a5d8295c1eb1f9d3ba0d38d8b944e8cd9e5a"
+    },
+    {
+      "file": "v2-student-dashboard.png",
+      "sha256": "93d2d242c1bed35e53d9d87171bf1cf3d56790d8eec8e717ff5389d380b1d978"
+    },
+    {
+      "file": "v2-teacher-dashboard.png",
+      "sha256": "6036ef2c0c6a447a03ec821dcf6b78275a393b71cc09e549f206647e1f185355"
+    },
+    {
+      "file": "v2-teacher-inbox.png",
+      "sha256": "239a10658dd836bc527531ffe98221754f64388f983701dec3a0c487050420aa"
+    }
+  ],
+  "supportingArtifacts": [
+    {
+      "file": "build-artifacts.json",
+      "kind": "build-output-inventory",
+      "bytes": 8064,
+      "sha256": "5ff6a2882d46e5036bea9eeec315e244d49997de02fbc016db6d2b94244125f5"
+    },
+    {
+      "file": "release-verification.json",
+      "kind": "phase-12-local-smoke",
+      "bytes": 6651,
+      "sha256": "6bc19c1fe69cf1314d07fb7dfb11d31171e5607dd417b395ef82654d352a96bb"
+    },
+    {
+      "file": "environment-status.json",
+      "kind": "environment-and-approval-status",
+      "bytes": 2169,
+      "sha256": "972592a9f2c8224f33fdfc4f33a4795a3d327eff6f782c9edf6245f4a7954577"
+    },
+    {
+      "file": "handover-artifact.json",
+      "kind": "post-archive-handover-integrity",
+      "bytes": 1196,
+      "sha256": "c776c84a7abbb0fdb99d17ee263f23257867f9525de4116ca0414a53df2e2a69"
+    }
+  ],
+  "notes": "Screenshots compare local V1 source snapshot with V2 production build using isolated synthetic API fixtures; not historical production captures or real-backend evidence. Supporting artifact hashes include post-capture environment and archive verification summaries. The archive summary is generated after the archive and is external to that ZIP."
+}

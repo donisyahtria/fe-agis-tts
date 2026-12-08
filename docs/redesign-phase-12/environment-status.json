@@ -1,0 +1,55 @@
+﻿{
+  "recordedAt": "2026-12-08",
+  "frontend": {
+    "branch": "redesign/calm-productivity",
+    "entryCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+    "entryWorkingTreeClean": true,
+    "currentWorkingTreeHasPhase12DocumentationAndEvidence": true,
+    "applicationSourceChangedDuringPhase12": false,
+    "mainAndBackupLocalAndRemote": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+    "remoteCheckpointVerifiedAtEntry": true
+  },
+  "backend": {
+    "branch": "main",
+    "localHead": "dd34ec68a6d17572b3c530c6f9f33bac85b6441c",
+    "workingTreeClean": true,
+    "accessedOrChangedDuringPhase12": false
+  },
+  "productionObservation": {
+    "url": "https://timetostudy-olive.vercel.app",
+    "method": "anonymous GET",
+    "httpStatus": 200,
+    "observedTitle": "Time to Study — Media Digital BK",
+    "verifiedAt": "2026-12-08",
+    "limitations": [
+      "Does not establish which source commit or immutable deployment serves the domain",
+      "Does not verify production backend, database, authentication sessions, or role journeys",
+      "No production credential, cookie, or API endpoint was used"
+    ]
+  },
+  "hosting": {
+    "localHostingProjectConfigurationFound": false,
+    "HostingCliOrDashboardAccessVerified": false,
+    "productionDeploymentIdAndSourceSha": "pending owner verification",
+    "previewProjectAndHttpsUrl": "not provisioned or verified",
+    "previewIsolationAndAutoDeployConfiguration": "pending owner verification",
+    "qaBackendAndDatabaseEnvironment": "pending owner verification",
+    "hostingRollbackArtifactAndRetention": "pending owner verification",
+    "hostedDeploymentOrCloudResourceCreated": false
+  },
+  "phase12LocalVerification": {
+    "build": "PASS",
+    "releaseCheck": "PASS",
+    "isolatedFixtureSmokeChecks": 32,
+    "smokeResult": "PASS",
+    "browser": "Microsoft Edge 158.0.4370.61",
+    "realBackendStarted": false,
+    "databaseUsed": false,
+    "phase11BaselineRerun": false
+  },
+  "ownerApproval": {
+    "previewDeployment": "pending explicit separate authorization",
+    "productionRelease": "pending explicit separate authorization",
+    "finalRedesignAcceptance": "pending owner review"
+  }
+}

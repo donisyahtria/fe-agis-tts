@@ -53,3 +53,16 @@ Redesign frontend ini tidak membawa migrasi database atau perubahan kontrak back
 | Waktu mulai / selesai dan dampak | Belum diisi |
 | Hasil verifikasi dan konfirmasi pemilik | Belum diisi |
 | Tindak lanjut di branch redesign | Belum diisi |
+
+## Snapshot bukti Phase 12 — 8 Desember 2026
+
+| Informasi | Hasil terbaru |
+| --- | --- |
+| Main dan `backup/ui-live-v1` lokal/remote | Keduanya diverifikasi menunjuk `16264ffb4992637bf07178f15ebcfa13d020cf2e`; tidak diubah |
+| Checkpoint source redesign | `dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd` (`dd0a7ae`), remote diverifikasi saat entry |
+| Production domain | GET anonim HTTP 200; live deployment ID/source SHA dan project belum dibuktikan |
+| Artefak live/retensi hosting | Belum diverifikasi; ketersediaan rollback artifact belum dibuktikan |
+| Rehearsal rollback hosted | Belum dilakukan |
+| Database/API/backend compatibility | Tidak ada perubahan backend/database/API atau schema migration pada redesign; backend lokal clean di `dd34ec68a6d17572b3c530c6f9f33bac85b6441c` |
+
+Karena deployment live dan artefaknya belum teridentifikasi, **rollback source terjaga, tetapi rollback hosting belum READY**. Snapshot ini tidak mengubah syarat runbook di atas dan bukan izin untuk menguji atau mengubah production.

@@ -1,6 +1,6 @@
 # Checklist Pengujian & Acceptance Criteria — Calm Productivity
 
-Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 10 final visual approved; checkpoint `e8618a5` commit/push terverifikasi dan frontend bersih saat entry. Hasil fixture/backend/integrasi nyata dan pending manual/HTTPS/akademik dicatat pada [laporan Phase 11](UI_REDESIGN_PHASE_11.md). Phase 12 belum dimulai.**
+Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 11/QA11-05 final technical/visual approved; checkpoint `dd0a7ae` dan remote terverifikasi, bersih saat entry Phase 12. Persiapan lokal/panduan/bukti tersedia pada [Phase 12](UI_REDESIGN_PHASE_12.md); technical release CONDITIONAL, final owner acceptance dan hosted/manual/academic checks masih pending.**
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.md), [rencana implementasi](UI_REDESIGN_IMPLEMENTATION_PLAN.md).
 
@@ -12,7 +12,7 @@ Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.m
 - Semua aksi destruktif/persistensi nyata hanya diuji di sistem uji terisolasi yang mutasinya diizinkan. Selama larangan perubahan database berlaku, jangan menjalankan suite backend E2E, bootstrap, migrasi, reset, atau pengujian CRUD terhadap database.
 - Bagian 2 menyimpan baseline historis Phase 01. Bukti phase berikutnya dirujuk melalui laporan masing-masing; checkbox kosong di matriks lintas aplikasi bukan pernyataan bahwa pengujian phase yang tercatat belum dijalankan. Jangan menandai penerimaan seluruh aplikasi dari hasil satu phase.
 - [Laporan Phase 07.1](UI_REDESIGN_PHASE_07_1.md) menyimpan hasil teknis yang telah diterima: 165/165 browser tests (termasuk 22/22 kasus akses/cache), 8 unit tests, 2 exporter tests, production build dan local release check lulus. Ini rujukan hasil sebelumnya, **bukan pengujian baru pada pembaruan dokumen ini**. Jangan mengulang pengujian tanpa alasan teknis atau perubahan relevan.
-- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Instruksi Phase 10 pemilik mengizinkan responsive/accessibility setelah approval dan checkpoint Phase 09 terverifikasi; checklist ini tidak mengizinkan Phase 11 atau production release.
+- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi), pertahankan Phase 00–12 beserta refinement existing. Instruksi Phase 12 mengizinkan persiapan lokal/penyerahan; checklist ini bukan izin commit/push, hosted deployment, resource baru atau production release.
 - Phase 08: **199/199 browser, 8/8 unit, 2/2 exporter, build dan local release check lulus**. Bukti 41 screenshot dan batas integrasi/validasi akademik ada pada laporan fase. Phase 08 dan 08.1 sudah mendapat final visual approval melalui instruksi Phase 09; checkbox penerimaan lintas aplikasi tidak otomatis ditandai dari hasil fase ini.
 
 Phase 09: lihat [inventaris komponen, bukti interaksi, hasil tes dan batasan](UI_REDESIGN_PHASE_09.md). **223/223 browser** (210 baseline + 13 tambahan), **8/8 unit**, **2/2 exporter**, build dan local release check lulus; 12 screenshot dan batas bukti pada laporan. Ini bukan penyelesaian audit perangkat/accessibility Phase 10 atau integrasi Phase 11.
@@ -277,4 +277,47 @@ Time to Study adalah prototipe akademik. Gunakan [proposal asli](<references/New
 
 Otorisasi instruksi Phase 11 terbatas pada database **testing lokal disposable**; larangan mutasi database aplikasi/production tetap berlaku. Fixture, backend tests, E2E, manual dan academic evidence dicatat terpisah.
 
-**Titik berhenti saat ini:** final review Phase 11 beserta pending checks. Tidak memulai Phase 12, commit, push, merge atau deployment. Visual approval bukan persetujuan production release.
+Phase 11/QA11-05 kini final technical/visual approved melalui instruksi Phase 12. Hasil baseline di atas tetap historis; closure 38/7/36 dan 40 scan axe terpisah pada laporan Phase 11, tidak dijumlahkan sebagai tes unik.
+
+## Penutupan lokal Phase 12
+
+- [x] Checkpoint Phase 11/QA11-05 sudah di-commit dan tersedia di remote; entry bersih, main/backup/backend terverifikasi.
+- [x] Kandidat aplikasi `dd0a7ae`; tidak ada perubahan source aplikasi, dependency atau production config.
+- [x] Build production, local release check, audit dist dan 32 pemeriksaan smoke/perbandingan lokal lulus; 22 PNG berlabel fixture/provenance. Baseline Phase 11 tidak dijalankan ulang.
+- [x] Panduan seluruh role, skenario penerimaan/demo, rujukan teknis, perbedaan akademik, release/preview/rollback plan dan arsip frontend disiapkan untuk review.
+- [ ] Hosted preview terisolasi, HTTPS/session/cookie/origin dan smoke tiga role nyata pada preview telah diverifikasi.
+- [ ] Pemeriksaan manusia/perangkat di bawah selesai atau residual risk diputuskan pemilik secara eksplisit.
+- [ ] Immutable production/rollback artifact, environment/revision dan rehearsal tersedia/ditinjau.
+- [ ] Final owner acceptance dan keputusan deployment preview diterima.
+- [ ] Production release/branch/target/tindakan secara eksplisit diotorisasi dan dilaksanakan; **belum dilakukan**.
+- [ ] Validasi akademik nyata/izin/instrumen/klarifikasi sumber selesai; **belum dilakukan**.
+
+AC01–AC06 dan AC08–AC13 memiliki bukti otomatis/visual/real-backend accepted Phase 10–11 sesuai scope; batas bahasa materi, perangkat fisik, alarm dan hosted tetap dicatat. AC07 (termasuk SR/keyboard nyata) dan bagian perangkat AC03/04/08 memerlukan pemeriksaan manusia. AC14 dilengkapi laporan Phase 12; ini tidak mengubah semua checkbox acceptance menjadi lulus atau klaim WCAG.
+
+## Penerimaan pemilik Phase 12
+
+Isi **hasil aktual, perangkat/browser/URL/SHA, tanggal/penguji, status dan temuan** setelah mencoba. Nilai status: Lulus / Lulus dengan catatan / Gagal / Terblokir / Belum diuji. Semua isian manusia di bawah tetap belum diisi; review Phase 11 tidak diisikan sebagai acceptance Phase 12. Gunakan akun sintetis pada preview terisolasi yang telah disetujui, bukan data siswa nyata.
+
+| Pemeriksaan | Langkah / expected result | Actual result | Device/browser, URL/SHA, tanggal/penguji | Status / temuan |
+| --- | --- | --- | --- | --- |
+| Review V2 dan V1/V2 | Baca laporan dan pasangan screenshot; identitas, navigasi dan fungsi existing dapat ditinjau | Belum diisi | — | Belum diuji / — |
+| Siswa | Jalankan A1–A4 pada [skenario handover](ACADEMIC_HANDOVER.md#skenario-penerimaan-manual); tugas/target/fokus/catatan/refleksi/pesan sesuai hasil yang diharapkan | Belum diisi | — | Belum diuji / — |
+| Guru BK | Jalankan B1–B2; sekolah, pesan/balasan, jadwal, refleksi berizin dan rekap sesuai batas | Belum diisi | — | Belum diuji / — |
+| Administrator | Jalankan C1–C2; sekolah/pengguna/role, Excel dan audit tanpa data privat yang tidak berizin | Belum diisi | — | Belum diuji / — |
+| Android fisik | Buka seluruh area inti; scroll/touch dan kontrol terakhir dapat dijangkau | Belum diisi | — | Belum diuji / — |
+| iPhone jika tersedia | Buka Menu/formulir; safe area/notch/bottom nav tidak menutup tindakan | Belum diisi | — | Belum diuji / — |
+| Virtual keyboard | Isi tugas/catatan/balasan dan tutup keyboard; field/tindakan tetap dapat dijangkau | Belum diisi | — | Belum diuji / — |
+| Native zoom 200%/400% | Gunakan zoom browser asli; baca/aktifkan aksi tanpa kehilangan konten | Belum diisi | — | Belum diuji / — |
+| Keyboard desktop | Tab/Shift+Tab/Enter/Escape pada nav, form dan dialog; fokus terlihat/kembali, tidak terperangkap | Belum diisi | — | Belum diuji / — |
+| Screen reader nyata | NVDA/VoiceOver/TalkBack yang tersedia: landmark/nama/error/status dapat dipahami; akun lama tidak terbaca setelah denial/switch | Belum diisi | — | Belum diuji / — |
+| Audio/notifikasi | Uji izin diizinkan/ditolak dan alarm pada tab aktif; tugas tersimpan dan batas suara dijelaskan | Belum diisi | — | Belum diuji / — |
+| Tab/background | Jeda/pindah halaman/latar belakang/reload; perilaku sesuai keterbatasan existing, tidak menjanjikan alarm browser tertutup | Belum diisi | — | Belum diuji / — |
+| Hosted preview/HTTPS | Sesudah approval: tiga role login/logout/refresh/denial, Secure/HttpOnly/SameSite, exact origin, assets/direct URL/download; tanpa mixed content | Belum diisi | — | Terblokir: target QA/approval pending |
+| Privasi | Tinjau consent independen, masking, salinan pesan/manual, cakupan penghapusan dan pergantian akun | Belum diisi | — | Belum diuji / — |
+| Panduan/batas penggunaan | Baca USER_GUIDE_ID dan ACADEMIC_HANDOVER; fungsi/batas dapat dipahami siswa/guru/evaluator | Belum diisi | — | Belum diuji / — |
+| Akademik | Pembimbing meninjau instrumen, sumber dan izin; evaluasi nyata tetap terpisah dari QA | Belum diisi | — | Belum diuji / — |
+| Rollback | Cocokkan artifact live/commit/env/retensi dan pelaksana; rehearsal hanya terisolasi bila disetujui | Belum diisi | — | Terblokir: artifact hosting pending |
+| Keputusan preview | Pemilik menyetujui/menolak plan, project, environment dan pelaksana secara eksplisit | Belum diisi | — | PENDING OWNER APPROVAL |
+| Keputusan production | Pemilik menyetujui/menolak release, SHA/branch/target, residual risks serta rollback; bukan approval visual | Belum diisi | — | PENDING OWNER APPROVAL |
+
+**Titik berhenti:** final owner review Phase 12 lokal. Deployment belum dilakukan; tidak ada commit/push/merge. Jangan menandai proyek 100% released atau memberi hasil akademik tanpa pelaksanaan nyata.

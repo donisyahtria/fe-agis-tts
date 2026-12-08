@@ -4,6 +4,12 @@
 
 Repo mandiri untuk antarmuka HTML/CSS/JavaScript dengan Vite. Dependency dan lockfile tersedia di repo ini; tidak membutuhkan npm workspaces atau source backend. Backend dihubungkan melalui HTTP.
 
+## Calm Productivity V2 — persiapan penyerahan
+
+Redesign prototipe BK akademik selesai pada kandidat aplikasi `dd0a7ae` di `redesign/calm-productivity`; production release masih **CONDITIONAL dan belum diotorisasi**. Main/V1 dan backup tetap dipertahankan. Baca [panduan pengguna ID](docs/USER_GUIDE_ID.md), [paket penyerahan akademik/teknis](docs/ACADEMIC_HANDOVER.md), [status Phase 12 dan perbandingan V1/V2](docs/UI_REDESIGN_PHASE_12.md), serta [checklist final pemilik](docs/UI_REDESIGN_CHECKLIST.md#penerimaan-pemilik-phase-12). Dokumen/formulir tersedia bukan hasil evaluasi akademik.
+
+Build kandidat: `npm.cmd run build` lalu `npm.cmd run check:release`. `node scripts/verify-phase-12.mjs` memeriksa hasil build dan perbandingan source V1 pada port loopback 5182/5183 dengan fixture API terisolasi, tanpa backend/database. Hosted preview belum tersedia/terverifikasi; ikuti [preview plan](docs/UI_REDESIGN_PREVIEW_DEPLOYMENT.md), [release policy](docs/UI_REDESIGN_RELEASE_POLICY.md) dan [rollback runbook](docs/UI_REDESIGN_ROLLBACK.md). Perintah deploy dalam dokumentasi umum bukan izin mengubah production.
+
 ## Frontend tiga peran dan pratinjau
 
 Antarmuka admin, sekolah/pengguna, laporan/audit, pertanyaan/rekap kelas, target/evaluasi harian, serta janji BK bersama sudah terhubung ke backend PostgreSQL. Lihat [status kebutuhan terkini](docs/status-kebutuhan.md), [pemeriksaan ulang PDF](docs/pemeriksaan-ulang-pdf.md), dan [kontrak integrasi backend](docs/kontrak-api-frontend.md). Dokumen tahap frontend disimpan sebagai catatan historis.
@@ -21,7 +27,7 @@ npm.cmd run dev
 
 Buka http://localhost:5173. Jalankan backend pada terminal terpisah. Target default proxy adalah http://127.0.0.1:3001. Jika alamat backend berbeda, salin `.env.example` ke `.env`, isi BACKEND_URL tanpa `/api` dan tanpa slash terakhir, lalu restart Vite. Nilai APP_ORIGIN pada backend harus sama dengan origin frontend, termasuk protokol dan port.
 
-Navbar publik menyediakan pilihan bahasa dan tombol **Login**. Tombol ini membuka popup **Siswa / Guru BK**; pendaftaran tetap tersedia pada formulir masing-masing. Admin membuka **http://localhost:5173/admin/login** secara langsung, atau `https://DOMAIN_FRONTEND/admin/login` setelah deploy. URL ini dapat di-bookmark dan di-refresh; konfigurasi Vercel meneruskannya ke aplikasi. Backend tetap memeriksa session/peran pada API admin.
+Navbar publik menyediakan pilihan bahasa dan tombol **Masuk** (ID) / **Login** (EN). Tombol ini membuka popup **Siswa / Guru BK**; pendaftaran mandiri hanya untuk siswa. Guru memperoleh akun dari administrator. Admin membuka **http://localhost:5173/admin/login** secara langsung, atau `https://DOMAIN_FRONTEND/admin/login` setelah deploy. URL ini dapat di-bookmark dan di-refresh; konfigurasi Vercel meneruskannya ke aplikasi. Backend tetap memeriksa session/peran pada API admin.
 
 **Lampiran materi dikelola admin:** buka **Kelola Materi**, pilih sekolah dan satu dari sembilan topik, lalu tambah/edit/hapus tautan PDF/dokumen, video atau catatan. Guru dan siswa hanya membaca lampiran pada Panduan. Fitur ini menyimpan tautan, belum mengunggah file dari komputer. Materi lama tetap tersimpan; guru tetap mengelola tips dan pertanyaan refleksi secara terpisah.
 

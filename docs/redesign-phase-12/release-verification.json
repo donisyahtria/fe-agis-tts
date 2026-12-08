@@ -1,0 +1,314 @@
+{
+  "verifiedAt": "2026-12-08T13:03:58.349Z",
+  "candidate": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+  "original": "16264ffb4992637bf07178f15ebcfa13d020cf2e",
+  "browser": {
+    "engine": "Edge",
+    "version": "158.0.4370.61"
+  },
+  "sourceChanges": false,
+  "fixtureOnly": true,
+  "allApiIntercepted": true,
+  "backendStarted": false,
+  "databaseUsed": false,
+  "hostedIntegrationVerified": false,
+  "phase11SuitesRerun": false,
+  "checks": [
+    {
+      "version": "v1",
+      "case": "landing",
+      "role": "public",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "login",
+      "role": "public",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "student-dashboard",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "planner",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "focus",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "notes",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "reflection",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "teacher-dashboard",
+      "role": "guru",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "teacher-inbox",
+      "role": "guru",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "admin-dashboard",
+      "role": "admin",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v1",
+      "case": "admin-users-mobile",
+      "role": "admin",
+      "result": "PASS",
+      "languagesChecked": [
+        "id"
+      ],
+      "externalOriginsBlocked": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "version": "v2",
+      "case": "landing",
+      "role": "public",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "login",
+      "role": "public",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "student-dashboard",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "planner",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "focus",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "notes",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "reflection",
+      "role": "siswa",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "teacher-dashboard",
+      "role": "guru",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "teacher-inbox",
+      "role": "guru",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "admin-dashboard",
+      "role": "admin",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "version": "v2",
+      "case": "admin-users-mobile",
+      "role": "admin",
+      "result": "PASS",
+      "languagesChecked": [
+        "id",
+        "en"
+      ],
+      "externalOriginsBlocked": []
+    },
+    {
+      "case": "direct-and-refresh /",
+      "result": "PASS"
+    },
+    {
+      "case": "direct-and-refresh /admin/login",
+      "result": "PASS"
+    },
+    {
+      "case": "direct-and-refresh /tentang-karya",
+      "result": "PASS"
+    },
+    {
+      "case": "direct-and-refresh /ketentuan-penggunaan",
+      "result": "PASS"
+    },
+    {
+      "case": "protected-session-refresh siswa",
+      "result": "PASS",
+      "note": "Internal workspace view resets to role home by existing bootstrap; no invented private URL"
+    },
+    {
+      "case": "protected-session-refresh guru",
+      "result": "PASS",
+      "note": "Internal workspace view resets to role home by existing bootstrap; no invented private URL"
+    },
+    {
+      "case": "protected-session-refresh admin",
+      "result": "PASS",
+      "note": "Internal workspace view resets to role home by existing bootstrap; no invented private URL"
+    },
+    {
+      "case": "dist-session-denial-and-existing-recovery id",
+      "result": "PASS"
+    },
+    {
+      "case": "dist-session-denial-and-existing-recovery en",
+      "result": "PASS"
+    },
+    {
+      "case": "dist-bootstrap-error-and-existing-retry",
+      "result": "PASS"
+    }
+  ]
+}

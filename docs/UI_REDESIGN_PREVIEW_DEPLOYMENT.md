@@ -55,3 +55,11 @@ Preview fixture development untuk Phase 06: [landing lokal](http://127.0.0.1:517
 | SHA kandidat dan URL deployment preview | Belum ditetapkan |
 | Smoke check deployment dan uji integrasi HTTPS | Belum dijalankan |
 | Persetujuan visual preview | Dicatat per phase; bukan izin production release |
+
+## Snapshot Phase 12 — persiapan lokal, belum deploy
+
+Pada 8 Desember 2026, checkpoint source kandidat `dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd` dicatat di [laporan Phase 12](UI_REDESIGN_PHASE_12.md). Build lokal, pemeriksaan release dan smoke build dengan fixture sintetis lulus. Ini bukan preview hosted atau real-backend integration. GET anonim domain production merespons HTTP 200; deployment ID, source SHA, project hosting dan rollback artifact yang melayani domain tidak dapat dibuktikan dari workspace. Rincian terdapat di [environment-status.json](redesign-phase-12/environment-status.json).
+
+Tidak ditemukan project/URL preview, konfigurasi project hosting lokal atau CLI hosting yang terverifikasi. URL `127.0.0.1:5174` pada bagian historis di atas berasal dari preview visual Phase 06 dan tidak sedang dijalankan; ia tidak menjadi URL preview Phase 12.
+
+**Status:** paket persiapan lokal siap untuk final owner review; hosted preview plan belum dieksekusi. Sebelum hosted preview, pemilik harus menyetujui target/project/environment/isolasi auto-deploy dan pelaksananya secara eksplisit. Deployment preview serta provisioning resource tetap menunggu otorisasi terpisah. Setelah tersedia, isi tabel environment dan hasil HTTPS/session dengan bukti baru; jangan mengubah konfigurasi production.

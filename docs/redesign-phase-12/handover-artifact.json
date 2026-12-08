@@ -1,0 +1,24 @@
+{
+  "createdAtUtc": "2026-12-08T13:59:47.093037+00:00",
+  "archive": "time-to-study-frontend-v1.0.0-20261208T135947Z-65b6f6.zip",
+  "sha256": "ff7c6a51e89282818a2fcf41391980dfb970e78eeed9a70b4bc30c95cb2e0cfd",
+  "sha256File": "time-to-study-frontend-v1.0.0-20261208T135947Z-65b6f6.zip.sha256",
+  "companionManifest": "time-to-study-frontend-v1.0.0-20261208T135947Z-65b6f6.manifest.json",
+  "baseCommit": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+  "workingTreeHasChanges": true,
+  "fileCount": 548,
+  "screenshotCount": 22,
+  "archiveCrcCheck": "PASS",
+  "everyManifestEntryHashVerified": true,
+  "prohibitedEntriesFound": [],
+  "excludedByArchivePolicy": [
+    ".env* and credentials",
+    "Git internals",
+    "dependencies and dist",
+    "test-results and reports",
+    "local databases/SQL dumps",
+    "backend repository (archive is frontend repository only)"
+  ],
+  "archivePath": "frontend/releases/time-to-study-frontend-v1.0.0-20261208T135947Z-65b6f6.zip",
+  "note": "Archive is an ignored local working-tree snapshot, not a commit, tag, hosted preview or production release. This summary is generated after the archive and is intentionally outside the ZIP."
+}

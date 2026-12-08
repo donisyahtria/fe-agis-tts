@@ -1,6 +1,6 @@
 # Rencana Implementasi UI/UX — Calm Productivity
 
-Rencana awal: 7 Desember 2026. Status 8 Desember 2026: **Phase 10 final visual approved; checkpoint `e8618a5` dan working tree bersih terverifikasi pada remote. QA fixture/backend/integrasi PostgreSQL lokal terisolasi, temuan dan pending checks dicatat pada [laporan Phase 11](UI_REDESIGN_PHASE_11.md). Phase 12 belum dimulai.**
+Rencana awal: 7 Desember 2026. Status 8 Desember 2026: **Phase 11 dan QA11-05 final technical/visual approved. Checkpoint `dd0a7ae` di remote dan working tree bersih terverifikasi saat entry Phase 12. Persiapan release/penyerahan lokal tersedia pada [laporan Phase 12](UI_REDESIGN_PHASE_12.md); hosted preview, pemeriksaan manual, final owner acceptance dan production release masih pending.**
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit dan inventaris 38 view](UI_REDESIGN_AUDIT.md), [checklist dan acceptance criteria](UI_REDESIGN_CHECKLIST.md).
 
@@ -16,7 +16,7 @@ Aturan yang berlaku pada setiap paket:
 - Pertahankan [release policy](UI_REDESIGN_RELEASE_POLICY.md), [preview deployment terpisah](UI_REDESIGN_PREVIEW_DEPLOYMENT.md), dan [rollback runbook](UI_REDESIGN_ROLLBACK.md). Jangan mengubah konfigurasi deployment production. Visual approval bukan persetujuan production release; release memerlukan persetujuan eksplisit pemilik setelah seluruh hasil redesign disetujui.
 - Backend, database/schema, API contract (endpoint/metode/payload), autentikasi/guard, permission, consent, storage key, validasi/domain, revision, hak sekolah/pemilik, algoritme fitur, timer, draft dan kedua model perencanaan tetap dipertahankan. Jangan membangun ulang backend atau mengganti framework.
 - Jangan menambah fitur di luar kebutuhan proposal tanpa persetujuan, menghapus fitur existing secara sepihak, atau melakukan refactoring besar tanpa kebutuhan teknis yang jelas. Selisih proposal tidak otomatis menjadi pekerjaan fitur baru dalam redesign. Prioritaskan usability, stabilitas, aksesibilitas, keamanan data dan kesesuaian akademik; hindari overengineering serta refinement visual berulang tanpa temuan konkret.
-- Penyelarasan scope sebelumnya hanya dokumentasi. Instruksi Phase 10 setelah final approval Phase 09 mengizinkan pemeriksaan responsive/accessibility dan perbaikan proporsional seluruh route existing, tanpa audit kebutuhan ulang, Phase 11, commit, push, merge atau deployment otomatis.
+- Riwayat otorisasi fase mengikuti instruksi pemilik; instruksi Phase 12 terakhir hanya mengizinkan release preparation dan academic handover. Tidak mengizinkan commit/push, deployment preview/resource hosted atau production release otomatis.
 - `dev/preview-api.js` dan intersepsi API hanya untuk tes/preview development existing. Entry produksi tetap menggunakan layanan aktual; tidak ada fallback data sintetis saat error.
 - Perubahan label/tata letak/semantik markup boleh; callback aksi existing tetap digunakan. Perbaikan state UI draft/fokus dibatasi presentasi dan dicatat secara eksplisit. Masalah domain di luar UI dibuat catatan terpisah.
 - Tidak menambah dependency secara default. Bila kemudian diperlukan, dokumentasikan kebutuhan, alternatif, dampak bundle/lisensi, dan scope sebelum implementasi dependency itu.
@@ -139,6 +139,7 @@ Roadmap berikut menggantikan penamaan paket kerja awal P0–P9, bukan menggabung
 
 ### 4.1 Jejak phase awal
 
+- **Phase 00 — referensi awal:** proposal dan HTML original dipertahankan. Tidak ditemukan laporan Phase 00 tersendiri pada repository; tidak mengarang pelaksanaan atau approval historis.
 - **Phase 01 — Audit & Discovery:** [audit/inventaris](UI_REDESIGN_AUDIT.md), rencana dan checklist ini menjadi baseline historis; tidak diaudit ulang dalam penyelarasan scope.
 - **Phase 02 — Calm Productivity Design System:** [design system](UI_DESIGN_SYSTEM.md) menjadi fondasi identitas visual yang disetujui.
 - **Phase 03 — Application Shell** dan **Phase 04 — Student Dashboard:** masing-masing tetap phase tersendiri, dengan bukti pada [laporan bersama Phase 03 & 04](UI_REDESIGN_PHASE_03_04.md).
@@ -157,7 +158,7 @@ Roadmap berikut menggantikan penamaan paket kerja awal P0–P9, bukan menggabung
 | **Phase 11 — Quality Assurance**                 | Regresi menyeluruh seluruh route/fitur/role dan state data sesuai checklist; unit/browser/exporter yang relevan, production build dan local release check; verifikasi parity serta penutupan temuan. Integrasi server hanya pada lingkungan terisolasi yang diotorisasi.                         | QA frontend dan backend existing pada database testing lokal disposable; hasil final, permission/persistence, traceability dan pending checks pada [laporan Phase 11](UI_REDESIGN_PHASE_11.md). Menunggu final review pemilik; bukan izin release.                  |
 | **Phase 12 — Final Release & Academic Handover** | Kandidat final untuk review pemilik, preview terpisah, release notes, panduan penggunaan, source/atribusi dan paket penyerahan existing; register perbedaan proposal–implementasi, hasil teknis, status/bukti evaluasi akademik, keterbatasan, serta rollback runbook yang siap sebelum release. | Setelah QA dan review seluruh hasil redesign. Ikuti release policy: **visual approval bukan production release approval**; deployment production hanya atas persetujuan eksplisit pemilik. Evaluasi akademik yang belum dilakukan tetap dilaporkan belum dilakukan. |
 
-Phase 10 final visual approved. Instruksi Phase 11 mengizinkan QA integrasi nyata pada database testing lokal khusus menggunakan backend/tooling existing, tanpa menulis backend atau menyentuh database aplikasi/production. Hasil dan readiness aktual tersedia pada [laporan Phase 11](UI_REDESIGN_PHASE_11.md); Phase 12 tetap terpisah dan belum dimulai. Regresi fixture tidak menggantikan integrasi server atau validasi akademik. Halaman bersama diperiksa pada role terdampak tanpa redesign ulang.
+Phase 11 dan QA11-05 telah mendapat final technical/visual approval. Hasil backend disposable lokal dan fixture tetap terpisah pada laporan Phase 11. Phase 12 menyiapkan kandidat aplikasi `dd0a7ae`, build/check dan smoke dist lokal, panduan pengguna/akademik, perbandingan V1/V2 serta plan preview/rollback. Tidak ada source aplikasi berubah atau deployment dilakukan. Regresi fixture tidak menggantikan integrasi HTTPS hosted atau validasi akademik.
 
 ## 5. Spesifikasi per keluarga halaman
 
@@ -223,10 +224,10 @@ Status evaluasi akademik mengikuti bukti pelaksanaan pada dokumen existing. Form
 
 ## 8. Titik review yang diminta
 
-1. **Sekarang:** final review hasil **Phase 10** pada [laporan, pengujian, screenshot dan checklist manual pemilik](UI_REDESIGN_PHASE_10.md). Final visual approval Phase 09 dan checkpoint commit/push telah diverifikasi sebelum implementasi.
-2. **Berikutnya, setelah instruksi melanjutkan:** Phase 11 untuk QA akhir/integrasi terisolasi, ID/EN menyeluruh, filter Data Siswa dan penutupan pending manual. Penyelesaian Phase 10 tidak memulai Phase 11.
-3. **Phase 12:** review kandidat final, kelengkapan penyerahan akademik, gap yang dinyatakan jujur, preview dan kesiapan rollback. Production release hanya setelah persetujuan eksplisit pemilik atas seluruh hasil redesign dan release; tanpa itu tidak ada deployment production.
+1. **Sekarang:** final owner review [Phase 12](UI_REDESIGN_PHASE_12.md), panduan/paket akademik, perbandingan V1/V2 dan [checklist penerimaan](UI_REDESIGN_CHECKLIST.md#penerimaan-pemilik-phase-12).
+2. **Setelah approval terpisah:** siapkan/aktifkan preview hosted yang target, database QA dan origin-nya telah diverifikasi; jalankan HTTPS/session smoke dan pemeriksaan manusia yang tersedia. Jangan membuat resource atau deployment sebelum approval.
+3. **Production release:** hanya setelah kandidat, hasil hosted/manual, residual risks dan rollback artifact ditinjau serta pemilik menyetujui branch/target/tindakan release secara eksplisit. Evaluasi akademik tetap kegiatan terpisah.
 
 Usulan font/ikon tidak membutuhkan pergantian framework atau dependency runtime. Keputusan tentang metode penelitian, klasifikasi urgensi, auto-reminder, reset password email, atau fitur domain baru tidak masuk redesign ini.
 
-Pekerjaan saat ini berhenti pada penyerahan Phase 10 untuk final review pemilik. Phase 11 dan production release belum diizinkan; tidak ada commit, push, merge atau deployment otomatis.
+Pekerjaan saat ini berhenti pada persiapan lokal dan dokumentasi Phase 12 untuk final owner review. Development READY, technical release CONDITIONAL, owner acceptance PENDING OWNER APPROVAL dan academic evaluation readiness CONDITIONAL. Roadmap tidak digabung/dihapus; 07.1, 08.1 dan QA11-05 adalah refinement existing. Production belum dirilis; tidak ada Phase 12.1/13, commit, push, merge atau deployment otomatis.

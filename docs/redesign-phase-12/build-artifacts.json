@@ -1,0 +1,245 @@
+{
+  "candidate": "dd0a7aeca8b91d3001c8ddd56603816ca0ad3bcd",
+  "generatedAt": "2026-12-08T13:03:05.735Z",
+  "sourceUnchangedFromPhase11": true,
+  "buildOutput": "dist",
+  "forbiddenMarkersDetected": 0,
+  "note": "Static file/known-marker audit, not universal secret scanning or security certification",
+  "files": [
+    {
+      "file": "dist/assets/dashboard-preview-Da4e-EGc.png",
+      "bytes": 138077,
+      "sha256": "50ea17a925d4267392fbb16bc798973d0ca57379ecf2f9591dcfd9e6a0fef0ee"
+    },
+    {
+      "file": "dist/assets/index-DmiRJNxB.js",
+      "bytes": 230163,
+      "sha256": "c306ba48accfc8345008bb19b9d0bed339cb2ffb8d7ccdfdadb6d7a40efca321"
+    },
+    {
+      "file": "dist/assets/index-DR4sMz9E.css",
+      "bytes": 104575,
+      "sha256": "9804c9f521c27fed2cab30928be50d041b3f72d29a5b18acb107ed61db612d7c"
+    },
+    {
+      "file": "dist/assets/Manrope-DIRNzeTG.ttf",
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    {
+      "file": "dist/assets/PlusJakartaSans-BZU_LQer.ttf",
+      "bytes": 176288,
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8"
+    },
+    {
+      "file": "dist/dokumen/identitas-karya.pdf",
+      "bytes": 50418,
+      "sha256": "f60ac0c8c22779687615c45725b612b8ae0dbea9432882e60d6e70cf08074480"
+    },
+    {
+      "file": "dist/index.html",
+      "bytes": 1220,
+      "sha256": "0e371d5ade7d47b10801a16f09f00d6f7a1c332124c0a2f93f8e62c36e3381c9"
+    },
+    {
+      "file": "dist/karya.json",
+      "bytes": 240,
+      "sha256": "0f9825168a5d86b6cf01e4cafa4763eb4df9705a26132e799eeae2b2d30c34af"
+    },
+    {
+      "file": "dist/materi/01-latihan-en.pdf",
+      "bytes": 58480,
+      "sha256": "dd9199fcc9a77174e7b711b96376c0dc17e91554e7173e1c7cc8fc82eb5b2510"
+    },
+    {
+      "file": "dist/materi/01-latihan-id.pdf",
+      "bytes": 58209,
+      "sha256": "31c04ccf7cc5e54fd6ecffd0bd2ded70cda40b2cb955511d70e6d4853447a4b3"
+    },
+    {
+      "file": "dist/materi/01-visual-en.svg",
+      "bytes": 2360,
+      "sha256": "ede9c9e6cfa486fdaaffef333269d1957d14b90a587525fd12ca7b9c77b113be"
+    },
+    {
+      "file": "dist/materi/01-visual-id.svg",
+      "bytes": 2445,
+      "sha256": "b334dc7adb512970009467bd09439fb3045a99f2aee211477a6784bd7f02efc0"
+    },
+    {
+      "file": "dist/materi/02-latihan-en.pdf",
+      "bytes": 58057,
+      "sha256": "f2be3a44fce00246afe9726a718b688e874ead1bb7c0583fd96a1b246d1227c9"
+    },
+    {
+      "file": "dist/materi/02-latihan-id.pdf",
+      "bytes": 57905,
+      "sha256": "bf480b3776ebb6ac37cab3fcac2518521a0a76bf35fcdeb2db3be5fe4d85a662"
+    },
+    {
+      "file": "dist/materi/02-visual-en.svg",
+      "bytes": 2429,
+      "sha256": "3b180c431b2a1c29633a83370188adb0b52bfb4f0f641df44886f3bf89f6c75e"
+    },
+    {
+      "file": "dist/materi/02-visual-id.svg",
+      "bytes": 2545,
+      "sha256": "276f20195d23f474cc7e8f79135a099bd459d9810de5b06d8ef65197135244fe"
+    },
+    {
+      "file": "dist/materi/03-latihan-en.pdf",
+      "bytes": 57325,
+      "sha256": "4bac1a515395787a7f9d5702d5cbf5ecb030aca3e36ec0c1e3a751b8bb4fa6ed"
+    },
+    {
+      "file": "dist/materi/03-latihan-id.pdf",
+      "bytes": 56853,
+      "sha256": "68fd75d0c326b01e3aeca6dac3f5f7b568d51fca0082d1f2fca42910a149a0a9"
+    },
+    {
+      "file": "dist/materi/03-visual-en.svg",
+      "bytes": 2447,
+      "sha256": "eed6590b17f938225f4d6cea2005c2fb9e0936e5d418a6f63a5e65f44859d6b5"
+    },
+    {
+      "file": "dist/materi/03-visual-id.svg",
+      "bytes": 2442,
+      "sha256": "369f0d8e36fa261d10f53c2378ea8a5ad9e21bd13b91b23d3213efdd3d1edfe5"
+    },
+    {
+      "file": "dist/materi/04-latihan-en.pdf",
+      "bytes": 60026,
+      "sha256": "d7764b58b8847954bea9085a546698adde81176ac4071d608d5fcf960a153f01"
+    },
+    {
+      "file": "dist/materi/04-latihan-id.pdf",
+      "bytes": 60087,
+      "sha256": "03fa817b2e624d2c9063e4bd85397b2b6dca403fff0e1e1af7c114b75130443f"
+    },
+    {
+      "file": "dist/materi/04-visual-en.svg",
+      "bytes": 2420,
+      "sha256": "c283c399941afd224fa6e63a59b11a6739c28769d8e6a6f13f44912aba013c8e"
+    },
+    {
+      "file": "dist/materi/04-visual-id.svg",
+      "bytes": 2461,
+      "sha256": "df0e4e85b037e5d63019fa925b29265739e04693a8aa00e1d2e50c70c1a21359"
+    },
+    {
+      "file": "dist/materi/05-latihan-en.pdf",
+      "bytes": 57757,
+      "sha256": "661142b4b951308df8d6d81a159796422657a3731e6a9b5285db5d0c93fcbebc"
+    },
+    {
+      "file": "dist/materi/05-latihan-id.pdf",
+      "bytes": 57639,
+      "sha256": "5addb4ce9e6d47d1e800ae68851f6af805024c51756f9e2c68695e0bc7d533af"
+    },
+    {
+      "file": "dist/materi/05-visual-en.svg",
+      "bytes": 2502,
+      "sha256": "bd61685393ca7a0c826a4d83839c8bf1162871c2b2b9169cb85105da004c88b8"
+    },
+    {
+      "file": "dist/materi/05-visual-id.svg",
+      "bytes": 2506,
+      "sha256": "38e032db6ac9d8dde004e84c0dbe2ae7999dd0a0410acb630a13148b4718d4a7"
+    },
+    {
+      "file": "dist/materi/06-latihan-en.pdf",
+      "bytes": 57826,
+      "sha256": "dac61814ab258e88bbd989f8da8d4eca69d455197873dd35075e6bf9213eca10"
+    },
+    {
+      "file": "dist/materi/06-latihan-id.pdf",
+      "bytes": 58560,
+      "sha256": "b4ec3b98a5cfcb3e633a0c39bea1ff37b7c2e414b9b8dc1742bf608fcf62ac79"
+    },
+    {
+      "file": "dist/materi/06-visual-en.svg",
+      "bytes": 2476,
+      "sha256": "8963cbc1c7185d145021bcd94d1632fa7e10813a7227b03f944728e7a9e2d4c8"
+    },
+    {
+      "file": "dist/materi/06-visual-id.svg",
+      "bytes": 2457,
+      "sha256": "f593c4d36b09b6e13e472a36d0b8bdbc20fd8c3e474dfc43bf1a8ff35bdfce36"
+    },
+    {
+      "file": "dist/materi/07-latihan-en.pdf",
+      "bytes": 59172,
+      "sha256": "3285e6b4167d485a7c1d2984697c7853f1abc5694a256895226594f50fd20c09"
+    },
+    {
+      "file": "dist/materi/07-latihan-id.pdf",
+      "bytes": 58361,
+      "sha256": "8bcce6f164d34d0e934e5403085fdeb1be0b1664cc0917fbd2d17b225b4e752f"
+    },
+    {
+      "file": "dist/materi/07-visual-en.svg",
+      "bytes": 2410,
+      "sha256": "1cc84a1203ef8ab0f17495ce8e6413c7caa4e138ee3e2cfa8e503285595c0ae3"
+    },
+    {
+      "file": "dist/materi/07-visual-id.svg",
+      "bytes": 2488,
+      "sha256": "a5766dcc67f0d1bc81d621c0adc36d1c4c92db66dd41968d96e0ff32d2a1a1f7"
+    },
+    {
+      "file": "dist/materi/08-latihan-en.pdf",
+      "bytes": 60896,
+      "sha256": "17aee8e372233d182017456743a6abc2d93520f23bd0aa171006261c5be9de5a"
+    },
+    {
+      "file": "dist/materi/08-latihan-id.pdf",
+      "bytes": 59067,
+      "sha256": "d9ca9faf32d9b4d0f8c31453fedf87be269546849ea44b111a0feba68edf0f65"
+    },
+    {
+      "file": "dist/materi/08-visual-en.svg",
+      "bytes": 2424,
+      "sha256": "a85369495f00a4d5944ca7b7d76eee72d592ea331eed42d4258ad6eb9e346c05"
+    },
+    {
+      "file": "dist/materi/08-visual-id.svg",
+      "bytes": 2430,
+      "sha256": "88e589ab2ad9bbed673f995bc7912b3fa3505a1952cf759ae81daf725b26f4cb"
+    },
+    {
+      "file": "dist/materi/09-latihan-en.pdf",
+      "bytes": 60509,
+      "sha256": "9f0b6b18f7f580294c644fe835736099ba3e5b1a97717ab625d86c36ff6de5aa"
+    },
+    {
+      "file": "dist/materi/09-latihan-id.pdf",
+      "bytes": 59972,
+      "sha256": "876ae472a8349fd5232a027a6843f8891ff2d5ede032d2c74cd7cb6ae6bcc9d1"
+    },
+    {
+      "file": "dist/materi/09-visual-en.svg",
+      "bytes": 2581,
+      "sha256": "42eece9bf9782c0f5c5135fdbec2d470c8367fde2b2046e861e43acb6d4a32ea"
+    },
+    {
+      "file": "dist/materi/09-visual-id.svg",
+      "bytes": 2633,
+      "sha256": "9fc1f00d8d3f134d6a1922276b30289970be6f04d2d6c3b75c4af42db6438793"
+    },
+    {
+      "file": "dist/materi/manifest.json",
+      "bytes": 2658,
+      "sha256": "6b21d77dcd7d6555a10c6bf786bb11001224659c4b7584bd529c786929bb1dac"
+    },
+    {
+      "file": "dist/materi/time-to-study-latihan-en.pdf",
+      "bytes": 122029,
+      "sha256": "0c94f24727d5f92563ffd5b8793fd60306d294509ea33a6fe322286e25406820"
+    },
+    {
+      "file": "dist/materi/time-to-study-latihan-id.pdf",
+      "bytes": 120384,
+      "sha256": "3cee6bb6380179455848383e9ab9bd8d258dbf12e6b0f8d370e1b5dbba78d737"
+    }
+  ]
+}

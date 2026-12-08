@@ -93,3 +93,19 @@ Kebutuhan → implementasi aktual → bukti → status berikut membatasi klaim p
 Status “Terimplementasi dan terverifikasi” di sini berarti perilaku teknis dalam scope bukti tersebut, bukan sertifikasi keamanan, WCAG, efektivitas belajar atau kelayakan akademik. Validasi ahli materi, validasi ahli media, uji pengguna terbatas dan evaluasi kelayakan tetap empat kegiatan berbeda dari QA otomatis; belum dilakukan dan tidak diberi hasil rekaan.
 
 Dokumen penelitian: [panduan dan formulir](pengujian/README.md). Diagram terbaru: [alur tujuh halaman](alur-aplikasi.md).
+
+## Verifikasi Phase 12 untuk register kebutuhan
+
+Pemeriksaan tambahan Phase 12 terbatas pada build kandidat `dd0a7ae`, `check:release`, audit isi dist dan smoke lokal dengan fixture sintetis; bukti rinci tersedia pada [laporan Phase 12](UI_REDESIGN_PHASE_12.md) dan [manifest](redesign-phase-12/manifest.json). Pemeriksaan ini tidak mengubah hasil/tingkat implementasi kebutuhan pada 54 baris register di atas, dan tidak menggantikan uji integrasi backend Phase 11 atau pengujian manusia. Dua bahasa diperiksa pada halaman yang tercantum dalam smoke manifest; terjemahan semua materi/instrumen tetap perlu telaah.
+
+| Kategori bukti | Status pada penyerahan |
+| --- | --- |
+| Pengujian teknis lokal | Build, release check, dist audit dan smoke fixture terisolasi lulus sesuai cakupan Phase 12; tidak ada suite Phase 11 yang diklaim dijalankan ulang |
+| Validasi ahli materi BK | Belum dilaksanakan / belum ada hasil |
+| Validasi ahli media | Belum dilaksanakan / belum ada hasil |
+| Uji pengguna akademik | Belum dilaksanakan / belum ada hasil |
+| Evaluasi kelayakan/efektivitas | Belum dilaksanakan / belum ada hasil |
+| Klarifikasi proposal, instrumen, sumber dan perbedaan implementasi | Menunggu penyusun/pembimbing; catatan selisih tetap pada register di atas |
+| Uji HTTPS/session/hosted preview dan perangkat nyata | Pending; perlu target QA terpisah dan approval pemilik |
+
+Tidak ada perubahan sepihak pada status baris P/S/G/A berdasarkan visual, screenshot, atau test fixture. Proposal dan register tetap menjadi acuan akademik, sedangkan implementasi aktual dan batas teknis ditulis apa adanya.
