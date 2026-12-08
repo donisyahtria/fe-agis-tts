@@ -63,9 +63,9 @@ async function saveAccount() {
     discardStaffDraft('account');
     await refreshData();
     renderApp();
-    toast(L('Akun diperbarui.', 'Account updated.'));
+    toast(L('Akun diperbarui.', 'Account updated.'), { tone: 'success' });
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 export { renderAccountPage };

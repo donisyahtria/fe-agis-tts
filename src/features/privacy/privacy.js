@@ -139,9 +139,11 @@ async function clearMyData() {
     await refreshData();
     discardAllStudentDrafts();
     renderApp();
-    toast(L('Data belajar dan pesan dihapus.', 'Study data and messages cleared.'));
+    toast(L('Data belajar dan pesan dihapus.', 'Study data and messages cleared.'), {
+      tone: 'success',
+    });
   } catch (error) {
-    toast(error.message);
+    toast(error);
   }
 }
 export { renderPrivacyPage };

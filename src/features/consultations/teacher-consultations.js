@@ -130,7 +130,7 @@ async function setMessageStatus(id, status) {
       transferStaffDraft(draftKey, `reply:${id}:${updated.revision}`);
     renderApp();
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 /**
@@ -152,9 +152,9 @@ async function replyToMessage(id) {
     discardStaffDraft('reply:' + id);
     await refreshData();
     renderApp();
-    toast(L('Balasan terkirim.', 'Reply sent.'));
+    toast(L('Balasan terkirim.', 'Reply sent.'), { tone: 'success' });
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 /**

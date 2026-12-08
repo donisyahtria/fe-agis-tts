@@ -101,9 +101,9 @@ async function removeAttachment(data, topic, item) {
       guideAttachments: attachments,
     });
     renderApp();
-    toast(L('Lampiran dihapus.', 'Attachment deleted.'));
+    toast(L('Lampiran dihapus.', 'Attachment deleted.'), { tone: 'success' });
   } catch (error) {
-    toast(error.message);
+    toast(error);
   }
 }
 

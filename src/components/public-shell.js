@@ -5,15 +5,27 @@ import { setLanguage } from '../i18n/index.js';
 import { bindAction } from '../lib/events.js';
 import { escapeHtml as safe } from '../lib/dom.js';
 import { openModal, closeModal } from './modal.js';
-import { button } from './ui/components.js';
+import { button, dialogFrame } from './ui/components.js';
 import { icon } from './ui/icons.js';
 import { workLink } from './work-footer.js';
 
 export const publicText = (id, en) => (appState.language === 'id' ? id : en);
 export function publicDialog(title, body, actions = '') {
   openModal(
-    `<div class="ds-root cp-public-dialog"><h2 class="ds-section-title">${safe(title)}</h2>${body}${actions ? `<div class="ds-actions">${actions}</div>` : ''}</div>`,
-    { className: 'cp-public-modal', lockScroll: true, initialFocus: 'container' },
+    dialogFrame({
+      title,
+      body,
+      actions,
+      closeLabel: publicText('Tutup dialog', 'Close dialog'),
+      onClose: closeModal,
+      className: 'cp-public-dialog',
+    }),
+    {
+      className: 'cp-public-modal',
+      lockScroll: true,
+      inertBackground: true,
+      initialFocus: 'container',
+    },
   );
 }
 export function publicGo(view) {
@@ -32,7 +44,9 @@ function sectionLink(target, label) {
     closeModal();
     if (appState.view !== 'home') navigate('home');
     const section = document.getElementById(target);
-    section?.scrollIntoView({ behavior: 'smooth' });
+    section?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
     if (section) {
       section.tabIndex = -1;
       section.focus({ preventScroll: true });
@@ -112,19 +126,38 @@ export function publicTopbar() {
     )}</div>${button({ label: publicText('Login', 'Log in'), onClick: chooseLogin })}</nav><button type="button" class="ds-button ds-button--ghost ds-button--icon cp-public-menu-toggle" aria-haspopup="dialog" aria-label="${publicText('Buka menu publik', 'Open public menu')}" ${bindAction('click', mobileMenu)}>${icon('ellipsis')}</button></div></div></header>`;
 }
 
-// Passwords and other drafts stay in memory only; snapshots are discarded when leaving this auth role.
+// Passwords remain native input nodes during the same form's render. Never serialize them into drafts.
 const drafts = new Map();
 let observer;
+const nativePasswords = new Map();
+let authFocus;
 export function capturePublicDraft() {
+  authFocus = null;
   const auth = document.querySelector('.cp-auth');
   if (!auth) return;
   if (auth.dataset.view !== appState.view) {
     drafts.clear();
+    nativePasswords.clear();
     return;
+  }
+  nativePasswords.set(auth.dataset.authKey, [...auth.querySelectorAll('#pw,#pw2')]);
+  const focused = document.activeElement;
+  if (auth.contains(focused)) {
+    const selector = focused.id
+      ? `#${focused.id}`
+      : focused.dataset.passwordToggle
+        ? `[data-password-toggle="${focused.dataset.passwordToggle}"]`
+        : null;
+    if (selector) authFocus = { key: auth.dataset.authKey, selector };
   }
   drafts.set(auth.dataset.authKey, {
     fields: [...auth.querySelectorAll('input,select,textarea')]
-      .filter((node) => node.id && (node.tagName !== 'SELECT' || node.options.length))
+      .filter(
+        (node) =>
+          node.id &&
+          !node.matches('[type="password"],#pw,#pw2') &&
+          (node.tagName !== 'SELECT' || node.options.length),
+      )
       .map((node) => ({
         id: node.id,
         value: node.value,
@@ -144,8 +177,13 @@ export function mountPublicUI(root) {
   const auth = root.querySelector('.cp-auth');
   if (!auth) {
     drafts.clear();
+    nativePasswords.clear();
+    authFocus = null;
     return;
   }
+  if (nativePasswords.has(auth.dataset.authKey))
+    for (const field of nativePasswords.get(auth.dataset.authKey))
+      auth.querySelector(`#${field.id}`)?.replaceWith(field);
   const draft = drafts.get(auth.dataset.authKey);
   if (draft) {
     for (const field of draft.fields) {
@@ -156,7 +194,6 @@ export function mountPublicUI(root) {
         ![...node.options].some((option) => option.value === field.value)
       )
         continue;
-      if (['pw', 'pw2'].includes(field.id)) node.type = field.type;
       node.value = field.value;
       if (node.type === 'checkbox' || node.type === 'radio') node.checked = field.checked;
       if (field.selection) node.setSelectionRange(...field.selection);
@@ -195,6 +232,9 @@ export function mountPublicUI(root) {
     });
   };
   update();
+  if (authFocus?.key === auth.dataset.authKey)
+    auth.querySelector(authFocus.selector)?.focus({ preventScroll: true });
+  authFocus = null;
   observer = new MutationObserver(update);
   observer.observe(auth, {
     subtree: true,

@@ -36,6 +36,20 @@ export function button({
 
 export const iconButton = (options) => button({ ...options, iconOnly: true });
 
+/** Shared framing only; the caller retains its dialog engine, scope and actions. */
+export function dialogFrame({
+  title,
+  body,
+  actions = '',
+  closeLabel,
+  onClose,
+  className = '',
+  headingClass = '',
+  actionsClass = 'ds-actions',
+}) {
+  return `<div class="ds-root cp-dialog-frame ${className}"><header class="cp-dialog-heading ${headingClass}"><h2>${safe(title)}</h2>${button({ label: closeLabel, icon: 'x', iconOnly: true, variant: 'ghost', onClick: onClose })}</header>${body}${actions ? `<div class="${actionsClass} cp-dialog-actions">${actions}</div>` : ''}</div>`;
+}
+
 /** label is required; an explicit id/name allows legacy handlers and FormData contracts to be retained. */
 function field(options, control) {
   const { label, help = '', error = '', id = uiId('field'), required = false } = options;

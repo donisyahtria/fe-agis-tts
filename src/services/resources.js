@@ -74,7 +74,7 @@ export function resource(path, { freshOnEnter = false } = {}) {
 
 /** Keadaan kosong berbeda dari server gagal; tidak mengisi angka contoh sebagai pengganti data. */
 export function resourceStatus(record) {
-  if (record.status === 'loading') return notice(label('Memuat data…', 'Loading data…'));
+  if (record.status === 'loading') return notice(label('Memuat data…', 'Loading data…'), 'loading');
   if (record.status === 'error') {
     return (
       notice(

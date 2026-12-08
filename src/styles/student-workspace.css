@@ -528,17 +528,7 @@
 .sw .field-error {
   color: var(--ds-danger);
 }
-.sw .btn,
-.sw-modal .btn {
-  min-height: 44px;
-  padding: 10px 16px;
-  font-size: 14px;
-  border-radius: 12px;
-  box-shadow: none;
-  background: var(--ds-primary);
-  color: var(--ds-on-primary);
-  border: 1px solid var(--ds-primary);
-}
+
 .sw .btn.t,
 .sw-modal .btn.t,
 .sw .btn.o {

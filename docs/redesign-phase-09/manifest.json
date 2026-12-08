@@ -1,0 +1,126 @@
+{
+  "phase": "09",
+  "capturedAt": "2026-12-08T03:23:41.358Z",
+  "screenshots": [
+    {
+      "file": "shared-buttons.png",
+      "description": "Existing opt-in shared design system: approved button variants",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "shared-form-states.png",
+      "description": "Existing opt-in shared forms, validation, readonly, disabled and native choices",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "editor-validation.png",
+      "description": "Staff native validation, shared modal frame and close control",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "editor-pending.png",
+      "description": "Real pending fixture save: disabled submit and busy indicator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "feedback-success.png",
+      "description": "Confirmed fixture save, original inline feedback lifecycle",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "feedback-error.png",
+      "description": "Explicit component example: escaped error and semantic icon",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "resource-loading.png",
+      "description": "Pending fixture GET with busy state, no empty result",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "resource-error.png",
+      "description": "Failed fixture GET with existing retry callback, no empty result",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "resource-empty.png",
+      "description": "Successful empty fixture response after explicit retry",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "alarm-guru.png",
+      "description": "Actual fixture reminder fields in the shared frame; sound/interval behavior tested separately",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "navigation-menu.png",
+      "description": "Existing menu grouping, active route, language and focus controls retained",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    },
+    {
+      "file": "alarm-siswa.png",
+      "description": "Actual fixture reminder fields in the shared frame; sound/interval behavior tested separately",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "id",
+      "source": "isolated synthetic API / existing development showcase"
+    }
+  ]
+}

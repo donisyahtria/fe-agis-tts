@@ -1,5 +1,7 @@
 # Phase 08 — Teacher & Admin Workspace
 
+> Pembaruan approval: instruksi Phase 09 menyatakan **Phase 08 dan 08.1 final visual approved**. Checkpoint `570823b` sudah di-commit dan di-push oleh pemilik; diverifikasi sebelum implementasi berikutnya. Bukti lanjutan pada [Phase 09](UI_REDESIGN_PHASE_09.md). Catatan review/historis di bawah tetap dipertahankan.
+
 8 Desember 2026 · branch `redesign/calm-productivity` · baseline `a812e508606c2e59fcdde7e22a5186191711fa42`.
 
 Status masuk: technical dan final visual approval Phase 07.1 telah diberikan pemilik melalui instruksi Phase 08; checkpoint Phase 07.1 `92993f2`. Working tree frontend bersih saat pekerjaan dimulai. **Phase 08 diterima dengan minor revisions. Refinement Phase 08.1 dicatat pada bagian Final Visual Review & Refinement Phase 08.1 di bawah; menunggu final approval pemilik. Phase 09 belum dimulai.** Visual approval bukan persetujuan production release.
@@ -274,4 +276,4 @@ Acceptance Phase 08.1:
 - [x] Seluruh 210 browser, 8 unit, 2 exporter, build dan local release check lulus.
 - [x] Sepuluh screenshot dan manifest tersedia, preview lokal aktif dan telah merespons HTTP 200.
 - [x] Backend bersih; frontend tetap di branch redesign, main/backup tetap, tidak ada commit/push/merge/deployment.
-- [ ] Final visual approval pemilik untuk Phase 08.1.
+- [x] Final visual approval pemilik untuk Phase 08.1, melalui instruksi Phase 09.

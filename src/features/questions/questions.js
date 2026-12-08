@@ -127,7 +127,7 @@ export function renderQuestionsPage() {
                     });
                     renderApp();
                   } catch (e) {
-                    toast(e.message);
+                    toast(e);
                   }
                 },
                 q.active ? 'd' : 'g',
@@ -207,7 +207,7 @@ export function renderQuestionnaire(kind) {
           await writeResource('/student/questionnaires/' + kind, 'PUT', payload);
           discardStudentDraft('questionnaire-' + kind);
           renderApp();
-          toast(L('Jawaban tersimpan.', 'Responses saved.'));
+          toast(L('Jawaban tersimpan.', 'Responses saved.'), { tone: 'success' });
         } catch (e) {
           this.querySelector('[role=alert]').textContent = e.message;
           submit.disabled = false;

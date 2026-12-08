@@ -1,0 +1,201 @@
+/* Phase 09: bridge existing renderers to approved tokens. Page composition stays in its feature sheet. */
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-control-height);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: var(--ds-border-width) solid transparent;
+  border-radius: var(--ds-radius-control);
+  font: var(--ds-weight-semibold) var(--ds-text-label)/var(--ds-leading-label) var(--ds-font-body);
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  box-shadow: none;
+  white-space: normal;
+  transition:
+    background-color var(--ds-transition),
+    border-color var(--ds-transition);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn.g {
+  background: var(--ds-surface);
+  color: var(--ds-primary);
+  border-color: var(--ds-input-border);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn.d {
+  background: var(--ds-danger-surface);
+  color: var(--ds-danger);
+  border-color: var(--ds-danger);
+}
+/* Sage is an existing contextual/selected staff variant, not a disabled button. */
+body.calm-app .mw .btn.t {
+  background: var(--ds-selected);
+  color: var(--ds-on-selected);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn:hover:not(:disabled) {
+  background: var(--ds-primary-hover);
+  color: var(--ds-on-primary);
+  filter: none;
+  transform: none;
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn.g:hover:not(:disabled) {
+  background: var(--ds-hover);
+  color: var(--ds-primary);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn.d:hover:not(:disabled) {
+  background: var(--ds-danger-hover);
+  color: var(--ds-on-primary);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn:active:not(:disabled) {
+  background: var(--ds-primary-active);
+  color: var(--ds-on-primary);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn.g:active:not(:disabled) {
+  background: var(--ds-active);
+  color: var(--ds-primary);
+}
+body:is(.calm-app, .calm-public) :is(.cp-shell, .modal) .btn:disabled {
+  background: var(--ds-disabled);
+  color: var(--ds-on-disabled);
+  border-color: var(--ds-input-border);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.btn[aria-busy='true'] {
+  cursor: progress;
+}
+.btn[aria-busy='true']::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: cp-component-spin var(--ds-duration-spin) linear infinite;
+}
+body:is(.calm-app, .calm-public)
+  :is(.sw, .mw, .cp-auth, .modal)
+  :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--ds-danger);
+  border-width: var(--ds-border-strong);
+}
+body:is(.calm-app, .calm-public)
+  :is(.sw, .mw, .cp-auth, .modal)
+  :is(input, select, textarea):disabled,
+body:is(.calm-app, .calm-public)
+  :is(.sw, .mw, .cp-auth, .modal)
+  :is(input, select, textarea)[readonly] {
+  color: var(--ds-on-disabled);
+  background: var(--ds-disabled);
+  opacity: 1;
+}
+body:is(.calm-app, .calm-public)
+  :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus);
+  outline-offset: var(--ds-space-1);
+}
+.cp-dialog-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  margin-bottom: var(--ds-space-5);
+}
+.cp-dialog-heading h2 {
+  font: var(--ds-weight-bold) var(--ds-text-subheading)/1.4 var(--ds-font-heading);
+  letter-spacing: var(--ds-tracking-heading);
+}
+.cp-dialog-heading > .ds-button {
+  flex-shrink: 0;
+}
+.cp-dialog-actions {
+  margin-top: var(--ds-space-6);
+}
+.cp-alarm {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+.cp-alarm-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ds-sage);
+  color: var(--ds-primary);
+  border-radius: var(--ds-radius-control);
+}
+.sw-modal .cp-alarm .sw-alarm-message {
+  margin: 0;
+}
+body:is(.calm-app, .calm-public) .notice,
+.cp-feedback,
+#sync-status.inline-status {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-info-surface);
+  color: var(--ds-info);
+  font: var(--ds-weight-normal) var(--ds-text-small)/var(--ds-leading-body) var(--ds-font-body);
+  overflow-wrap: anywhere;
+}
+.cp-feedback,
+#sync-status.inline-status,
+.notice:has(> .ds-icon) {
+  display: flex;
+  align-items: start;
+  gap: var(--ds-space-3);
+}
+.cp-feedback > span,
+.notice > span {
+  min-width: 0;
+}
+.cp-feedback .ds-icon,
+.notice > .ds-icon {
+  margin-top: 2px;
+}
+.cp-feedback.ds-tone--success,
+body:is(.calm-app, .calm-public) .notice.success,
+#sync-status.inline-status[data-state='saved'] {
+  color: var(--ds-success);
+  background: var(--ds-success-surface);
+}
+.cp-feedback.ds-tone--warning {
+  color: var(--ds-warning);
+  background: var(--ds-warning-surface);
+}
+.cp-feedback.ds-tone--danger,
+body:is(.calm-app, .calm-public) .notice.error,
+#sync-status.inline-status[data-state='error'] {
+  color: var(--ds-danger);
+  background: var(--ds-danger-surface);
+}
+#sync-status.inline-status {
+  align-items: center;
+  flex-wrap: wrap;
+}
+#sync-status.inline-status button {
+  color: inherit;
+  margin: 0;
+  min-height: var(--ds-control-height);
+  text-decoration: none;
+}
+.notice.loading > .ds-icon {
+  animation: cp-component-spin var(--ds-duration-spin) linear infinite;
+}
+@keyframes cp-component-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal *,
+  .toast,
+  .notice,
+  .btn,
+  .btn::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

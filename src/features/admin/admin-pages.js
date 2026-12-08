@@ -200,7 +200,7 @@ export function renderAdminDashboard() {
       }</section></div>`,
     button(
       L('Unduh Excel', 'Download Excel'),
-      () => downloadExcel('/admin/reports/export?' + adminQuery()).catch((e) => toast(e.message)),
+      () => downloadExcel('/admin/reports/export?' + adminQuery()).catch((e) => toast(e)),
       '',
       r.status !== 'ready' ? 'disabled' : '',
     ),
@@ -280,7 +280,7 @@ async function toggleUser(user) {
     });
     renderApp();
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 export function renderAdminUsers() {
@@ -387,7 +387,7 @@ export function renderAdminSchools() {
           });
           renderApp();
         } catch (e) {
-          toast(e.message);
+          toast(e);
         }
       },
       s.active ? 'd' : 'g',
@@ -441,7 +441,7 @@ export function renderAdminReports() {
         : ''),
     button(
       L('Unduh Excel', 'Download Excel'),
-      () => downloadExcel('/admin/reports/export?' + adminQuery()).catch((e) => toast(e.message)),
+      () => downloadExcel('/admin/reports/export?' + adminQuery()).catch((e) => toast(e)),
       '',
       r.status !== 'ready' ? 'disabled' : '',
     ),

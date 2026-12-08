@@ -2,6 +2,7 @@
 import { appState } from '../app/state.js';
 import { escapeHtml } from '../lib/dom.js';
 import { bindAction } from '../lib/events.js';
+import { icon } from './ui/icons.js';
 export const label = (id, en) => (appState.language === 'id' ? id : en);
 export const safe = escapeHtml;
 
@@ -19,7 +20,15 @@ export function table(headers, rows, emptyText = label('Belum ada data.', 'No da
   return `<div class="table-scroll"><table><thead><tr>${headers.map((h) => `<th scope="col">${safe(h)}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${headers.length}" class="empty-state">${safe(emptyText)}</td></tr>`}</tbody></table></div>`;
 }
 export function notice(text, kind = '') {
-  return `<p class="notice ${kind}" role="status">${safe(text)}</p>`;
+  const glyph =
+    kind === 'error'
+      ? 'circle-alert'
+      : kind === 'success'
+        ? 'circle-check'
+        : kind === 'loading'
+          ? 'loader-circle'
+          : 'info';
+  return `<p class="notice ${kind}" role="${kind === 'error' ? 'alert' : 'status'}"${kind === 'loading' ? ' aria-busy="true"' : ''}>${icon(glyph)}<span>${safe(text)}</span></p>`;
 }
 export function metric(title, value) {
   return `<div class="card metric"><span class="muted">${safe(title)}</span><strong>${safe(value ?? '—')}</strong></div>`;

@@ -32,7 +32,7 @@ async function logout() {
     await refreshData();
     renderApp();
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 // Mencegah klik ganda saat request auth berjalan; tidak menggantikan validasi/rate limit backend.
@@ -104,7 +104,7 @@ async function authenticate(role, register) {
     );
   } catch (error) {
     if (query('#er')) query('#er').textContent = error.message;
-    else toast(error.message);
+    else toast(error);
   } finally {
     authBusy = false;
     document.querySelectorAll('.auth button').forEach((b) => (b.disabled = false));

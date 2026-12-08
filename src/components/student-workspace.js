@@ -4,7 +4,7 @@ import { appShell } from './navigation.js';
 import { navigateFromShell } from './app-shell.js';
 import { label as L } from './resource-ui.js';
 import { escapeHtml as safe } from '../lib/dom.js';
-import { pageHeading, button, emptyState, badge } from './ui/components.js';
+import { pageHeading, button, emptyState, badge, dialogFrame } from './ui/components.js';
 import { icon } from './ui/icons.js';
 import { openModal, closeModal } from './modal.js';
 import { mountStudentInteractions } from './student-interactions.js';
@@ -52,7 +52,15 @@ export const linkTo = (view, label) =>
   button({ label, variant: 'ghost', icon: 'arrow-right', onClick: () => navigateFromShell(view) });
 export function studentDialog(title, body, actions = '') {
   openModal(
-    `<div class="ds-root"><header class="sw-dialog-heading"><h2>${safe(title)}</h2>${button({ label: L('Tutup dialog', 'Close dialog'), icon: 'x', iconOnly: true, variant: 'ghost', onClick: closeModal })}</header>${body}${actions ? `<div class="sw-actions">${actions}</div>` : ''}</div>`,
+    dialogFrame({
+      title,
+      body,
+      actions,
+      closeLabel: L('Tutup dialog', 'Close dialog'),
+      onClose: closeModal,
+      headingClass: 'sw-dialog-heading',
+      actionsClass: 'sw-actions',
+    }),
     { className: 'sw-modal', lockScroll: true, inertBackground: true, initialFocus: 'container' },
   );
 }

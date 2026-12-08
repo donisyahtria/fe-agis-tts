@@ -152,7 +152,7 @@ function addStudentReminder() {
   saveChanges();
   discardStudentDraft('counseling-reminder');
   renderApp();
-  toast('Pengingat BK Daring disimpan! 🔔');
+  toast(L('Pengingat BK menunggu penyimpanan.', 'Counseling reminder queued for saving.'));
 }
 /**
  * Hapus pengingat BK ber-ID id dari data siswa, antrekan simpan dan render.
@@ -195,9 +195,9 @@ async function sendMessage() {
     await refreshData();
     discardStudentDraft('consultation');
     renderApp();
-    toast(L('Pesan terkirim ke guru BK.', 'Message sent to your counselor.'));
+    toast(L('Pesan terkirim ke guru BK.', 'Message sent to your counselor.'), { tone: 'success' });
   } catch (e) {
-    toast(e.message);
+    toast(e);
   } finally {
     messageBusy = false;
   }

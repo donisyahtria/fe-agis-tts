@@ -103,7 +103,7 @@ function addNote() {
   saveChanges();
   discardStudentDraft('notes');
   renderApp();
-  toast('Tersimpan 📝');
+  toast(L('Catatan menunggu penyimpanan.', 'Note queued for saving.'));
 }
 /**
  * Hapus note ber-ID id dan entri shared lokal yang cocok, lalu antrekan simpan. Setelah refresh backend menyusun ulang daftar berbagi dari data tersimpan.

@@ -1,5 +1,7 @@
 # Calm Productivity — UI Design System
 
+> Phase 09: komponen aplikasi kini memakai bridge tokens, shared dialog frame, validasi/feedback dan alarm yang dikonsolidasikan secara proporsional. Lihat [laporan Phase 09](UI_REDESIGN_PHASE_09.md). `dialogFrame({title,body,actions,closeLabel,onClose,className,headingClass,actionsClass})` hanya renderer; engine modal/callback tetap milik pemanggil. Toast aplikasi tetap inline 2,5 detik, berbeda dari `notify()` showcase yang persisten. Catatan Phase 02 di bawah adalah histori, bukan status integrasi terkini.
+
 > Pembaruan Phase 03/04: fondasi ini kini dipakai shell produksi dan pilot dashboard siswa. Font lokal dan ikon ikut bundle aplikasi; showcase/fixture tetap development-only. Pernyataan isolasi produksi di bawah mencatat kondisi **historis Phase 02**. Lihat [hasil integrasi dan pengujian Phase 03/04](UI_REDESIGN_PHASE_03_04.md). Varian tombol `honey` memakai token Honey/Text existing; `closeActiveDialog()` memungkinkan alarm/dialog lama mengambil prioritas atas overlay shell.
 
 Phase 02 · 7 Desember 2026 · branch `redesign/calm-productivity`.

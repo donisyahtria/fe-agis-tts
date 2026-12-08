@@ -142,7 +142,7 @@ async function remove(path, revision) {
     await writeResource(path + '?revision=' + revision, 'DELETE');
     renderApp();
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 
@@ -173,7 +173,7 @@ export function renderLearningPage() {
             } catch (e) {
               this.checked = !this.checked;
               this.disabled = false;
-              toast(e.message);
+              toast(e);
             }
           },
         )}><span>${safe(goal.text)}</span></label><div class="sw-actions">${ready ? uiButton({ label: L('Edit', 'Edit'), icon: 'settings-2', iconOnly: true, variant: 'ghost', onClick: () => editGoal(goal) }) + uiButton({ label: L('Hapus', 'Delete'), icon: 'trash-2', iconOnly: true, variant: 'ghost', onClick: () => remove('/student/goals/' + encodeURIComponent(goal.id), goal.revision ?? 0) }) : ''}</div></div>`,

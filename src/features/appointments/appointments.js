@@ -92,7 +92,7 @@ async function setStatus(item, status) {
     });
     renderApp();
   } catch (e) {
-    toast(e.message);
+    toast(e);
   }
 }
 export function renderAppointmentsPage() {

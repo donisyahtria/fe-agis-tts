@@ -1,8 +1,10 @@
 /** Associates existing validation messages with controls. Never changes validation rules or payloads. */
 import { label as L } from './resource-ui.js';
+import { uiId } from './ui/components.js';
 
 function associate(control, message, error) {
-  if (!error.id) error.id = `sw-validation-${control.id || control.name || 'field'}`;
+  if (!error.id) error.id = uiId('validation');
+  error.dataset.studentValidation = '';
   error.textContent = message;
   error.hidden = false;
   control.setAttribute('aria-invalid', 'true');
@@ -12,10 +14,26 @@ function associate(control, message, error) {
   described.add(error.id);
   control.setAttribute('aria-describedby', [...described].join(' '));
 }
+export {
+  mountStudentValidation as mountFormValidation,
+  showStudentValidation as showFormValidation,
+};
 export function showStudentValidation(form, message) {
   const error = form.querySelector('.field-error');
   if (!error) return;
   error.textContent = message;
+  error.hidden = false;
+  const fieldName = [
+    [L('Pilih sekolah untuk siswa/guru.', 'Choose a school for students/counselors.'), 'schoolId'],
+    [L('Isi kelas siswa.', 'Enter the student class.'), 'cls'],
+  ].find(([text]) => text === message)?.[1];
+  const field = fieldName && form.elements?.namedItem(fieldName);
+  if (field && field.getClientRects().length) {
+    (field.closest('label') || field).after(error);
+    associate(field, message, error);
+    field.focus();
+    return;
+  }
   const range = form.querySelector('[data-validation-range]');
   if (
     range &&
@@ -47,6 +65,10 @@ export function mountStudentValidation(root) {
     const control = event.target;
     if (!control.matches('input,textarea,select')) return;
     let error = control.closest('.ds-field')?.querySelector('.ds-field-error');
+    error ||= (control.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .map((id) => document.getElementById(id))
+      .find((node) => node?.dataset.studentValidation !== undefined);
     if (!error) {
       error = document.createElement('p');
       error.className = 'ds-field-error';

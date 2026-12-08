@@ -1,5 +1,5 @@
 import { sessionAccessError } from '../../services/access-state.js';
-import { staffDataUnavailable } from '../../components/staff-workspace.js';
+import { staffDataUnavailable, staffDialog } from '../../components/staff-workspace.js';
 /**
  * TUJUAN: Memainkan suara, meminta izin notifikasi, dan memeriksa waktu pengingat di tab browser.
  * DIPANGGIL DARI: main.js memanggil startReminders sekali; dashboard/planner/konsultasi/focus memanggil fungsi suara/notifikasi.
@@ -10,9 +10,9 @@ import { staffDataUnavailable } from '../../components/staff-workspace.js';
 import { renderApp } from '../../app/navigation.js';
 import { appState, getCurrentStudent } from '../../app/state.js';
 import { toast } from '../../components/feedback.js';
-import { closeModal, openModal } from '../../components/modal.js';
+import { closeModal } from '../../components/modal.js';
+import { icon } from '../../components/ui/icons.js';
 import { escapeHtml } from '../../lib/dom.js';
-import { bindAction } from '../../lib/events.js';
 import { savePreference } from '../../lib/preferences.js';
 import { localDate } from '../../lib/study.js';
 import { saveChanges } from '../../services/sync.js';
@@ -86,22 +86,13 @@ function triggerSystemAlert(title, body, soundType = 'bell') {
       });
     } catch (e) {}
   }
+  const content = `<div class="cp-alarm"><span class="cp-alarm-icon" aria-hidden="true">${icon('clock')}</span><p class="sw-alarm-message">${escapeHtml(body)}</p><p class="ds-help">${L('Pengingat bergantung pada tab yang terbuka. Browser dapat membatasi suara dan notifikasi.', 'Reminders depend on an open tab. Your browser may limit sounds and notifications.')}</p></div>`;
+  const actions = uiButton({ label: L('OK, Mengerti', 'OK, understood'), onClick: closeModal });
   if (appState.user?.role === 'siswa') {
-    studentDialog(
-      title,
-      `<p class="sw-alarm-message">${escapeHtml(body)}</p>`,
-      uiButton({ label: L('OK, Mengerti', 'OK, understood'), onClick: closeModal }),
-    );
+    studentDialog(title, content, actions);
     return;
   }
-  openModal(
-    `<div style="text-align:center"><div style="font-size:2.6rem">⏰🔔</div><h3 style="margin-top:8px">${escapeHtml(title)}</h3><p class="muted" style="margin:10px 0 18px">${escapeHtml(body)}</p><button class="btn t" ${bindAction(
-      'click',
-      function (event) {
-        closeModal();
-      },
-    )}>OK, Mengerti</button></div>`,
-  );
+  staffDialog(title, content + `<div class="ds-actions cp-dialog-actions">${actions}</div>`);
 }
 /**
  * Mulai pemeriksaan setiap 15 detik untuk tanggal/jam lokal yang cocok. Tandai fired dan antrekan simpan sebelum alarm agar item yang sama tidak terus berbunyi.

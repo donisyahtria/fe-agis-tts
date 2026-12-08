@@ -34,20 +34,7 @@
   font-size: 18px;
   line-height: 1.4;
 }
-.mw .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  font: 600 14px/1.5 var(--ds-font-body);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-primary);
-  color: var(--ds-on-primary);
-  box-shadow: none;
-  white-space: normal;
-}
+
 .mw .btn.g {
   color: var(--ds-primary);
   background: var(--ds-surface);

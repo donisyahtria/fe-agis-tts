@@ -3,7 +3,7 @@ import { appState } from '../app/state.js';
 import { appShell as shell } from './navigation.js';
 import { navigateFromShell } from './app-shell.js';
 import { label as L, safe } from './resource-ui.js';
-import { pageHeading, button, emptyState } from './ui/components.js';
+import { pageHeading, button, emptyState, dialogFrame } from './ui/components.js';
 import { openModal, closeModal } from './modal.js';
 import { refreshData } from '../services/sync.js';
 import { renderApp } from '../app/navigation.js';
@@ -98,7 +98,14 @@ export function staffFilters(content, summary, key = appState.view) {
 }
 export function staffDialog(title, content) {
   openModal(
-    `<div class="ds-root mw mw-dialog"><header class="mw-dialog-heading"><h2>${safe(title)}</h2>${button({ label: L('Tutup dialog', 'Close dialog'), icon: 'x', iconOnly: true, variant: 'ghost', onClick: closeModal })}</header>${content}</div>`,
+    dialogFrame({
+      title,
+      body: content,
+      closeLabel: L('Tutup dialog', 'Close dialog'),
+      onClose: closeModal,
+      className: 'mw mw-dialog',
+      headingClass: 'mw-dialog-heading',
+    }),
     { className: 'mw-modal', lockScroll: true, inertBackground: true, initialFocus: 'container' },
   );
 }

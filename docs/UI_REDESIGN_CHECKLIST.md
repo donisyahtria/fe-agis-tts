@@ -1,6 +1,6 @@
 # Checklist Pengujian & Acceptance Criteria — Calm Productivity
 
-Tanggal baseline: 7 Desember 2026. Penyelarasan scope/status: **8 Desember 2026**. Status: **Phase 07.1 mendapat technical dan final visual approval; bukti Phase 08 tersedia pada laporan fase untuk review. Phase 09 belum dimulai**.
+Tanggal baseline: 7 Desember 2026. Status 8 Desember 2026: **Phase 08/08.1 final visual approved; checkpoint `570823b` commit/push terverifikasi. Bukti Phase 09 pada [laporan fase](UI_REDESIGN_PHASE_09.md), menunggu final review. Phase 10 belum dimulai.**
 
 Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.md), [rencana implementasi](UI_REDESIGN_IMPLEMENTATION_PLAN.md).
 
@@ -12,8 +12,10 @@ Acuan: [master brief](TIME_TO_STUDY_UI_REDESIGN.md), [audit](UI_REDESIGN_AUDIT.m
 - Semua aksi destruktif/persistensi nyata hanya diuji di sistem uji terisolasi yang mutasinya diizinkan. Selama larangan perubahan database berlaku, jangan menjalankan suite backend E2E, bootstrap, migrasi, reset, atau pengujian CRUD terhadap database.
 - Bagian 2 menyimpan baseline historis Phase 01. Bukti phase berikutnya dirujuk melalui laporan masing-masing; checkbox kosong di matriks lintas aplikasi bukan pernyataan bahwa pengujian phase yang tercatat belum dijalankan. Jangan menandai penerimaan seluruh aplikasi dari hasil satu phase.
 - [Laporan Phase 07.1](UI_REDESIGN_PHASE_07_1.md) menyimpan hasil teknis yang telah diterima: 165/165 browser tests (termasuk 22/22 kasus akses/cache), 8 unit tests, 2 exporter tests, production build dan local release check lulus. Ini rujukan hasil sebelumnya, **bukan pengujian baru pada pembaruan dokumen ini**. Jangan mengulang pengujian tanpa alasan teknis atau perubahan relevan.
-- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Implementasi Phase 08 diizinkan instruksi pemilik setelah approval 07.1; [laporan Phase 08](UI_REDESIGN_PHASE_08.md) menjadi rujukan bukti berikutnya. Checklist ini tidak mengizinkan mulai Phase 09 atau production release.
-- Phase 08: **199/199 browser, 8/8 unit, 2/2 exporter, build dan local release check lulus**. Bukti 41 screenshot dan batas integrasi/validasi akademik ada pada laporan fase. Final visual approval Phase 08 masih menunggu; checkbox penerimaan lintas aplikasi tidak otomatis ditandai dari hasil fase ini.
+- Gunakan [roadmap resmi](UI_REDESIGN_IMPLEMENTATION_PLAN.md#4-roadmap-phase-resmi); pertahankan Phase 07.1, 08, 09, 10, 11 dan 12 secara terpisah. Implementasi Phase 08 diizinkan instruksi pemilik setelah approval 07.1; [laporan Phase 08](UI_REDESIGN_PHASE_08.md) menjadi rujukan bukti berikutnya. Instruksi Phase 09 pemilik mengizinkan konsolidasi setelah checkpoint commit/push terverifikasi; checklist ini tidak mengizinkan Phase 10 atau production release.
+- Phase 08: **199/199 browser, 8/8 unit, 2/2 exporter, build dan local release check lulus**. Bukti 41 screenshot dan batas integrasi/validasi akademik ada pada laporan fase. Phase 08 dan 08.1 sudah mendapat final visual approval melalui instruksi Phase 09; checkbox penerimaan lintas aplikasi tidak otomatis ditandai dari hasil fase ini.
+
+Phase 09: lihat [inventaris komponen, bukti interaksi, hasil tes dan batasan](UI_REDESIGN_PHASE_09.md). **223/223 browser** (210 baseline + 13 tambahan), **8/8 unit**, **2/2 exporter**, build dan local release check lulus; 12 screenshot dan batas bukti pada laporan. Ini bukan penyelesaian audit perangkat/accessibility Phase 10 atau integrasi Phase 11.
 
 Template catatan eksekusi:
 
