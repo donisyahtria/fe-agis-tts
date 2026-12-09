@@ -18,6 +18,6 @@ export function canOpen(view, role) {
     return true;
   if (view.startsWith('a-')) return role === 'admin';
   if (view.startsWith('g-')) return role === 'guru';
-  if (view === 'panduan') return ['siswa', 'guru'].includes(role);
+  if (view === 'panduan') return role === 'siswa';
   return role === 'siswa';
 }

@@ -109,3 +109,9 @@ Pemeriksaan tambahan Phase 12 terbatas pada build kandidat `dd0a7ae`, `check:rel
 | Uji HTTPS/session/hosted preview dan perangkat nyata | Pending; perlu target QA terpisah dan approval pemilik |
 
 Tidak ada perubahan sepihak pada status baris P/S/G/A berdasarkan visual, screenshot, atau test fixture. Proposal dan register tetap menjadi acuan akademik, sedangkan implementasi aktual dan batas teknis ditulis apa adanya.
+
+## Catatan sinkronisasi kandidat pasca Phase 12 — Owner Change Request 01
+
+Implementasi frontend untuk kelas dinamis dan penerima konsultasi bertarget telah disesuaikan dengan source backend `0a47cb3`; Panduan Belajar Guru BK dihilangkan dari navigasi/route workspace, sedangkan Panduan siswa/publik dan pengelolaan materi bersama tetap dipertahankan. V2 sudah memiliki draft filter admin yang mempertahankan input/fokus saat resource async dimuat.
+
+Catatan ini menjelaskan perubahan aktual, bukan mengubah status evaluasi akademik pada matriks 54 kebutuhan. Unit 8/8, backend 12/12 pada database QA disposable, dan regression UI terarah 9/9 tercatat terpisah dalam [laporan Owner Change Request 01](OWNER_CHANGE_REQUEST_01.md). Suite frontend kandidat, real integration UI/backend, build/release check dan uji aksesibilitas lintas browser belum selesai; hasil historis Phase 11/12 tidak dianggap sebagai hasil kandidat ini. Validasi ahli materi/media, uji pengguna akademik dan evaluasi efektivitas tetap belum dilakukan.

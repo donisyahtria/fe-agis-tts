@@ -36,7 +36,6 @@ export const routes = {
     'g-pertanyaan',
     'g-kebutuhan',
     'g-rekap',
-    'panduan',
     'g-akun',
   ],
   admin: [

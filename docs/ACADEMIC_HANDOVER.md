@@ -1,5 +1,11 @@
 # Penyerahan akademik Time to Study Calm Productivity V2
 
+## Catatan sinkronisasi fungsional pasca Phase 12 — 9 Desember 2026
+
+Owner Change Request 01 menyelaraskan pilihan kelas dinamis, konsultasi bertarget Guru BK, dan akses Panduan Guru BK sebelum final release. Laporan perubahan, source frontend, kontrak aktual, bukti screenshot sintetis dan status regression dicatat pada [OWNER_CHANGE_REQUEST_01.md](OWNER_CHANGE_REQUEST_01.md). Perubahan ini belum menjadi penerimaan akademik atau final owner acceptance. Backend dan database tidak diubah; pengujian real integration serta sebagian QA kandidat masih pending karena runner lokal berhenti.
+
+Kesesuaian implementasi dengan proposal/HTML original tetap perlu ditelaah penyusun/pembimbing. Validasi ahli materi, ahli media, uji pengguna akademik, dan evaluasi efektivitas belum dilakukan; tidak ada hasil evaluasi yang ditambahkan pada dokumen ini.
+
 Disiapkan 8 Desember 2026. Dokumen ini merupakan paket persiapan penyerahan, **bukan tanda terima, izin production release, atau hasil penelitian**. Pengembangan web: **Doni Syahtria**. Konsep, proposal dan HTML awal: **Asyura Nur Agisha**; UIN Raden Intan Lampung. Ketentuan kontribusi tetap pada [AUTHORS](../AUTHORS.md), [LICENSE](../LICENSE.md) dan [hak pihak ketiga](../THIRD_PARTY_NOTICES.md).
 
 ## Identitas media dan paket

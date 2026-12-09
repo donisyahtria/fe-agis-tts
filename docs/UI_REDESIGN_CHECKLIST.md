@@ -81,7 +81,7 @@ Tidak ada script lint/typecheck existing. `npm.cmd run format` menulis banyak fi
 
 ## 5. Matriks kelengkapan semua view
 
-Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing, state relevan, ID/EN, desktop/tablet/mobile, dan keyboard. `panduan` diperiksa sebagai publik lewat dialog landing serta sebagai siswa dan guru. Daftar perilaku lengkap per baris terdapat pada audit bagian 4.
+Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing, state relevan, ID/EN, desktop/tablet/mobile, dan keyboard. `panduan` diperiksa sebagai publik lewat dialog landing dan sebagai siswa; route tersebut tidak tersedia untuk Guru BK. Daftar perilaku lengkap per baris terdapat pada audit bagian 4.
 
 | Status | View                   | Role / keluarga | Fokus regresi                                                  |
 | ------ | ---------------------- | --------------- | -------------------------------------------------------------- |
@@ -92,7 +92,7 @@ Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing,
 | [ ]    | `tentang-karya`        | Semua           | URL, kontribusi, PDF identitas, kembali home role              |
 | [ ]    | `ketentuan-penggunaan` | Semua           | URL, seluruh isi, link silang/footer                           |
 | [ ]    | `beranda`              | Siswa           | Metrik actual/periode, CTA/agenda/empty, tips                  |
-| [ ]    | `panduan`              | Siswa + guru    | 9 topik, modal/aset/download/read-only lampiran                |
+| [ ]    | `panduan`              | Publik + siswa  | 9 topik, modal/aset/download/read-only lampiran; guru ditolak  |
 | [ ]    | `kenali`               | Siswa           | Legacy dan V2, validasi/versi/consent/agregasi                 |
 | [ ]    | `rencana`              | Siswa           | Goal/tasks CRUD/prioritas/checklist/alarm/grid lama            |
 | [ ]    | `target-harian`        | Siswa           | Tanggal/goals/check, 7 hari blocks, evaluasi/arsip/revisi      |
@@ -126,14 +126,14 @@ Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing,
 
 ## 6. Skenario navigasi, akses dan autentikasi
 
-- [ ] N01 — Semua 38 key view tetap dikenali router; `panduan` tersedia bagi siswa/guru, bukan admin. Role salah/unknown view kembali home role tanpa data pengelolaan bocor.
+- [ ] N01 — Semua 38 key view tetap dikenali router; `panduan` tersedia bagi publik/siswa, bukan workspace Guru BK/admin. Route lama untuk guru kembali ke home role tanpa data pengelolaan bocor.
 - [ ] N02 — Desktop sidebar, mobile Menu dan subnav mencapai seluruh tujuan role; tidak ada view hanya dapat dicapai lewat import console. Semua tujuan diuji melalui UI.
 - [ ] N03 — Bottom nav maksimal 5 item, label utuh/bermakna, current state jelas; Target Harian aktif dalam Rencana, Kenali/Refleksi dalam Perkembangan.
 - [ ] N04 — Header/Menu mobile menyediakan ID/EN, identitas role dan Keluar; tidak ada pengaturan kosong.
 - [ ] N05 — Picker publik hanya Siswa/Guru BK; Escape/backdrop/tombol tutup mengembalikan fokus; admin hanya direct URL.
 - [ ] N06 — `/admin/login`, `/admin/login/`, `/tentang-karya`, `/ketentuan-penggunaan`, trailing slash informasi, reload/Back/Forward tetap sesuai routing baseline.
 - [ ] N07 — Login/daftar siswa, login guru/admin, akun salah, validasi kosong/password minimum/konfirmasi/consent, busy/double-click/error/retry tetap.
-- [ ] N08 — Sekolah/kelas terbuka mengikuti backend; ganti sekolah tidak menghapus input lain; sekolah kosong/gagal dimuat menampilkan tindakan yang jujur.
+- [ ] N08 — Sekolah/kelas terbuka mengikuti backend secara dinamis; hanya sekolah dengan kelas terbuka ditawarkan; ganti sekolah reset kelas tanpa menghapus isian lain; keadaan kosong, loading, dan error/retry berbeda.
 - [ ] N09 — Tidak ada daftar guru/admin atau reset password email baru; bantuan akun/show password tetap dapat digunakan dengan keyboard dan nama jelas.
 - [ ] N10 — Logout menunggu flush, gagal simpan tidak mengaku logout sukses; cache/resource akun lama tidak muncul di akun berikutnya.
 - [ ] N11 — Menu dibuka/ditutup tanpa navigate, sehingga timer tetap berjalan; memilih view lain tetap mengikuti perilaku penghentian timer baseline.
@@ -153,12 +153,12 @@ Setiap baris harus diperiksa untuk render, navigasi masuk/keluar, aksi existing,
 - [ ] F10 — Pilihan gangguan/lingkungan tersimpan dengan value domain existing meskipun label ID/EN berubah.
 - [ ] F11 — Pengingat enabled/disabled, Notification granted/denied/tidak tersedia, audio sebelum/sesudah interaksi, fired/done/past-due tepat; tab tertutup/background tidak dijanjikan sebagai push.
 - [ ] F12 — Capaian memakai hari ini + 6 hari sebelumnya, bukan minggu kalender atau semua target resource. Fokus dilabel total kumulatif; percabangan 75% tetap dan bahasa suportif.
-- [ ] F13 — Sembilan topik dapat dibaca publik/siswa/guru; semua SVG/PDF ID/EN dimuat, PDF `%PDF-`, TXT latihan sesuai topik/bahasa, link lampiran valid dan read-only.
+- [ ] F13 — Sembilan topik dapat dibaca publik/siswa; route workspace guru ditolak. Semua SVG/PDF ID/EN dimuat, PDF `%PDF-`, TXT latihan sesuai topik/bahasa, link lampiran valid dan read-only.
 - [ ] F14 — Catatan create/delete/private/share bekerja; kosong/teks panjang/multiline tetap terbaca; tidak ada tombol edit/pengulangan tanpa fitur.
 - [ ] F15 — Habit/refleksi legacy saat capability V2 tidak ada tetap dapat diisi/disimpan. V2 set kosong/loading/error/versi berubah dan jawaban sebelumnya tampil benar.
 - [ ] F16 — Jawaban V2 dikirim dengan questionId/version/revision; label terjemahan tidak mengubah value, urutan jawaban atau skoring.
-- [ ] F17 — Pesan konsultasi create, satu balasan terkini/history, snapshot opsional, pengingat BK pribadi add/delete; error mempertahankan teks.
-- [ ] F18 — Retry pesan setelah gagal menggunakan pilihan share terbaru, ID/payload idempotensi sesuai handler; klik ganda tidak mengirim duplikat.
+- [ ] F17 — Pesan konsultasi memilih Guru BK aktif dari roster sekolah, menampilkan penerima pada riwayat/inbox, menjaga pesan lama tanpa penerima sesuai kontrak, satu balasan terkini, snapshot opsional, pengingat BK pribadi add/delete; error mempertahankan teks.
+- [ ] F18 — Retry payload identik mempertahankan ID; perubahan penerima/topik/isi/share mendapat ID baru; klik ganda tidak mengirim duplikat. Server tetap otoritas penerima/permission.
 
 ## 8. Skenario guru, admin dan jadwal
 

@@ -62,6 +62,14 @@ async function authenticate(role, register) {
       'Pilih sekolah yang tersedia.',
       'Choose an available school.',
     ));
+  if (
+    register &&
+    (!query('#kl')?.value || query('#kl')?.disabled || !query('#kl')?.selectedOptions?.length)
+  )
+    return (query('#er').textContent = L(
+      'Pilih kelas yang masih tersedia untuk pendaftaran.',
+      'Choose a class currently available for registration.',
+    ));
   if (register && password !== query('#pw2').value)
     return (query('#er').textContent = L(
       'Konfirmasi kata sandi tidak sama.',
@@ -87,7 +95,9 @@ async function authenticate(role, register) {
       schoolId: query('#schoolId')?.value || '',
     });
   authBusy = true;
-  document.querySelectorAll('.auth button').forEach((b) => (b.disabled = true));
+  const authContainer = document.querySelector('.auth');
+  if (authContainer) authContainer.dataset.authBusy = 'true';
+  authContainer?.querySelectorAll('button').forEach((b) => (b.disabled = true));
   try {
     await requestApi('/auth/' + (register ? 'register' : 'login'), {
       method: 'POST',
@@ -107,7 +117,13 @@ async function authenticate(role, register) {
     else toast(error);
   } finally {
     authBusy = false;
-    document.querySelectorAll('.auth button').forEach((b) => (b.disabled = false));
+    const currentAuth = document.querySelector('.auth');
+    if (currentAuth) {
+      currentAuth.dataset.authBusy = 'false';
+      currentAuth.querySelectorAll('button').forEach((b) => {
+        b.disabled = b.hasAttribute('data-auth-unavailable');
+      });
+    }
   }
 }
 export { logout, authenticate };

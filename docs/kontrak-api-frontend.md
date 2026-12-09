@@ -47,6 +47,17 @@ Capability harus berasal dari backend. Jangan mengaktifkan `privacyCascade` sebe
 
 Hanya sekolah aktif dan informasi kelas publik yang diperlukan. Tidak menyertakan identitas siswa atau jumlah kelompok kecil. Pilihan sekolah mengubah pilihan kelas tanpa menghapus isian formulir lain.
 
+### Kontrak aktual backend terbaru — sinkronisasi owner request
+
+Rincian berikut diverifikasi dari source backend pada checkpoint `0a47cb3` dan menjadi target integrasi V2. Bukti hosting/migration produksi tetap belum tersedia.
+
+- `GET /state`: untuk siswa, `db.gurus` adalah daftar `{id,name}` Guru BK aktif dari sekolah sesi. `db.students[email].outbox` menyertakan `recipientName` (string kosong untuk pesan tanpa penerima), `text`, dan `reply`. Untuk guru, `db.inbox` hanya memuat pesan yang ditujukan kepada akun itu dan pesan dengan `recipientId=null` dalam sekolahnya; item menyertakan `recipientName` dan `revision`.
+- `POST /messages`: backend menerima `{id,recipientId?,topic,text,shareReflection}`. `id` adalah string 10–16 digit. `recipientId` bersifat opsional di kontrak agar V1 yang masih live tetap dapat mengirim pesan legacy; V2 meminta pilihan penerima dan selalu mengirimkannya. Penerima yang tidak aktif, bukan guru, atau lintas sekolah mendapat 400. Pesan baru mendapat 201; retry identik mendapat 200; ID sama dengan payload berbeda mendapat 409.
+- `PATCH /messages/:id`: `{revision,reply,status}` dengan status `Baru`, `Diproses`, atau `Selesai`. Hanya guru penerima atau guru sekolah untuk pesan legacy yang dapat mengubahnya. Target salah, lintas sekolah, atau revision basi menghasilkan 409 sesuai service saat ini.
+- `GET /public/schools`: mengembalikan sekolah aktif beserta kelas `{name,open}`. Frontend menampilkan hanya sekolah yang memiliki setidaknya satu kelas terbuka dan meneruskan nilai kelas aktual; backend tetap memeriksa kelas terbuka saat pendaftaran.
+
+Pesan legacy tanpa penerima khusus tetap dapat dilihat guru BK pada sekolahnya. Source `/state` untuk outbox saat ini tidak mengirim `status` atau timestamp pesan; UI hanya mempertahankan status/waktu bila properti tersebut disediakan, tanpa membuat nilai baru. Tidak ada endpoint frontend untuk menghapus akun pengguna; deactivation melalui `PATCH /admin/users/:id` mencabut session. Operasi penghapusan permanen database yang memicu `ON DELETE SET NULL` pada penerima berpotensi mengubah pesan bertarget menjadi legacy dan memperluas visibilitas dalam sekolah, sehingga keputusan privasi diperlukan sebelum penghapusan administratif.
+
 ## 2. Admin: sekolah dan pengguna
 
 | Endpoint                   | Payload/hasil                                                                       |

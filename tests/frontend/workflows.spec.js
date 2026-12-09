@@ -191,7 +191,7 @@ test('admin mengelola lampiran materi per sekolah dan topik', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
-for (const role of ['guru', 'siswa'])
+for (const role of ['siswa'])
   test(`${role} hanya membaca lampiran yang dikelola admin`, async ({ page }) => {
     const errors = await setup(page, role, async (request, api) => {
       if (new URL(request.url()).pathname !== '/api/state') return;
@@ -464,6 +464,7 @@ test('retry konsultasi memakai pilihan lampiran terbaru dan isian tidak hilang',
     }
   });
   await nav(page, 'hubungi');
+  await page.locator('#recipientId').selectOption('teacher-1');
   await page.locator('#pm').fill('Bagaimana mengatur waktu?');
   await page.locator('#bs').check();
   await page.getByRole('button', { name: 'Kirim Pesan', exact: true }).click();
@@ -473,6 +474,8 @@ test('retry konsultasi memakai pilihan lampiran terbaru dan isian tidak hilang',
   await page.getByRole('button', { name: 'Kirim Pesan', exact: true }).click();
   await expect(page.locator('.toast')).toContainText('Pesan terkirim');
   expect(sent.map((s) => s.shareReflection)).toEqual([true, false]);
+  expect(sent.every((s) => s.recipientId === 'teacher-1')).toBe(true);
+  expect(sent[0].id).not.toBe(sent[1].id);
   expect(errors).toEqual([]);
 });
 

@@ -26,11 +26,17 @@ const control = new PrismaClient({ datasourceUrl: local.href });
 const output = resolve(frontend, 'test-results/phase-11');
 mkdirSync(output, { recursive: true });
 const mode = process.argv[2];
-if (!['backend-tests', 'serve'].includes(mode)) throw Error('Use backend-tests or serve.');
+if (!['backend-tests', 'serve', 'owner-change-integration'].includes(mode))
+  throw Error('Use backend-tests, serve, or owner-change-integration.');
 const log = resolve(output, `backend-${mode}.log`);
 writeFileSync(log, '');
-const safe = (s) =>
-  s.toString().replace(/postgres(?:ql)?:\/\/[^\s"']+/g, '[database URL redacted]');
+let transientCredentials = [];
+const safe = (s) => {
+  let text = s.toString().replace(/postgres(?:ql)?:\/\/[^\s"']+/g, '[database URL redacted]');
+  for (const credential of transientCredentials)
+    if (credential) text = text.replaceAll(credential, '[QA credential redacted]');
+  return text;
+};
 let owned = false,
   child,
   finishing;
@@ -41,9 +47,9 @@ async function cleanup() {
   }
   await control.$disconnect();
 }
-function run(args) {
+function run(args, cwd = backend, runEnv = env) {
   return new Promise((res, rej) => {
-    child = spawn(process.execPath, args, { cwd: backend, env, stdio: ['pipe', 'pipe', 'pipe'] });
+    child = spawn(process.execPath, args, { cwd, env: runEnv, stdio: ['pipe', 'pipe', 'pipe'] });
     for (const stream of [child.stdout, child.stderr])
       stream.on('data', (data) => appendFileSync(log, safe(data)));
     child.on('error', rej);
@@ -71,6 +77,85 @@ const env = {
   SEED_DEMO: 'false',
   TEACHER_INVITE_CODE: 'qa11-synthetic-only',
 };
+async function runOwnerChangeIntegration(evidence) {
+  const adminPassword = randomBytes(32).toString('base64url');
+  const qaPassword = randomBytes(32).toString('base64url');
+  transientCredentials = [adminPassword, qaPassword];
+  const backendEnv = {
+    ...env,
+    ADMIN_EMAIL: 'admin-e2e@example.com',
+    ADMIN_NAME: 'Admin E2E',
+    ADMIN_PASSWORD: adminPassword,
+  };
+  const prismaCli = requireBackend.resolve('prisma/build/index.js');
+  const setupCommands = [
+    [prismaCli, 'migrate', 'deploy'],
+    ['prisma/seed.js'],
+    ['scripts/create-admin.mjs'],
+  ];
+  for (const args of setupCommands) {
+    const code = await run(args, backend, backendEnv);
+    if (code !== 0) throw Error('Disposable QA database preparation failed; see sanitized runner log.');
+  }
+
+  const server = spawn(process.execPath, ['src/index.js'], {
+    cwd: backend,
+    env: backendEnv,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  for (const stream of [server.stdout, server.stderr])
+    stream.on('data', (data) => appendFileSync(log, safe(data)));
+  const stopServer = async () => {
+    if (server.exitCode !== null) return;
+    server.kill();
+    await Promise.race([
+      new Promise((resolveExit) => server.once('exit', resolveExit)),
+      new Promise((resolveTimeout) => setTimeout(resolveTimeout, 5000)),
+    ]);
+    if (server.exitCode === null) server.kill('SIGKILL');
+  };
+
+  try {
+    let healthy = false;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      if (server.exitCode !== null)
+        throw Error('Disposable QA backend stopped during startup; see sanitized runner log.');
+      try {
+        const response = await fetch('http://127.0.0.1:3011/api/health', {
+          signal: AbortSignal.timeout(1000),
+        });
+        if (response.ok) {
+          healthy = true;
+          break;
+        }
+      } catch {}
+      await new Promise((resolveDelay) => setTimeout(resolveDelay, 500));
+    }
+    if (!healthy) throw Error('Disposable QA backend did not become healthy.');
+
+    const testEnv = {
+      ...env,
+      BACKEND_URL: 'http://127.0.0.1:3011',
+      E2E_ADMIN_PASSWORD: adminPassword,
+      E2E_QA_PASSWORD: qaPassword,
+    };
+    delete testEnv.ADMIN_PASSWORD;
+    const playwrightCli = resolve(frontend, 'node_modules/@playwright/test/cli.js');
+    const testOutput = 'test-results/owner-change-request-01/runtime-credential-closure';
+    const code = await run(
+      [playwrightCli, 'test', 'tests/e2e/owner-change-request.spec.js', '--config=playwright.config.js', `--output=${testOutput}`],
+      frontend,
+      testEnv,
+    );
+    evidence.existingTool =
+      'local PostgreSQL disposable database, Prisma migrate deploy, backend seed/admin bootstrap, and focused Playwright integration';
+    evidence.integrationExitCode = code;
+    return code;
+  } finally {
+    await stopServer();
+    transientCredentials = [];
+  }
+}
 const finish = () =>
   (finishing ||= (async () => {
     if (child) child.stdin.write('stop\n');
@@ -99,21 +184,35 @@ try {
     frontend: 'http://localhost:5181',
     backend: 'http://127.0.0.1:3011',
     seedDemo: false,
-    existingTool: mode === 'serve' ? 'scripts/prepare-e2e.mjs' : 'node --test tests/*.test.js',
+    existingTool:
+      mode === 'serve'
+        ? 'scripts/prepare-e2e.mjs'
+        : mode === 'owner-change-integration'
+          ? 'focused Owner Change Request 01 real integration on runner-owned disposable PostgreSQL'
+          : 'node --test tests/*.test.js',
     startedAt: new Date().toISOString(),
   };
-  writeFileSync(resolve(output, `environment-${mode}.json`), JSON.stringify(evidence, null, 2));
+  const evidencePath = resolve(
+    output,
+    `environment-${mode === 'owner-change-integration' ? 'serve' : mode}.json`,
+  );
+  writeFileSync(evidencePath, JSON.stringify(evidence, null, 2));
   console.log(
     `Isolated local QA database created (${mode}); sanitized log: test-results/phase-11/backend-${mode}.log`,
   );
   const files = ['tests/api.test.js', 'tests/pdf-api.test.js', 'tests/production-config.test.js'];
-  const code = await run(mode === 'serve' ? ['scripts/prepare-e2e.mjs'] : ['--test', ...files]);
+  const code =
+    mode === 'serve'
+      ? await run(['scripts/prepare-e2e.mjs'])
+      : mode === 'owner-change-integration'
+        ? await runOwnerChangeIntegration(evidence)
+        : await run(['--test', ...files]);
   process.exitCode = code;
   evidence.exitCode = code;
   evidence.finishedAt = new Date().toISOString();
   await cleanup();
   evidence.databaseRemoved = true;
-  writeFileSync(resolve(output, `environment-${mode}.json`), JSON.stringify(evidence, null, 2));
+  writeFileSync(evidencePath, JSON.stringify(evidence, null, 2));
   console.log(`Backend ${mode} exit ${code}; owned QA database removed.`);
 } finally {
   process.stdin.pause();

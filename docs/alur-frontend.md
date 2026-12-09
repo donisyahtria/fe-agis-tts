@@ -121,7 +121,7 @@ flowchart TD
 
 Navbar publik hanya menampilkan logo, bahasa, dan **Login**. `topbar()` membuka `openLoginChoices()` melalui modal bersama; popup menyediakan **Siswa / Guru BK**, menutup dialog, lalu membuka formulir peran yang dipilih. Admin tidak ditampilkan pada navbar/popup dan memakai URL langsung. [vercel.json](../vercel.json) mengarahkan `/admin/login` ke `index.html` agar refresh tetap berjalan setelah deploy. Pemeriksaan akses tetap dilakukan API backend.
 
-Router mengembalikan pengguna ke `home` jika perannya tidak sesuai. Guru juga boleh membuka `panduan`. Pemeriksaan ini membantu alur UI; perlindungan data tetap dilakukan backend pada endpoint.
+Router mengembalikan pengguna ke home sesuai peran jika perannya tidak sesuai. `panduan` hanya untuk siswa pada workspace; Guru BK yang membuka view lama `panduan` diarahkan kembali ke dasbor Guru BK. Pemeriksaan ini membantu alur UI; perlindungan data tetap dilakukan backend pada endpoint.
 
 ### Mengapa input dapat kosong setelah render?
 
@@ -239,17 +239,18 @@ Semua path pada tabel mendapat awalan `/api` dari `requestApi()`. Fungsi ini men
 ## 9. Konsultasi dari dua akun
 
 1. Siswa membuka `hubungi`; `renderStudentConsultations()` membaca `m.outbox` dari state.
-2. `sendMessage()` membaca teks/topik/pilihan berbagi dan menyiapkan `pendingMessage` dengan ID string dari waktu.
-3. `flushChanges()` menyelesaikan data belajar terlebih dahulu, sehingga refleksi terbaru tersedia bagi backend saat membuat salinan pesan.
-4. POST `/messages` menyimpan pesan; retry dengan ID/pemilik/topik/isi yang sama dikenali backend sebagai pesan yang sudah ada.
-5. Sesudah berhasil, `pendingMessage` dikosongkan lalu `/state` diambil ulang dan UI dirender.
-6. Guru mengambil `/state`; inbox berisi pesan beserta `revision` masing-masing.
-7. `replyToMessage()` mengirim reply dan status Selesai; `setMessageStatus()` mengirim status dengan reply yang sudah ada. Keduanya PATCH dengan revision pesan, kemudian refresh/render.
-8. Siswa menekan **Perbarui data** untuk memuat balasan terbaru.
+2. `/state` memasok `db.gurus` berisi Guru BK aktif di sekolah siswa. Form menampilkan pilihan wajib; roster yang tidak sesuai kontrak dianggap belum terverifikasi, sedangkan roster kosong yang berhasil dimuat menjelaskan bahwa belum ada Guru BK aktif.
+3. `sendMessage()` memvalidasi ulang penerima terhadap roster, membaca teks/topik/pilihan berbagi dan menyiapkan `pendingMessage` dengan ID numerik string 10–16 digit.
+4. `flushChanges()` menyelesaikan data belajar terlebih dahulu, sehingga refleksi terbaru tersedia bagi backend saat membuat salinan pesan.
+5. POST `/messages` menyimpan `recipientId`; backend memvalidasi guru aktif dan sekolah, dan retry hanya menggunakan ID yang sama untuk payload identik.
+6. Sesudah berhasil, `pendingMessage` dikosongkan lalu `/state` diambil ulang. Riwayat siswa dan inbox mengonsumsi `recipientName` dari server; pesan tanpa penerima khusus mengikuti akses legacy di sekolah.
+7. Guru mengambil `/state`; inbox memuat pesan yang ditujukan kepada guru tersebut dan pesan legacy sekolah, beserta `revision` masing-masing.
+8. `replyToMessage()` mengirim reply dan status Selesai; `setMessageStatus()` mengirim status dengan reply yang sudah ada. Keduanya PATCH dengan revision pesan, kemudian refresh/render.
+9. Siswa menekan **Perbarui data** untuk memuat balasan terbaru.
 
 Tidak ada WebSocket atau polling pesan otomatis. Perubahan akun lain baru terlihat saat `/state` diambil lagi. Revisi pesan terpisah dari revisi data belajar/sekolah.
 
-`pendingMessage` hanya berada di memori modul selama tab hidup. Payload dipakai ulang selama topik dan teks sama. Jika pengiriman gagal lalu hanya checkbox berbagi diubah, payload lama masih dipakai oleh kode saat ini. Reload menghapus payload retry ini. Refleksi yang dilampirkan pesan adalah salinan dari data siswa di backend; mencabut berbagi refleksi utama tidak menghapus salinan pesan terdahulu.
+`pendingMessage` hanya berada di memori modul selama tab hidup dan dikosongkan ketika konteks akses berubah. ID retry dipakai ulang hanya ketika penerima, topik, isi, dan pilihan berbagi sama; perubahan salah satu field membuat ID baru. Reload menghapus payload retry ini. Refleksi yang dilampirkan pesan adalah salinan dari data siswa di backend; mencabut berbagi refleksi utama tidak menghapus salinan pesan terdahulu.
 
 ## 10. Peta halaman, fungsi fitur, dan data yang terhubung
 
@@ -263,7 +264,7 @@ Semua path modul fitur pada tabel relatif terhadap `src/`. Renderer umumnya meng
 | `g-dasbor`, `g-rekap` — [teacher-dashboard.js](../src/features/dashboard/teacher-dashboard.js)             | `renderTeacherDashboard()` merangkum state guru; `renderNeedsSummary()` menampilkan angket proposal tetap n=15.                                                                                                                   | Hitungan akun dari kelas/inbox/shared; rekap angket tidak berasal dari jawaban aplikasi.                      |
 | `rencana` — [planner.js](../src/features/planner/planner.js)                                               | `renderPlannerPage()` menyusun form/daftar; `setScheduleBlock(k,v)` mengubah blok; `addTask`, `deleteTask`, `toggleTask` mengelola tugas. Input tujuan mengubah goal lewat callback.                                              | `goal`, `plan`, `tasks` pada siswa → PUT `/student`.                                                          |
 | `fokus` — [focus.js](../src/features/focus/focus.js)                                                       | `renderFocusPage`, `formatTime`, `setFocusMode`, `resetTimer`, `toggleTimer`, dan `saveFocusCheck` mengatur tampilan, timer, serta checklist.                                                                                     | `focusTimer` sementara; total `focus`, `distractions`, `environment` → `/student`.                            |
-| `panduan` — [guides.js](../src/features/guides/guides.js) | `studyGuides` memuat materi; `renderGuidesPage` membuat kartu dan `openGuide` membuka modal baca. Tidak ada mutasi lampiran pada modul ini. | Lampiran dari `db.guideAttachments` melalui `/state`; guru/siswa hanya membaca. |
+| `panduan` — [guides.js](../src/features/guides/guides.js) | `studyGuides` memuat materi; `renderGuidesPage` membuat kartu dan `openGuide` membuka modal baca. Route workspace dibatasi ke siswa; materi publik tetap memakai pembaca bersama. | Lampiran dari `db.guideAttachments` melalui `/state`; siswa membaca. Guru BK tidak memiliki route/menu ini. |
 | `a-materi` — [admin-materials.js](../src/features/admin/admin-materials.js) | Admin memilih sekolah/topik, menambah/edit/hapus metadata lampiran melalui editor. Snapshot sekolah/topik/revisi dipertahankan selama dialog dibuka. | `GET/PUT /admin/materials/:schoolId` → `SchoolState.attachments`; bukan upload biner. |
 | `kenali` — [habits.js](../src/features/habits/habits.js)                                                   | `renderHabitsPage()` membuat enam pertanyaan; `saveHabits()` memastikan semua terisi; `habitFeedback(h)` membagi jawaban >=3 dan <3 menjadi umpan balik.                                                                          | `habit`: enam angka 1–4 → `/student`; refleksi umum, bukan diagnosis.                                         |
 | `capaian` — [progress.js](../src/features/progress/progress.js)                                            | `weeklyCompletion(m)` membagi tugas selesai dengan total; `renderProgressPage` memberi saran dengan batas 75%. Tanpa tugas hasil 0.                                                                                               | Tugas tanggal hari ini sampai enam hari sebelumnya; menit fokus adalah total tersimpan.                       |

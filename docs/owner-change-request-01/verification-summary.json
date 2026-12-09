@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T00:55:23Z",
+  "scope": "Owner Change Request 01 final review closure; local frontend only",
+  "sourceCheckpoints": {
+    "frontend": {
+      "branch": "redesign/calm-productivity",
+      "head": "994ff81",
+      "workingTree": "dirty",
+      "workingTreeWasAlreadyDirtyAtTaskEntry": true
+    },
+    "backend": {
+      "branch": "main",
+      "head": "0a47cb3",
+      "workingTree": "clean",
+      "modifiedByThisTask": false
+    }
+  },
+  "baselineQa": {
+    "fullFrontendRegression": {
+      "result": "302/302 passed",
+      "rerunForThisClosure": false,
+      "evidence": "test-results/owner-change-request-01/frontend-final/.last-run.json"
+    },
+    "unit": {
+      "result": "8/8 passed",
+      "rerunForThisClosure": false,
+      "evidence": "docs/OWNER_CHANGE_REQUEST_01.md (baseline record)"
+    },
+    "edgeTargetedSubset": {
+      "result": "13/13 passed on Microsoft Edge",
+      "rerunForThisClosure": false,
+      "evidence": "test-results/owner-change-request-01/cross-browser-output-edge-1/.last-run.json"
+    },
+    "realIntegration": {
+      "result": "1/1 passed",
+      "rerunForThisClosure": false,
+      "evidence": "docs/owner-change-request-01/real-integration-summary.json"
+    }
+  },
+  "finalReviewTargetedVerification": {
+    "registration": {
+      "result": "2/2 passed",
+      "coverage": [
+        "submit disabled when no open school/class is available",
+        "disabled state remains correct in Indonesian and English",
+        "catalog error remains blocked and successful retry restores submit availability",
+        "valid class registration preserves selected school/class payload and existing busy/error retry behavior"
+      ],
+      "evidence": "test-results/owner-change-request-01/final-review-registration-r2/.last-run.json"
+    },
+    "ownerChangeRequestUi": {
+      "result": "9/9 passed after final responsive, scroll, skip-link and screenshot assertions",
+      "evidence": [
+        "test-results/owner-change-request-01/final-review-owner-suite/.last-run.json",
+        "test-results/owner-change-request-01/final-review-ui-r2/.last-run.json"
+      ]
+    },
+    "relatedRegression": {
+      "result": "7/7 passed",
+      "coverage": [
+        "registration validation and auth busy/retry draft preservation",
+        "late school catalog response and short mobile registration",
+        "mobile menu keyboard trap, independent scrolling, focus restoration and account actions",
+        "consultation message and reminder behavior"
+      ],
+      "evidence": "test-results/owner-change-request-01/final-review-regression/.last-run.json"
+    },
+    "axe": {
+      "result": "7 states scanned; 0 violations; 0 incomplete checks",
+      "engine": "Microsoft Edge",
+      "evidence": "test-results/owner-change-request-01/axe-output-final-review/.last-run.json",
+      "limitation": "Automated scans are not a WCAG conformance certification."
+    },
+    "productionBuild": {
+      "result": "passed",
+      "command": "npm.cmd run build",
+      "evidence": "frontend dist/ generated locally"
+    },
+    "localReleaseCheck": {
+      "result": "passed",
+      "command": "npm.cmd run check:release",
+      "evidence": "proxy/routes, 7 diagrams and 18 bilingual worksheets checked; cloud not checked"
+    },
+    "databaseCleanup": {
+      "result": "runner-owned local QA database cleanup verified; no production database used",
+      "evidence": [
+        "test-results/owner-change-request-01/attempt-history.md",
+        "test-results/owner-change-request-01/check-qa-db.mjs",
+        "docs/OWNER_CHANGE_REQUEST_01.md"
+      ]
+    }
+  },
+  "browserAndEnvironmentLimitations": [
+    "Tests in this closure ran in Microsoft Edge; no Chromium, Firefox or WebKit pass is claimed.",
+    "Responsive checks used browser viewport emulation; physical devices, native keyboard behavior and real safe-area hardware remain unverified.",
+    "Final release considerations recorded in docs/OWNER_CHANGE_REQUEST_01.md remain pending."
+  ],
+  "artifacts": {
+    "report": "docs/OWNER_CHANGE_REQUEST_01.md",
+    "screenshotManifest": "docs/owner-change-request-01/manifest.json",
+    "skipLinkFullPageReproduction": "test-results/owner-change-request-01/skip-link-fullpage-repro.png",
+    "screenshots": [
+      "docs/owner-change-request-01/registration-no-open-class.png",
+      "docs/owner-change-request-01/student-consultation-mobile.png",
+      "docs/owner-change-request-01/student-consultation-reminder-mobile.png",
+      "docs/owner-change-request-01/student-consultation-history-recipient.png",
+      "docs/owner-change-request-01/teacher-mobile-menu-last-items.png"
+    ]
+  }
+}

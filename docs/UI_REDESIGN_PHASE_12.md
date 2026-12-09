@@ -129,6 +129,16 @@ Pertahankan guru dibuat admin; batas alarm browser; janji BK terpisah dari pengi
 
 Arsip frontend disiapkan menggunakan `npm.cmd run handover:archive`. Hasil berada pada `frontend/releases/` (diabaikan Git), dengan manifest dan checksum yang dapat diperiksa pemilik. Ringkasan nama/hash/CRC/exclusions aktual: [handover-artifact.json](redesign-phase-12/handover-artifact.json). Suffix enam karakter `65b6f6` pada nama arsip dibuat exporter dari `uuid.uuid4().hex[:6]`: penanda acak singkat untuk membedakan nama arsip, bukan hash konten, SHA commit, atau bukti integritas. Arsip saat ini merupakan snapshot working tree berbasis `dd0a7ae`, bukan commit/tag/production release baru, dan dibuat sebelum koreksi minor pada dokumentasi ini. Setelah pemilik menyimpan checkpoint final, arsip dapat dibuat ulang agar mencakup dokumentasi final; pembuatan ulang tidak dilakukan otomatis sekarang. Backend tidak diarsipkan ulang atau ditulis dalam pekerjaan frontend ini.
 
+## Catatan status entry kandidat sebelum QA recovery — 9 Desember 2026
+
+Catatan di bawah mempertahankan status saat Owner Change Request 01 pertama kali ditemukan, sebelum QA recovery. Hasil final recovery dan kesiapan review dicatat pada [laporan Owner Change Request 01](OWNER_CHANGE_REQUEST_01.md); status lokal tersebut tidak mengubah owner acceptance atau production release yang tetap pending.
+
+Dokumen dan hasil Phase 12 di atas merupakan catatan kandidat Phase 12 pada saat itu; hasil historis tidak dipindahkan menjadi hasil pengujian kandidat sinkronisasi ini. Setelah Phase 12, perubahan frontend tambahan dibuat pada branch `redesign/calm-productivity` untuk pilihan kelas dinamis, penerima konsultasi Guru BK, penghilangan Panduan dari workspace guru, dan regresi filter admin. Rincian terdapat pada [laporan Owner Change Request 01](OWNER_CHANGE_REQUEST_01.md).
+
+Kandidat pasca-Phase 12 **belum READY untuk technical release**. Regression UI penuh dimulai dengan 302 test; setelah output 24 test, beberapa kasus ditandai gagal dan runner Windows menolak process creation (`CreateProcessWithLogonW`, error 1909), sehingga tidak ada final reporter summary. Penyebab tiap failure belum diisolasi. Real frontend/backend integration, build kandidat, local release check, serta cross-browser/axe ulang belum dijalankan. Screenshot kandidat yang tersedia memakai fixture sintetis. Backend production/migration hosted tetap belum diverifikasi. Final owner acceptance dan production release tetap **PENDING**.
+
+Tidak ada Phase 12.1 baru, perubahan backend/database production, commit, push, merge, atau deployment pada sinkronisasi ini.
+
 ## Rollback readiness
 
 Source V1 main/backup tersedia lokal dan remote; source V2 kandidat teridentifikasi. Kompatibilitas backend/database dipertahankan tanpa schema migration. Namun immutable live deployment, retensi, akses pemulihan, revision backend/environment dan rehearsal hosted belum diverifikasi. **Rollback source teridentifikasi; rollback hosting artifact belum READY.**

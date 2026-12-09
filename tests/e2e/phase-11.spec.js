@@ -150,7 +150,7 @@ test('11 real integration: school isolation, all role routes, consent, revisions
       }
       await p.getByRole('button', { name: 'ID', exact: true }).first().click();
     }
-    check('33 private role destinations in ID/EN (32 unique plus shared guide)');
+    check('32 private role destinations in ID/EN (32 unique; the guide route belongs to students)');
     // Fixed student-directory role follows the server query, including explicit apply + reload.
     await nav(ap, 'a-pengguna');
     await ap.locator('.filters [name=role]').selectOption('guru');

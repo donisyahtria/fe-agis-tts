@@ -481,6 +481,8 @@ test('counseling preserves sent-message feedback, replies and personal reminders
   await nav(page, 'hubungi');
   await expect(page.locator('.sw-hint')).toContainText('bukan live chat');
   await expect(page.locator('.sw-reply')).toContainText('Coba siapkan jadwal singkat.');
+  await expect(page.locator('#recipientId')).toHaveValue('');
+  await page.locator('#recipientId').selectOption('teacher-1');
   await page.locator('#pm').fill('Konsultasi tentang jadwal');
   await page.locator('#bs').check();
   await page.getByRole('button', { name: 'Kirim Pesan', exact: true }).click();
@@ -492,6 +494,7 @@ test('counseling preserves sent-message feedback, replies and personal reminders
   await expect(page.locator('#pm')).toHaveValue('');
   expect(writes(requests).filter((r) => r.path === '/api/messages')).toHaveLength(1);
   expect(writes(requests).find((r) => r.path === '/api/messages').body).toMatchObject({
+    recipientId: 'teacher-1',
     shareReflection: true,
     text: 'Konsultasi tentang jadwal',
   });

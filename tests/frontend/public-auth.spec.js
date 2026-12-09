@@ -132,6 +132,7 @@ test('student validation, consent, school/class and registration payload retain 
   const { requests, errors } = await setup(page);
   await register(page);
   await expect(page.locator('#schoolId')).toBeEnabled();
+  await page.locator('#kl').selectOption('X-1');
   await page.locator('[data-auth-submit]').click();
   await expect(page.locator('#er')).toHaveText('Isi email dan kata sandi minimal 6 karakter.');
   await expect(page.locator('#er')).toBeFocused();
@@ -364,7 +365,9 @@ test('legacy single-school registration still uses the existing classes and payl
   });
   await register(page);
   await expect(page.locator('#schoolId')).toHaveCount(0);
-  await expect(page.locator('#kl')).toHaveValue('X-1');
+  await expect(page.locator('#kl')).toHaveValue('');
+  await expect(page.locator('#kl option').filter({ hasText: 'X-1' })).toHaveCount(1);
+  await page.locator('#kl').selectOption('X-1');
   await page.locator('#nm').fill('Legacy');
   await page.locator('#em').fill('legacy@fixture.test');
   await page.locator('#pw').fill('legacy123');

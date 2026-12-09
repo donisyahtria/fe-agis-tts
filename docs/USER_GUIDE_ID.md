@@ -1,6 +1,6 @@
 # Panduan penggunaan Time to Study
 
-Panduan Calm Productivity V2, 8 Desember 2026. Time to Study adalah prototipe media digital Bimbingan dan Konseling untuk membantu peserta didik SMA melatih strategi belajar. Aplikasi bukan alat diagnosis dan tidak menjamin peningkatan prestasi. Pengembangan web: **Doni Syahtria**. Konsep, proposal dan HTML awal: **Asyura Nur Agisha**; UIN Raden Intan Lampung.
+Panduan Calm Productivity V2, diperbarui untuk sinkronisasi fungsi pasca Phase 12, 9 Desember 2026. Time to Study adalah prototipe media digital Bimbingan dan Konseling untuk membantu peserta didik SMA melatih strategi belajar. Aplikasi bukan alat diagnosis dan tidak menjamin peningkatan prestasi. Pengembangan web: **Doni Syahtria**. Konsep, proposal dan HTML awal: **Asyura Nur Agisha**; UIN Raden Intan Lampung.
 
 Versi redesign masih dalam persiapan release. Alamat production existing tidak otomatis menampilkan V2. Gunakan URL pengujian yang telah dikonfirmasi pengelola; untuk demonstrasi gunakan akun/data sintetis pada lingkungan terisolasi. [Status release](UI_REDESIGN_PHASE_12.md) menjelaskan bagian yang sudah diperiksa dan yang masih menunggu.
 
@@ -29,7 +29,7 @@ Perhatikan indikator penyimpanan. Tunggu sampai perubahan dinyatakan tersimpan s
 | Kenali Kebiasaan | Jawab pertanyaan yang tersedia dan baca saran umum. Tinjau izin rekap kelas secara terpisah dari berbagi isi refleksi. Jawaban bukan diagnosis atau label kemampuan. |
 | Pencapaian Mingguan | Lihat penyelesaian tugas dalam tujuh hari terakhir. Bila belum ada aktivitas, gunakan tautan ke perencana. Angka ini bukan nilai akademik atau perbandingan dengan teman. |
 | Refleksi Mingguan | Isi pertanyaan jurnal, tentukan pilihan berbagi, lalu **Simpan Refleksi**. Minimal satu jawaban diperlukan. Pilihan berlaku setelah disimpan. |
-| Hubungi Guru BK | Tulis pesan konsultasi dan kirim. Lihat riwayat/status serta balasan; gunakan **Perbarui data** yang tersedia untuk mengambil perubahan. Tinjau lampiran refleksi sebelum ikut mengirimkannya. |
+| Hubungi Guru BK | Pilih Guru BK aktif di sekolahmu, tulis pesan konsultasi, lalu kirim. Riwayat menampilkan penerima dan balasan; gunakan **Perbarui data** untuk mengambil perubahan. Tinjau lampiran refleksi sebelum ikut mengirimkannya. Jika tidak ada Guru BK aktif, hubungi pengelola sekolah. |
 | Jadwal BK | Ajukan janji kepada guru, pilih waktu sesuai formulir dan baca statusnya. Periksa kembali persetujuan atau perubahan jadwal. Tautan pertemuan, jika disediakan, menuju layanan luar; aplikasi tidak menyediakan video conference internal. |
 | Pengaturan & Privasi | Baca cakupan akses, riwayat persetujuan dan tautan pilihan berbagi pada setiap fitur. Penghapusan data belajar/pesan membutuhkan konfirmasi; akun tetap tersedia dan cakupannya mengikuti penjelasan layanan. |
 
@@ -47,6 +47,8 @@ Pengingat bergantung pada tab/aplikasi yang berjalan, izin suara/notifikasi dan 
 
 Konsultasi merupakan pesan dan balasan tersimpan, **bukan live chat**. Balasan tidak dijamin langsung; ikuti prosedur layanan BK sekolah untuk kebutuhan yang memerlukan penanganan segera.
 
+Pesan baru yang dikirim dari V2 memiliki Guru BK tujuan yang dipilih dari roster aktif server untuk sekolah siswa. Pesan lama tanpa penerima khusus tetap mengikuti akses pesan lama pada lingkup sekolah. Ini bukan janji privasi absolut; server tetap menentukan siapa yang dapat melihat dan membalas pesan.
+
 Berbagi catatan/refleksi dan izin rekap kelas bersifat sukarela sesuai pilihan masing-masing fitur. Izin berbagi isi dan izin agregasi merupakan pilihan terpisah. Nama pada refleksi yang dibagikan disamarkan, tetapi kelas dan isi tulisan masih mungkin membuat penulis dikenali. Jangan menulis identitas teman atau informasi sensitif yang tidak diperlukan.
 
 Mencabut berbagi jurnal tidak otomatis menarik lampiran refleksi yang sudah dikirim dalam pesan sebelumnya. Salinan manual di luar aplikasi tidak dapat ditarik otomatis. Saat menghapus data, baca cakupan yang ditampilkan; jika salinan tindak lanjut tidak termasuk cakupan layanan, hubungi guru/pengelola untuk meminta penanganan salinan tersebut. Catatan akun, izin dan audit dapat tetap dipertahankan sesuai implementasi dan ketentuan institusi.
@@ -59,7 +61,7 @@ Akses pendampingan dibatasi pada sekolah akun. Gunakan informasi seperlunya dan 
 | --- | --- |
 | Dasbor Guru BK | Tinjau ringkasan layanan, pesan, jadwal, tindak lanjut dan refleksi yang diizinkan. Gunakan Perbarui data saat perlu mengambil perubahan. |
 | Kelola Kelas | Tambah/edit kelas dan buka/tutup penerimaan sesuai kontrol yang tersedia. Kelas tertutup tidak ditawarkan untuk pendaftaran baru. |
-| Kotak Masuk | Pilih pesan, baca konteks seperlunya, kirim balasan dan ubah status sesuai layanan. Gunakan Perbarui data untuk mengambil pesan terbaru; bukan chat realtime. |
+| Kotak Masuk | Pesan yang ditujukan kepadamu dan pesan lama tanpa penerima khusus sesuai akses sekolah dapat muncul di sini. Pilih pesan, baca konteks seperlunya, kirim balasan dan ubah status sesuai layanan. Gunakan Perbarui data untuk mengambil pesan terbaru; bukan chat realtime. |
 | Jadwal Konseling | Kelola pengajuan janji, konfirmasi/perubahan/status sesuai hak peserta dan validasi benturan waktu. Isi URL pertemuan yang aman bila relevan. |
 | Pengingat Manual | Atur pengingat layanan sendiri dengan tanggal/jam. Ini terpisah dari janji BK dan tetap bergantung pada browser/tab. |
 | Refleksi Siswa | Baca hanya refleksi yang dibagikan sukarela. Nama disamarkan, namun tulisan/kelas mungkin dikenali. Penarikan izin mengubah apa yang dapat dibaca melalui layanan. |
@@ -68,8 +70,9 @@ Akses pendampingan dibatasi pada sekolah akun. Gunakan informasi seperlunya dan 
 | Kelola Pertanyaan | Kelola pertanyaan kebiasaan/refleksi sesuai versi dan ketentuan existing. Respons versi lama tidak dianggap otomatis menjawab versi baru. |
 | Rekap Kelas | Lihat ringkasan eksploratif jawaban yang berizin dan berada pada versi yang sama. Minimum lima respons berlaku pada agregasi terkait; data yang ditekan tidak boleh ditebak atau diubah menjadi nol. |
 | Angket Proposal | Baca rekap sumber proposal dan catatan perbedaan sumbernya. Ini bukan rekap pengguna aplikasi atau hasil evaluasi V2. |
-| Panduan Belajar | Baca sembilan topik dan materi pendukung yang tersedia untuk pendampingan. |
 | Pengaturan Akun | Perbarui profil/kata sandi sesuai formulir. Perubahan kata sandi dapat mencabut sesi perangkat lain sesuai mekanisme layanan. |
+
+Panduan Belajar tersedia untuk siswa dan pengunjung publik. Menu tersebut tidak tersedia dalam workspace Guru BK; Kelola Konten Guru BK serta Kelola Materi administrator tetap terpisah.
 
 **Rekap Kelas berbeda dari Angket Proposal.** Rekap Kelas berasal dari respons pengguna berizin dan bersifat eksploratif; metode interpretasinya perlu ditelaah pembimbing. Angket Proposal menampilkan angka dari dokumen sumber. Keduanya bukan diagnosis, ranking, atau bukti efektivitas media.
 

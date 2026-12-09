@@ -67,7 +67,7 @@ function renderTeacherInbox() {
                   renderApp();
                   query('#message-title')?.focus({ preventScroll: true });
                 },
-              )}><span class="row"><b>${escapeHtml(i.from)}</b><span class="chip ${cc[i.status] || ''}">${escapeHtml(statusLabel(i.status))}</span></span><p class="muted">${escapeHtml(i.topic)}</p></button>`,
+              )}><span class="row"><b>${escapeHtml(i.from)}</b><span class="chip ${cc[i.status] || ''}">${escapeHtml(statusLabel(i.status))}</span></span><p class="muted">${escapeHtml(i.topic)}</p>${i.recipientName ? `<p class="muted">${L('Untuk', 'For')}: ${escapeHtml(i.recipientName)}</p>` : `<p class="muted">${L('Pesan lama tanpa penerima khusus', 'Legacy message without a specific recipient')}</p>`}</button>`,
           )
           .join('') ||
         staffEmpty(
@@ -84,7 +84,7 @@ function renderTeacherInbox() {
               inboxDetail = false;
               renderApp();
               document.querySelector('.mw-message-select[aria-pressed=true]')?.focus();
-            })}>${L('Kembali ke daftar', 'Back to list')}</button><h2 id="message-title" tabindex="-1">${escapeHtml(sel.topic)}</h2><p class="muted">${escapeHtml(sel.from)} · ${escapeHtml(statusLabel(sel.status))}</p><div class="mw-message-body">${escapeHtml(sel.text)}</div>${staffDraft(
+            })}>${L('Kembali ke daftar', 'Back to list')}</button><h2 id="message-title" tabindex="-1">${escapeHtml(sel.topic)}</h2><p class="muted">${escapeHtml(sel.from)} · ${escapeHtml(statusLabel(sel.status))}</p>${sel.recipientName ? `<p class="muted">${L('Guru BK tujuan', 'Assigned counselor')}: ${escapeHtml(sel.recipientName)}</p>` : `<p class="muted">${L('Pesan lama tanpa penerima khusus; mengikuti akses konsultasi sekolah.', 'Legacy message without a specific recipient; follows school consultation access.')}</p>`}<div class="mw-message-body">${escapeHtml(sel.text)}</div>${staffDraft(
               `<label for="rp">${L('Tulis balasan', 'Write reply')}</label><textarea id="rp">${escapeHtml(sel.reply || '')}</textarea><div class="form-actions"><button class="btn" ${bindAction(
                 'click',
                 function (event) {

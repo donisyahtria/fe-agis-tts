@@ -1021,6 +1021,9 @@
   width: 100%;
 }
 @container student-space (max-width: 899px) {
+  .sw .sw-reminder > .sw-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .sw .sw-planner-layout {
     display: flex;
     flex-direction: column;
@@ -1176,6 +1179,9 @@
   }
 }
 @media (max-width: 479px) {
+  .sw .sw-reminder .sw-fields .sw-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .sw .sw-planner-compose .sw-two {
     grid-template-columns: minmax(0, 1fr);
   }

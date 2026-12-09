@@ -106,8 +106,8 @@
     },
     {
       "file": "access-guard-1440-id.png",
-      "source": "QA11-05 isolated frontend API fixture 401; not a new real-backend integration capture",
-      "browser": "WebKit",
+      "source": "QA11-05 isolated frontend fixture denial; no live backend data",
+      "browser": "Microsoft Edge",
       "role": "unverified session; no protected shell",
       "language": "id",
       "viewport": {
@@ -119,13 +119,13 @@
         "height": 900
       },
       "fullPage": true,
-      "capturedAt": "2026-12-08T12:38:43.798Z",
-      "phase": "11 final review closure"
+      "capturedAt": "2026-12-08T18:56:56.669Z",
+      "phase": "Owner Change Request 01 QA recovery"
     },
     {
       "file": "access-guard-390-id.png",
-      "source": "QA11-05 isolated frontend API fixture 401; not a new real-backend integration capture",
-      "browser": "WebKit",
+      "source": "QA11-05 isolated frontend fixture denial; no live backend data",
+      "browser": "Microsoft Edge",
       "role": "unverified session; no protected shell",
       "language": "id",
       "viewport": {
@@ -137,13 +137,13 @@
         "height": 910
       },
       "fullPage": true,
-      "capturedAt": "2026-12-08T12:38:56.262Z",
-      "phase": "11 final review closure"
+      "capturedAt": "2026-12-08T18:57:05.478Z",
+      "phase": "Owner Change Request 01 QA recovery"
     },
     {
       "file": "access-guard-360-en.png",
-      "source": "QA11-05 isolated frontend API fixture 401; not a new real-backend integration capture",
-      "browser": "WebKit",
+      "source": "QA11-05 isolated frontend fixture denial; no live backend data",
+      "browser": "Microsoft Edge",
       "role": "unverified session; no protected shell",
       "language": "en",
       "viewport": {
@@ -155,22 +155,22 @@
         "height": 882
       },
       "fullPage": true,
-      "capturedAt": "2026-12-08T12:39:02.648Z",
-      "phase": "11 final review closure"
+      "capturedAt": "2026-12-08T18:57:11.637Z",
+      "phase": "Owner Change Request 01 QA recovery"
     }
   ],
   "files": [
     {
       "file": "access-guard-1440-id.png",
-      "sha256": "f34b8b9c463c7c5b07f71a154e7f70f719320b89e9be0caae86109f9e6502f79"
+      "sha256": "2a507f81c9af7e6f3f6d2027fd402127d2c0548bee36659daacdb997b1f88a45"
     },
     {
       "file": "access-guard-360-en.png",
-      "sha256": "e67b20b9a81bb48a946799bc93adcecf98d0d7a1d6f30bc18e1cd1c614388383"
+      "sha256": "a9fb212e96691c1b3a00ddf5dc205a84646216aef8e2410b8098a399b6f866d4"
     },
     {
       "file": "access-guard-390-id.png",
-      "sha256": "095292d012c7173015e714ace72a255ab5fa6bc2c59354ae14fd122077f7db15"
+      "sha256": "cecd445924cea9babeb3953d0a0ee616ef691083629502850d882db47e000d9e"
     },
     {
       "file": "access-guard-verification.json",
@@ -233,5 +233,5 @@
       "sha256": "a3d6113e941e2b9654c49e39d51a39aef02bcd706ceeba15a1c2e0edd8291c55"
     }
   ],
-  "updatedAt": "2026-12-08T12:39:21.345Z"
+  "updatedAt": "2026-12-08T19:37:05.969Z"
 }

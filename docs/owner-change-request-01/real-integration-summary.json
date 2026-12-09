@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-09T00:55:23Z",
+  "result": "passed",
+  "testCount": 1,
+  "test": "real registration and targeted consultations enforce roster, persistence, inbox scope and retry contract",
+  "testSource": "tests/e2e/owner-change-request.spec.js",
+  "resultArtifact": "test-results/owner-change-request-01/real-integration-final-clean/.last-run.json",
+  "sourceCheckpoints": {
+    "frontend": {
+      "branch": "redesign/calm-productivity",
+      "head": "994ff81",
+      "treeState": "dirty with Owner Change Request 01 frontend candidate changes"
+    },
+    "backend": {
+      "branch": "main",
+      "head": "0a47cb3",
+      "treeState": "clean"
+    }
+  },
+  "testedAt": {
+    "date": "2026-12-09",
+    "reportedDuration": "8.9 seconds",
+    "browser": "Microsoft Edge",
+    "backendOrigin": "http://127.0.0.1:3011",
+    "frontendOrigin": "http://localhost:5181"
+  },
+  "database": {
+    "type": "temporary runner-owned local PostgreSQL database",
+    "namePattern": "tts_qa11_<runner-id>_<random-suffix>",
+    "allDatabaseVariablesOverridden": true,
+    "seedDemo": false,
+    "cleanup": "runner-owned database removal was verified after the integration run",
+    "productionDatabaseUsed": false
+  },
+  "assertedCoverage": [
+    "school catalog exposes server-provided open classes; unavailable class registration returns 400",
+    "active counselor roster includes counselors from the student's school and excludes another school",
+    "frontend consultation POST carries the selected recipientId; server history returns recipientName after reload",
+    "teacher inbox and reply are scoped to the selected counselor; unauthorized same-school and cross-school PATCH requests return 409",
+    "identical retry returns 201 then 200 and creates one message; changed payload with the same ID returns 409",
+    "stale revision returns 409",
+    "legacy consultation without recipient remains available to same-school teachers",
+    "student identity switch hides the previous student's message and reply",
+    "deactivated counselor is denied on protected endpoint with 401, removed from roster, and is not silently rerouted",
+    "forged send to an inactive/unavailable counselor returns 400"
+  ],
+  "limitations": [
+    "This is local isolated integration evidence for backend commit 0a47cb3; it does not verify the hosted backend SHA, production migration state, production database or deployment configuration.",
+    "Synthetic QA accounts and records were used.",
+    "This test does not establish universal security or privacy guarantees beyond its listed assertions."
+  ],
+  "cleanupEvidence": [
+    "test-results/owner-change-request-01/attempt-history.md",
+    "test-results/owner-change-request-01/check-qa-db.mjs",
+    "docs/OWNER_CHANGE_REQUEST_01.md"
+  ],
+  "credentialClosure": {
+    "updatedAt": "2026-12-09T01:23:05Z",
+    "result": "passed",
+    "testCount": 1,
+    "test": "real registration and targeted consultations enforce roster, persistence, inbox scope and retry contract",
+    "testSource": "tests/e2e/owner-change-request.spec.js",
+    "resultArtifact": "test-results/e2e/.last-run.json",
+    "runnerLog": "test-results/phase-11/backend-owner-change-integration.log",
+    "testDuration": "6.3 seconds",
+    "browser": "Microsoft Edge",
+    "sourceCheckpoints": {
+      "frontend": {
+        "branch": "redesign/calm-productivity",
+        "head": "994ff81",
+        "treeState": "Owner Change Request 01 candidate plus credential closure"
+      },
+      "backend": {
+        "branch": "main",
+        "head": "0a47cb3",
+        "treeState": "clean"
+      }
+    },
+    "runtimeCredentials": {
+      "generator": "node:crypto randomBytes(32), base64url",
+      "generatedForRun": 2,
+      "encodedLength": 43,
+      "backendValidation": "auth schema requires 6-128 characters",
+      "reuse": "one per-run admin password for the disposable admin; one per-run QA password reused for QA account creation and login",
+      "persistenceOrOutput": "not written to evidence, documentation, screenshot, reporter or logs"
+    },
+    "database": {
+      "type": "runner-owned disposable local PostgreSQL database",
+      "namePattern": "tts_qa11_<runner-id>_<random-suffix>",
+      "hostAndPortVerified": "loopback:5432",
+      "allDatabaseVariablesOverridden": true,
+      "seedDemo": false,
+      "productionDatabaseUsed": false,
+      "cleanup": "runner did not complete finalization after the passing Playwright result; a guarded follow-up verified the runner-owned database, dropped it, and confirmed it absent",
+      "cleanupVerified": true
+    },
+    "baselinePreserved": "Original real-integration evidence above remains unchanged; this entry records the credential-closure rerun."
+  }
+}

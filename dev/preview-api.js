@@ -143,6 +143,8 @@ export function createPreviewApi(initialRole = 'admin') {
   const messages = [
     {
       id: 'message-1',
+      studentId: 'student-1',
+      recipientId: 'teacher-1',
       from: 'Siswa Pratinjau (X-1)',
       topic: 'Membagi waktu',
       text: 'Contoh konsultasi tentang jadwal belajar.',
@@ -244,22 +246,49 @@ export function createPreviewApi(initialRole = 'admin') {
           guideAttachments: schoolMaterials(current?.schoolId || 'school-1').guideAttachments,
           classes: copy(classes),
           users: [],
-          gurus: current?.role === 'guru' ? [current] : [],
+          gurus:
+            current?.role === 'siswa'
+              ? users
+                  .filter(
+                    (user) =>
+                      user.role === 'guru' && user.active && user.schoolId === current.schoolId,
+                  )
+                  .map(({ id, name }) => ({ id, name }))
+              : current?.role === 'guru'
+                ? [current]
+                : [],
           students:
             current?.role === 'siswa'
               ? {
                   [current.email]: {
                     ...study,
-                    outbox: messages.map((m) => ({
-                      id: m.id,
-                      topic: m.topic,
-                      text: m.text,
-                      reply: m.reply,
-                    })),
+                    outbox: messages
+                      .filter((m) => m.studentId === current.id)
+                      .map((m) => ({
+                        id: m.id,
+                        topic: m.topic,
+                        recipientName: users.find((user) => user.id === m.recipientId)?.name || '',
+                        text: m.text,
+                        reply: m.reply,
+                      })),
                   },
                 }
               : {},
-          inbox: current?.role === 'guru' ? messages : [],
+          inbox:
+            current?.role === 'guru'
+              ? messages
+                  .filter(
+                    (message) =>
+                      users.find((user) => user.id === message.studentId)?.schoolId ===
+                        current.schoolId &&
+                      (!message.recipientId || message.recipientId === current.id),
+                  )
+                  .map((message) => ({
+                    ...message,
+                    recipientName:
+                      users.find((user) => user.id === message.recipientId)?.name || '',
+                  }))
+              : [],
           shared:
             current?.role === 'guru' && answers.reflection?.share
               ? [
@@ -564,8 +593,27 @@ export function createPreviewApi(initialRole = 'admin') {
     }
     if (path === '/messages' && method === 'POST') {
       if (current.role !== 'siswa') return forbidden();
+      const recipient = users.find(
+        (user) =>
+          user.id === body.recipientId &&
+          user.role === 'guru' &&
+          user.active &&
+          user.schoolId === current.schoolId,
+      );
+      if (!recipient) return result({ error: 'Guru BK tujuan tidak tersedia.' }, 400);
+      const existing = messages.find((message) => message.id === body.id);
+      if (existing) {
+        const same = ['recipientId', 'topic', 'text', 'shareReflection'].every(
+          (key) => (existing[key] ?? false) === (body[key] ?? false),
+        );
+        return same
+          ? result({ ok: true }, 200)
+          : result({ error: 'ID pesan telah digunakan untuk isi berbeda.' }, 409);
+      }
       messages.unshift({
         ...body,
+        studentId: current.id,
+        recipientName: recipient.name,
         from: current.name + ' (' + current.cls + ')',
         status: 'Baru',
         reply: '',
@@ -576,7 +624,15 @@ export function createPreviewApi(initialRole = 'admin') {
     if (path.startsWith('/messages/') && method === 'PATCH') {
       if (current.role !== 'guru') return forbidden();
       const item = messages.find((i) => i.id === path.split('/')[2]);
-      if (!item) return result({ error: 'Pesan tidak ditemukan.' }, 404);
+      if (
+        !item ||
+        (item.studentId !== current.id &&
+          (users.find((user) => user.id === item.studentId)?.schoolId !== current.schoolId ||
+            (item.recipientId && item.recipientId !== current.id)))
+      )
+        return forbidden();
+      if (body.revision !== item.revision)
+        return result({ error: 'Pesan telah berubah. Perbarui data.' }, 409);
       Object.assign(item, body, { revision: item.revision + 1 });
       return result({ ok: true });
     }

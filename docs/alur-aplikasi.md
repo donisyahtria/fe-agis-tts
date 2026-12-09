@@ -24,7 +24,7 @@ Ikuti panah; oval adalah awal/akhir, kotak adalah tindakan, dan belah ketupat ad
 
 Panduan, ilustrasi, dan lembar latihan dapat dibaca tanpa akun. Sejak penyesuaian 6 Desember 2026, pengunjung menekan Login pada navbar lalu memilih Siswa atau Guru BK melalui popup. Admin membuka `/admin/login` langsung; diagram diperbarui pada 7 Desember 2026 dengan kredit pembuat dan jalur admin melalui URL; admin tidak ditampilkan di navbar/popup. Pendaftaran siswa memerlukan sekolah aktif, kelas terbuka, dan persetujuan. Sejak penyesuaian 6 Desember 2026, akun guru dibuat oleh admin melalui Pengguna → Tambah pengguna → Guru BK; guru hanya masuk dengan email/password yang diberikan admin. Pendaftaran guru lewat API publik juga ditutup meskipun membawa kode undangan lama. Admin tetap dapat membuat akun siswa bila diperlukan. Diagram PDF/SVG keluaran terbaru sudah memperlihatkan akun guru dibuat oleh admin. Admin hanya masuk dengan akun yang dibuat melalui bootstrap backend atau admin lain; tidak ada pendaftaran admin publik.
 
-Session diperiksa setiap request. Akun/sekolah yang dinonaktifkan tidak memperoleh akses. Admin dapat mengelola metadata lintas sekolah; guru dan siswa terikat sekolahnya.
+Session diperiksa setiap request. Akun/sekolah yang dinonaktifkan tidak memperoleh akses. Pilihan kelas saat pendaftaran mengikuti kelas terbuka dari sekolah yang tersedia; daftar kelas tidak di-hardcode pada frontend. Admin dapat mengelola metadata lintas sekolah; guru dan siswa terikat sekolahnya.
 
 ## Siswa
 
@@ -34,7 +34,7 @@ Konsultasi dan janji bersama mempunyai alur tersendiri. Halaman Privasi menampil
 
 ## Guru BK
 
-Guru mengelola kelas, tips, pertanyaan berversi, dan tindak lanjut di sekolahnya. Sejak 6 Desember 2026, lampiran panduan hanya dikelola admin; guru membaca materi seperti siswa. Guru sekolah dapat membaca konsultasi sekolah; akses janji bersama dibatasi pada guru peserta. Pengingat manual tetap catatan bersama guru sekolah dan berbeda dari janji siswa–guru. Dasbor menghitung janji berstatus pending/confirmed sebagai janji aktif.
+Guru mengelola kelas, tips, pertanyaan berversi, dan tindak lanjut di sekolahnya. Panduan Belajar tidak tersedia di workspace Guru BK; Kelola Konten, materi admin, dan panduan siswa/publik tetap terpisah. Inbox berisi pesan yang ditujukan kepada guru aktif tersebut serta pesan legacy tanpa penerima khusus yang tetap mengikuti akses sekolah. Akses janji bersama dibatasi pada guru peserta. Pengingat manual tetap catatan bersama guru sekolah dan berbeda dari janji siswa–guru. Dasbor menghitung janji berstatus pending/confirmed sebagai janji aktif.
 
 Rekap kelas memakai respons habit yang mengizinkan agregasi, sekolah/kelas/periode yang sesuai dan versi aktif yang sama. Minimum lima responden berlaku per kelompok dan pertanyaan. Metode ini eksploratif, bukan diagnosis atau instrumen yang sudah divalidasi ahli. Angket Proposal adalah data penelitian awal yang ditampilkan terpisah, bukan aktivitas pengguna aplikasi.
 
@@ -48,7 +48,7 @@ Kategori konsultasi mendesak belum memiliki definisi resmi pada proposal. Kartu 
 
 ## Konsultasi dan janji BK
 
-Siswa mengirim pesan dengan lampiran refleksi opsional. Retry dengan ID dan payload sama memakai hasil sebelumnya; payload berbeda dengan ID sama ditolak. Guru sekolah membaca, mengubah status, dan membalas. Siswa memilih **Perbarui data** untuk mengambil balasan terkini. Satu pesan memiliki satu balasan terkini.
+Siswa memilih Guru BK aktif dari roster sekolah lalu mengirim pesan dengan lampiran refleksi opsional. Server memvalidasi penerima; retry dengan ID dan payload sama memakai hasil sebelumnya, sedangkan payload berbeda dengan ID sama ditolak. Riwayat menampilkan penerima dari server. Guru tujuan membaca, mengubah status, dan membalas; pesan legacy tanpa penerima khusus tetap mengikuti akses sekolah yang sudah berlaku. Siswa memilih **Perbarui data** untuk mengambil balasan terkini. Konsultasi bukan live chat; satu pesan memiliki satu balasan terkini.
 
 Janji dimulai sebagai pending. Peserta aktif harus berasal dari sekolah sama; waktu mengikuti zona sekolah dan slot 30 menit diperiksa dari benturan, termasuk lintas tengah malam. Hanya guru peserta dapat mengonfirmasi/menyelesaikan; perubahan detail kembali pending. Completed/cancelled menutup janji. Tautan pertemuan hanya URL; aplikasi tidak menyediakan video call sendiri.
 

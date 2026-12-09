@@ -163,6 +163,7 @@ export function capturePublicDraft() {
       .filter(
         (node) =>
           node.id &&
+          !node.disabled &&
           !node.matches('[type="password"],#pw,#pw2') &&
           (node.tagName !== 'SELECT' || node.options.length),
       )
@@ -176,7 +177,7 @@ export function capturePublicDraft() {
           : null,
       })),
     error: auth.querySelector('#er')?.textContent || '',
-    busy: Boolean(auth.querySelector('[data-auth-submit]')?.disabled),
+    busy: auth.dataset.authBusy === 'true',
   });
 }
 export function mountPublicUI(root) {
@@ -211,6 +212,7 @@ export function mountPublicUI(root) {
       auth.querySelectorAll('button').forEach((node) => {
         node.disabled = true;
       });
+    auth.dataset.authBusy = String(draft.busy);
   }
   const submit = auth.querySelector('[data-auth-submit]');
   const label = submit.querySelector('span');
@@ -218,9 +220,10 @@ export function mountPublicUI(root) {
   const error = auth.querySelector('#er');
   let lastError = error.textContent;
   const update = () => {
-    submit.setAttribute('aria-busy', String(submit.disabled));
-    auth.querySelector('form').setAttribute('aria-busy', String(submit.disabled));
-    const nextLabel = submit.disabled ? publicText('Memproses…', 'Working…') : originalLabel;
+    const busy = auth.dataset.authBusy === 'true';
+    submit.setAttribute('aria-busy', String(busy));
+    auth.querySelector('form').setAttribute('aria-busy', String(busy));
+    const nextLabel = busy ? publicText('Memproses…', 'Working…') : originalLabel;
     if (label.textContent !== nextLabel) label.textContent = nextLabel;
     if (error.textContent && error.textContent !== lastError) error.focus({ preventScroll: true });
     lastError = error.textContent;

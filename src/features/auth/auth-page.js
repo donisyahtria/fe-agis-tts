@@ -4,7 +4,7 @@ import { appState, authTabs } from '../../app/state.js';
 import { closeModal } from '../../components/modal.js';
 import { topbar } from '../../components/navigation.js';
 import { publicText as text, publicGo, publicDialog } from '../../components/public-shell.js';
-import { button, input, select, checkbox, badge } from '../../components/ui/components.js';
+import { button, input, select, checkbox, badge, notice } from '../../components/ui/components.js';
 import { passwordIcon } from '../../components/ui/public-illustration.js';
 import { studyIllustration } from '../../components/ui/study-illustration.js';
 import { translate } from '../../i18n/index.js';
@@ -17,28 +17,56 @@ let registrationSchool = '';
 function registrationContext() {
   if (!appState.capabilities.multiSchool) return null;
   const r = resource('/public/schools');
-  const schools = r.data?.items || [];
+  const schools =
+    r.status === 'ready'
+      ? (r.data?.items || []).filter((school) =>
+          (school.classes || []).some((classroom) => classroom.open),
+        )
+      : [];
   if (!schools.some((s) => s.id === registrationSchool)) registrationSchool = schools[0]?.id || '';
   return { r, schools, school: schools.find((s) => s.id === registrationSchool) };
 }
 function schoolField(context) {
+  const noOpenSchools = context.r.status === 'ready' && !context.schools.length;
   return (
     resourceStatus(context.r) +
+    (noOpenSchools
+      ? notice({
+          title: text('Belum ada sekolah dengan kelas terbuka', 'No school has an open class'),
+          message: text(
+            'Pendaftaran siswa belum dapat dilakukan. Silakan hubungi pengelola aplikasi.',
+            'Student registration is unavailable. Please contact the application operator.',
+          ),
+          tone: 'warning',
+        })
+      : '') +
     select({
       id: 'schoolId',
       label: text('Sekolah', 'School'),
       value: registrationSchool,
-      disabled: context.r.status !== 'ready',
-      options: context.schools.map((school) => [school.id, school.name]),
+      required: true,
+      disabled: context.r.status !== 'ready' || noOpenSchools,
+      options: [
+        ['', text('Pilih sekolah', 'Choose a school')],
+        ...context.schools.map((school) => [school.id, school.name]),
+      ],
       onChange: function () {
         registrationSchool = this.value;
         const school = context.schools.find((s) => s.id === this.value);
         const classSelect = document.getElementById('kl');
-        if (classSelect)
-          classSelect.innerHTML = (school?.classes || [])
-            .filter((c) => c.open)
-            .map((c) => `<option>${safe(c.name)}</option>`)
-            .join('');
+        if (classSelect) {
+          const classes = (school?.classes || []).filter((classroom) => classroom.open);
+          classSelect.innerHTML =
+            `<option value="">${text('Pilih kelas', 'Choose a class')}</option>` +
+            classes
+              .map(
+                (classroom) =>
+                  `<option value="${safe(classroom.name)}">${safe(classroom.name)}</option>`,
+              )
+              .join('');
+          classSelect.value = '';
+          classSelect.disabled = !classes.length;
+        }
         const schoolName = document.getElementById('sk');
         if (schoolName) schoolName.value = school?.name || '';
       },
@@ -100,6 +128,9 @@ function renderAuth(role) {
   const open = context
     ? (context.school?.classes || []).filter((c) => c.open).map((c) => ({ n: c.name }))
     : appState.db.classes.filter((c) => c.open);
+  const registrationReady = context
+    ? context.r.status === 'ready' && Boolean(context.school) && open.length > 0
+    : open.length > 0;
   const roleLabel = student
     ? text('Peserta Didik', 'Student')
     : admin
@@ -130,12 +161,12 @@ function renderAuth(role) {
       event.preventDefault();
       authenticate(role, register);
     })}>
-      ${register ? `${input({ id: 'nm', label: text('Nama panggilan', 'Nickname'), autocomplete: 'nickname' })}${context ? schoolField(context) : ''}${select({ id: 'kl', label: text('Kelas', 'Class'), options: open.map((entry) => [entry.n, entry.n]) })}` : ''}
+      ${register ? `${input({ id: 'nm', label: text('Nama panggilan', 'Nickname'), autocomplete: 'nickname' })}${context ? schoolField(context) : ''}${select({ id: 'kl', label: text('Kelas', 'Class'), required: true, disabled: !open.length, options: [['', text('Pilih kelas', 'Choose a class')], ...open.map((entry) => [entry.n, entry.n])] })}` : ''}
       ${input({ id: 'em', type: 'email', label: 'Email', autocomplete: 'username', required: admin })}
       ${passwordField('pw', register, admin)}${register ? passwordField('pw2', true, false) : ''}
       ${register ? checkbox({ id: 'ag', label: text('Saya paham tujuan penggunaan media dan data yang disimpan.', 'I understand the purpose of this media and the data stored.') }) : !admin ? `<div class="cp-recovery">${button({ label: text('Lupa kata sandi?', 'Forgot password?'), variant: 'ghost', onClick: showAccountHelp })}</div>` : ''}
       <p class="err cp-auth-error" id="er" role="alert" tabindex="-1"></p>
-      ${button({ label: submitLabel, type: 'submit' }).replace('<button', '<button data-auth-submit')}
+      ${button({ label: submitLabel, type: 'submit', disabled: register && !registrationReady }).replace('<button', `<button data-auth-submit${register && !registrationReady ? ' data-auth-unavailable="true"' : ''}`)}
     </form>
     ${
       role === 'guru'

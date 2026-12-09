@@ -1,6 +1,9 @@
 /** Phase 08 frontend behavior with synthetic, isolated transport. Never uses a real database. */
+import { mkdirSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { createStaffWorkspacePreview } from '../../dev/staff-workspace-fixture.js';
+
+mkdirSync('docs/owner-change-request-01', { recursive: true });
 
 const teacherViews = [
   'g-dasbor',
@@ -14,7 +17,6 @@ const teacherViews = [
   'g-pertanyaan',
   'g-kebutuhan',
   'g-rekap',
-  'panduan',
   'g-akun',
 ];
 const adminViews = [
@@ -347,19 +349,24 @@ test('instrument versions, class suppression and original proposal statistics st
   await expect(page.locator('.mw')).toContainText('Perlu konfirmasi penyusun');
 });
 
-test('admin filter draft and focus survive delayed school and user responses; apply is explicit', async ({
+test('admin filter draft and focus survive delayed school and user responses for user and student directories; apply is explicit', async ({
   page,
 }) => {
-  let releaseUsers, releaseSchools;
+  let releaseUsers, releaseSchools, releaseStudents;
   const userGate = new Promise((resolve) => {
     releaseUsers = resolve;
   });
   const schoolGate = new Promise((resolve) => {
     releaseSchools = resolve;
   });
+  const studentGate = new Promise((resolve) => {
+    releaseStudents = resolve;
+  });
   const { requests } = await setup(page, 'admin', async (request) => {
     const path = new URL(request.url()).pathname;
-    if (path === '/api/admin/users') await userGate;
+    if (path === '/api/admin/users' && new URL(request.url()).searchParams.get('role') === 'siswa')
+      await studentGate;
+    else if (path === '/api/admin/users') await userGate;
     if (path === '/api/admin/schools') await schoolGate;
   });
   if (!(await page.locator('[data-route=a-pengguna]:visible').count()))
@@ -379,6 +386,10 @@ test('admin filter draft and focus survive delayed school and user responses; ap
   await expect(page.locator('.mw [name=schoolId] option')).toHaveCount(3);
   await expect(search).toHaveValue('siswa@preview.test');
   await expect(search).toBeFocused();
+  await page.screenshot({
+    path: 'docs/owner-change-request-01/admin-filter-delayed-response.png',
+    fullPage: true,
+  });
   expect(
     requests
       .filter((r) => r.path === '/api/admin/users')
@@ -389,6 +400,36 @@ test('admin filter draft and focus survive delayed school and user responses; ap
   await expect(page.locator('.mw .table-scroll')).not.toContainText('admin@preview.test');
   expect(requests.filter((r) => r.path === '/api/admin/users').at(-1).query).toContain(
     'search=siswa%40preview.test',
+  );
+
+  await page.locator('[data-route=a-siswa]:visible').first().click();
+  const studentSearch = page.locator('.mw [name=search]');
+  await studentSearch.fill('');
+  await studentSearch.fill('Siswa Sekolah');
+  await expect(page.locator('.mw .notice.loading')).toBeVisible();
+  await expect(studentSearch).toBeFocused();
+  const studentResponse = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === '/api/admin/users' &&
+      new URL(response.url()).searchParams.get('role') === 'siswa',
+  );
+  releaseStudents();
+  await studentResponse;
+  await expect(studentSearch).toHaveValue('Siswa Sekolah');
+  await expect(studentSearch).toBeFocused();
+  expect(
+    requests
+      .filter((r) => r.path === '/api/admin/users' && r.query.includes('role=siswa'))
+      .every((r) => !r.query.includes('search=Siswa')),
+  ).toBe(true);
+  await page.screenshot({
+    path: 'docs/owner-change-request-01/admin-student-filter-delayed-response.png',
+    fullPage: true,
+  });
+  await page.getByRole('button', { name: 'Terapkan', exact: true }).click();
+  await expect(page.locator('.mw .table-scroll')).toContainText('Siswa Sekolah');
+  expect(requests.filter((r) => r.path === '/api/admin/users').at(-1).query).toContain(
+    'search=Siswa+Sekolah',
   );
 });
 

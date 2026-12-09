@@ -1,0 +1,22 @@
+{
+  "title": "Owner Change Request 01 visual evidence",
+  "source": "Frontend Playwright fixtures with synthetic data",
+  "applicationSource": "redesign/calm-productivity",
+  "items": [
+    { "file": "registration-school-class.png", "scenario": "Registration with school and open classes" },
+    { "file": "registration-no-open-class.png", "scenario": "No school with an open class" },
+    { "file": "student-consultation-desktop.png", "scenario": "Student consultation form with recipient roster, desktop" },
+    { "file": "student-consultation-mobile.png", "scenario": "Student consultation form with recipient roster, mobile viewport" },
+    { "file": "student-consultation-reminder-mobile.png", "scenario": "Mobile counseling reminder empty state and full-width form" },
+    { "file": "student-consultation-empty-roster.png", "scenario": "Verified empty counselor roster" },
+    { "file": "student-consultation-history-recipient.png", "scenario": "Student history displays server-provided recipient name" },
+    { "file": "teacher-inbox-recipient.png", "scenario": "Teacher inbox displays targeted consultation recipient" },
+    { "file": "teacher-sidebar-without-guides.png", "scenario": "Teacher workspace desktop without the guide destination" },
+    { "file": "teacher-sidebar-desktop.png", "scenario": "Standalone desktop teacher sidebar without the guide destination" },
+    { "file": "teacher-mobile-menu-without-guides.png", "scenario": "Teacher mobile menu without the guide destination" },
+    { "file": "teacher-mobile-menu-last-items.png", "scenario": "Scrolled teacher mobile menu shows proposal survey and account actions" },
+    { "file": "student-guides-remain.png", "scenario": "Student guide remains available" },
+    { "file": "admin-filter-delayed-response.png", "scenario": "Admin user filter with delayed response" },
+    { "file": "admin-student-filter-delayed-response.png", "scenario": "Admin student filter with delayed response" }
+  ]
+}

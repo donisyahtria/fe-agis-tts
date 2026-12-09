@@ -27,7 +27,6 @@ export const roleNavigation = {
     item('g-pertanyaan', 'info', 'Kelola Pertanyaan', 'Questions', 2),
     item('g-kebutuhan', 'circle-check', 'Rekap Kelas', 'Class Summary', 2),
     item('g-rekap', 'book-open', 'Angket Proposal', 'Proposal Survey', 2),
-    item('panduan', 'book-open', 'Panduan Belajar', 'Study Guides', 2),
     item('g-akun', 'settings-2', 'Pengaturan Akun', 'Account Settings', 3),
   ],
   admin: [

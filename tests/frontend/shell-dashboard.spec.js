@@ -59,7 +59,6 @@ const routes = {
   ],
   guru: [
     'g-dasbor',
-    'panduan',
     'g-kelas',
     'g-masuk',
     'g-jadwal',
